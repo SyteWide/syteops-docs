@@ -11,7 +11,7 @@ Provider id: `core` · 3 tool(s).
 
 ## `sytewide_bulk`
 
-Run one tool repeatedly over a list of argument sets and return the per-call results. Capped at 50 calls per request. For destructive target tools, include "dry_run": true in each call to preview.
+Run one tool repeatedly over a list of argument sets and return the per-call results. Capped at 50 calls per request. A dry run (the batch's dry_run, or a dry_run in any call) is allowed only for a tool that previews: registry-destructive tools and the few whose own handler previews (listed under dry_run). For any other tool, syteops_dispatch included, the whole batch is refused and nothing runs.
 
 **Profiles:** all profiles
 
@@ -20,7 +20,7 @@ Run one tool repeatedly over a list of argument sets and return the per-call res
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `tool` | string | yes | Name of the tool to invoke for each item. |
-| `calls` | array | yes | Array of argument objects, one per invocation (max 50). |
+| `calls` | array | yes | Array of argument objects, one per invocation (max 50). A dry_run in a call previews that call only and must be a JSON boolean; a dry_run inside a call's params, body or query also counts as asking for a dry run. |
 
 
 ## `sytewide_get_status`

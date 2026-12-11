@@ -60,8 +60,8 @@ Any third-party vendor URL on a docs-site page must match the `Preferred URL` in
 
 ## US spelling applies here too
 
-`tests/architecture/UsEnglishSpellingTest.php` reads text, not intent — **do not quote a British
-spelling as an example**, even to illustrate one. Reword instead.
+`tests/architecture/UsEnglishSpellingTest.php` (nightly, not the branch gate) reads text, not intent —
+**do not quote a British spelling as an example**, even to illustrate one. Reword instead.
 
 ## Full detail
 

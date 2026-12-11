@@ -8,7 +8,123 @@ description: Manage API operations for the site resource.
 
 # `site`
 
-2 operation(s). All run through `POST /syteops/v1/manage/dispatch` (reads may use the documented GET form).
+6 operation(s). All run through `POST /syteops/v1/manage/dispatch` (reads may use the documented GET form).
+
+## `author_archives_get`
+
+Read which author archives (/author/&lt;name>/) the user enumeration defense lets through for visitors who are not logged in, and whether the defense is on. With the defense on, every other author page, ?author=N and the REST users routes stay hidden.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+_No parameters._
+
+
+**Returns**
+
+data: &#123;nicenames: string[], authors: [&#123;nicename, user_id, active, nicename_matches_login}], warnings: string[], hardening_enabled, note}
+
+**Request**
+
+```json
+{
+  "resource": "site",
+  "action": "author_archives_get",
+  "params": {}
+}
+```
+
+## `author_archives_set`
+
+REPLACE the list of author archives the user enumeration defense lets through. Each entry is the exact author name of an existing user (the /author/&lt;name>/ part of the URL, lowercase). An empty array clears the list. ?author=N is never allowed. Nothing changes when any entry is invalid or unknown. Loosens a security control, so it needs confirm:true; the response warns when an author name is the same as the login name (the page address would reveal the login).
+
+**🔴 Destructive**  
+**Access:** SyteOps Admin or API key, plus `confirm: true`.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `nicenames` | array | yes | Author names to allow, for example ["todd-lake"]; at most 50. Replaces the whole list. |
+| `confirm` | boolean | no |  |
+
+
+**Returns**
+
+data: &#123;nicenames: string[], authors: [&#123;nicename, user_id, active, nicename_matches_login}], warnings: string[], hardening_enabled, note, cache_purge?}
+
+**Request**
+
+```json
+{
+  "resource": "site",
+  "action": "author_archives_set",
+  "params": {
+    "nicenames": [],
+    "confirm": true
+  },
+  "confirm": true
+}
+```
+
+## `fm_input_scrub_get`
+
+Read the FlowMattic webhook input scrub: on or off, armed, and changed-value count. The site's own forwards to its webhooks change too. Returns no input text.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+_No parameters._
+
+
+**Returns**
+
+data: &#123;setting, flowmattic_active, flowmattic_version, hook_armed, scrubbed_count, counted_since (UTC time or null), last_scrubbed_at (UTC time or null), scrub_errors (scrubs that failed open, a number), template_scrub (the site template's own copy is present), own_content_forwarded (none, social, pipelines or both: SyteOps' own social or content-source forward is set to a webhook on this same site, so its braces and backslashes are changed), note}
+
+**Request**
+
+```json
+{
+  "resource": "site",
+  "action": "fm_input_scrub_get",
+  "params": {}
+}
+```
+
+## `fm_input_scrub_set`
+
+Switch the FlowMattic webhook input scrub on or off, or reset its count. Turning it off needs confirm:true. Takes effect on the next request.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | no | JSON true to switch the scrub on, false to switch it off (needs confirm). |
+| `reset_count` | boolean | no | JSON true to start the changed-values count over. |
+| `confirm` | boolean | no | JSON true; required to switch the scrub off. |
+
+
+**Returns**
+
+data: the fm_input_scrub_get answer after the change; changed is false when nothing was stored or reset. 409 confirmation_required, 422 invalid_params, 500 write_failed
+
+**Request**
+
+```json
+{
+  "resource": "site",
+  "action": "fm_input_scrub_set",
+  "params": {
+    "enabled": true,
+    "reset_count": true,
+    "confirm": true
+  }
+}
+```
 
 ## `timezone_get`
 

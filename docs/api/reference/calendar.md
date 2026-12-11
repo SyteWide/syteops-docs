@@ -117,7 +117,7 @@ data: &#123;from_gmt, to_gmt, scope, grid_events[], grid_truncated, rail_drafts[
 
 ## `reschedule`
 
-Move a post's publication to a future moment, exactly as dragging it on the calendar does: a draft or pending post becomes scheduled, a scheduled post moves, and the schedule notice goes to the people the portal tells. date must be at least five minutes ahead (422 date_not_future), and the post is never published instead; a live post cannot be given a later date (409 published_immutable). A bad date is 422 invalid_date.
+Move a post's publication to a future moment, exactly as dragging it on the calendar does: a draft or pending post becomes scheduled, a scheduled post moves, and the schedule notice goes to the people the portal tells, worded for what is recorded (approved only when a review is recorded; otherwise scheduled and not yet reviewed). date must be at least five minutes ahead (422 date_not_future), and the post is never published instead; a live post cannot be given a later date (409 published_immutable). A bad date is 422 invalid_date. notify:false sends no schedule notice for this call (the post is still scheduled and audited); it can only suppress, never send when the site's Published or scheduled switch is off.
 
 **Access:** SyteOps Admin or API key.
 
@@ -127,11 +127,12 @@ Move a post's publication to a future moment, exactly as dragging it on the cale
 |---|---|---|---|
 | `post_id` | integer | yes | Record id, digits only. |
 | `date` | string | yes | ISO 8601 date-time, e.g. 2026-11-03T09:00:00 (site timezone) or 2026-11-03T09:00:00Z / +02:00 (that instant). |
+| `notify` | boolean | no | JSON false to send no schedule notice for this call. Absent or true follows the site-wide Published or scheduled switch; true never forces a send. |
 
 
 **Returns**
 
-data: &#123;post_id, status, scheduled, intent, date_gmt, date_site, notify}; notify is the schedule notice outcome
+data: &#123;post_id, status, scheduled, intent, date_gmt, date_site, notify, notice_suppressed}; notify is the schedule notice outcome, notice_suppressed is true when notify:false asked for none
 
 **Request**
 
@@ -141,7 +142,8 @@ data: &#123;post_id, status, scheduled, intent, date_gmt, date_site, notify}; no
   "action": "reschedule",
   "params": {
     "post_id": 0,
-    "date": "string"
+    "date": "string",
+    "notify": true
   }
 }
 ```

@@ -12,7 +12,7 @@ description: Manage API operations for the users resource.
 
 ## `create`
 
-Create a SyteOps team-member record in the next free slot and fill its fields. A slot reused after a delete starts fully blank: no name, contact details, links, Model consent, or Model photos survive from the previous occupant.
+Create a SyteOps team-member record in the next free slot and fill its fields. A slot reused after a delete starts fully blank: no name, contact details, links, Model consent, or Model photos survive from the previous occupant. A non-empty email, ringtonic_email, email_personal or email_alternate needs confirm:true (409 confirmation_required, no slot taken).
 
 **Access:** SyteOps Admin or API key.
 
@@ -41,7 +41,11 @@ Create a SyteOps team-member record in the next free slot and fill its fields. A
 | `list_per` | string | no | Review list page size for this person: '5', '10', '25', '100', or '' to inherit the site default. |
 | `preview_width` | string | no | The width in pixels the Review Portal page preview opens at for this person: a whole number from 320 to 2560 (clamped), or '' for the site default. Site-local. |
 | `callbacks_access` | string | no | Callbacks access in the person's private page: '' (off), 'act' (view and act) or 'call'. Anything else is stored as off. Site-local. |
+| `new_leads_access` | string | no | New leads access in the person's private page: '' (off), 'status' (set the status and deal amount of New leads) or 'contact' (the same, plus each lead's name and phone as far as the Leads contact-details setting stores them). Anything else is stored as off. Site-local. |
+| `add_leads` | string | no | The right to add a lead by hand from the person's private page: '' (off, the default) or 'add'. It does not let them set statuses or see who a lead is. Anything else is stored as off. Site-local. |
 | `ringtonic_email` | string | no | This person's RingTonic member login email, when it differs from their email: the phone RingTonic rings first when they place a call. '' rings their email. Anything that is not an email address is stored as ''. Site-local. |
+| `kitchen_member_id` | string | no | This person's Kitchen member id (`u_` and letters or digits, never an email): the running Kitchen card is assigned to the person set under Record actions as. '' clears it. Anything else is 422 and nothing is written. Writes need the Kitchen integration on (409 integration_off); the stored value is kept while it is off. Site-local; shown on the Users screen only. |
+| `confirm` | boolean | no | Required true when email, ringtonic_email, email_personal or email_alternate is not empty: they decide where this person's emails and calls go. |
 
 
 **Returns**
@@ -76,7 +80,11 @@ data: &#123;user_num, ...fields}
     "list_per": "string",
     "preview_width": "string",
     "callbacks_access": "string",
-    "ringtonic_email": "string"
+    "new_leads_access": "string",
+    "add_leads": "string",
+    "ringtonic_email": "string",
+    "kitchen_member_id": "string",
+    "confirm": true
   }
 }
 ```
@@ -205,7 +213,7 @@ data: &#123;eligible, outcome, to, retry_after}
 
 ## `update`
 
-Update fields on an existing SyteOps team-member record.
+Update fields on an existing SyteOps team-member record. Setting, changing or clearing email, ringtonic_email, email_personal or email_alternate needs confirm:true (409 confirmation_required, and no other field of the call is written); a stored value sent again needs none.
 
 **Access:** SyteOps Admin or API key.
 
@@ -235,7 +243,11 @@ Update fields on an existing SyteOps team-member record.
 | `list_per` | string | no | Review list page size for this person: '5', '10', '25', '100', or '' to inherit the site default. |
 | `preview_width` | string | no | The width in pixels the Review Portal page preview opens at for this person: a whole number from 320 to 2560 (clamped), or '' for the site default. Site-local. |
 | `callbacks_access` | string | no | Callbacks access in the person's private page: '' (off), 'act' (view and act) or 'call'. Anything else is stored as off. Site-local. |
+| `new_leads_access` | string | no | New leads access in the person's private page: '' (off), 'status' (set the status and deal amount of New leads) or 'contact' (the same, plus each lead's name and phone as far as the Leads contact-details setting stores them). Anything else is stored as off. Site-local. |
+| `add_leads` | string | no | The right to add a lead by hand from the person's private page: '' (off, the default) or 'add'. It does not let them set statuses or see who a lead is. Anything else is stored as off. Site-local. |
 | `ringtonic_email` | string | no | This person's RingTonic member login email, when it differs from their email: the phone RingTonic rings first when they place a call. '' rings their email. Anything that is not an email address is stored as ''. Site-local. |
+| `kitchen_member_id` | string | no | This person's Kitchen member id (`u_` and letters or digits, never an email): the running Kitchen card is assigned to the person set under Record actions as. '' clears it. Anything else is 422 and nothing is written. Writes need the Kitchen integration on (409 integration_off); the stored value is kept while it is off. Site-local; shown on the Users screen only. |
+| `confirm` | boolean | no | Required true when email, ringtonic_email, email_personal or email_alternate differs from the stored one. |
 
 
 **Returns**
@@ -271,7 +283,11 @@ data: &#123;user_num, ...fields}
     "list_per": "string",
     "preview_width": "string",
     "callbacks_access": "string",
-    "ringtonic_email": "string"
+    "new_leads_access": "string",
+    "add_leads": "string",
+    "ringtonic_email": "string",
+    "kitchen_member_id": "string",
+    "confirm": true
   }
 }
 ```

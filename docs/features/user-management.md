@@ -181,6 +181,24 @@ For a dedicated role management interface, navigate to **SyteOps > Roles & Users
 
 The Open Your Card link on your My Portal page takes you straight to your own card on this page and expands it. The link only appears if you are allowed to open Roles & Users.
 
+## Changing an Email Address with a Management Tool
+
+Setting, changing or removing any of a person's email addresses (their email, alternate email, personal email or **RingTonic member email**) through a connected management tool must be confirmed, because those addresses decide where their emails and calls go. Without the confirmation nothing in that change is saved. Editing it on the screen works as before.
+
+## Shared Mailboxes
+
+A shared mailbox is an address that is not a person, such as a team inbox or a second business. The **Shared mailboxes** card at the bottom of **Roles & Users** lists them with their label, address, menu name and what uses each one. You can keep up to 20.
+
+| Field | What it is |
+|---|---|
+| **Label** | What screens and emails show instead of the address, for example "Brightbox". |
+| **Email address** | One address. |
+| **Menu name** | Optional. The name a phone menu step uses for this mailbox, written `to-` and then the name, for example `to-brightbox`. |
+
+- A shared mailbox can be picked wherever [call emails](./callbacks#call-emails) ask who is told, including the test callers' safe inbox. It appears as "Brightbox (shared mailbox)".
+- A mailbox that a call setting still names cannot be deleted, even while Leads is off; the card says which settings to change first. If two people change the list at the same moment, the second is asked to try again. A phone menu step may still name a deleted mailbox: those calls go to the line's own list.
+- Shared mailboxes travel with a Users export and a full export. Importing a file from another website never changes this site's mailboxes.
+
 ## Sending a Welcome Email
 
 Every person's card — on the **Users** tab and on the **Roles & Users** page — carries a **Send Welcome Email** button (SyteOps Admins only). It sends that person one email with a link to their personal SyteOps page, their WordPress username, and a link to the "Lost your password?" page where they can set or reset a password.

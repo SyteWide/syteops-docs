@@ -17,6 +17,7 @@ The Manage API lets trusted external tools and automations read and update the t
 - **AI settings** — the provider, model, and limits for each AI-powered area.
 - **CRM systems** — your connected CRM records.
 - **Automation variables** — the values SyteOps shares with your workflow automations.
+- **Lead status changes from RingTonic** — a read-only list of the status moves RingTonic made or held on your leads: the lead reference, the status before and after, whether it was applied, and when. It carries no names, phone numbers or emails. To put a status back so RingTonic follows, use the status menu on the Leads screen and pick the "before" status from the list; the lead status action changes your site only and does not tell RingTonic. The list is paged by time; on a site with more than 2000 changed leads a pager can skip older changes, and more rows than the page size recorded in one second cannot be paged past, so raise the page size.
 - **Status** — a read-only summary of your plugin version, active modules, and integration counts.
 
 Your product license and management connection are **read-only** here and can never be changed through this API.
@@ -25,10 +26,14 @@ Your product license and management connection are **read-only** here and can ne
 
 1. Go to **SyteOps → Admin → Other Options**.
 2. Find the **Manage API Key** card.
-3. Click **Generate / Rotate Key**.
+3. In the **Full key** row, click **Generate / Rotate Key**.
 4. Copy the key shown — **it is displayed only once.** Store it somewhere safe, such as a password manager.
 
 To replace a key, click **Generate / Rotate Key** again — this immediately invalidates the previous one. To switch the API off entirely, click **Revoke Key**.
+
+### Read-only key
+
+The card has a second row, **Read-only key**, with the same buttons. A read-only key can read the site status, the lead list (no contact details), lead counts and tracked-link metrics, and nothing else, so it suits reports and dashboards. The full key and the read-only key are separate: rotating or revoking one leaves the other working. See [Authentication](../api/authentication) for what it may call.
 
 ## Using the key
 

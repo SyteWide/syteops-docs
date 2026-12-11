@@ -27,7 +27,7 @@ A closed deal's **value** travels the same way, in both directions — see [Deal
 
 ### 1. Turn it on
 
-Go to the **Integrations** tab in SyteOps, toggle **RingTonic** ON, and save. Once it's on, the RingTonic tile shows a **Set API key in Leads** link that jumps straight to the key field described in the next step.
+Go to the **Integrations** tab in SyteOps, toggle **RingTonic** ON, and save. Once it's on, the RingTonic tile shows how many callbacks setup steps are left and an **Open RingTonic setup** button that jumps straight to the RingTonic: connection card on **Leads → Settings**, where the keys in the next step go. RingTonic has three cards there: connection (the Agency key), calls (the signing secret and spam) and callbacks (the calling key and caller ID). While the Leads module is off, the tile says it needs the Leads module instead.
 
 ### 2. Add your Agency API key
 
@@ -57,9 +57,9 @@ In your **Leads** list, change any lead's pipeline status. SyteOps queues the up
 
 This half is normally set up for you, not by you — your hub operator creates the RingTonic endpoint and pushes its signing secret into the same **RingTonic** card in Leads → Settings, under **Live notifications**. Once it's configured, that line shows a fingerprint of the secret (never the value itself) plus the most recent event received, so you can confirm it's live at a glance. If you ever need to paste the secret yourself, the field works the same way as the API key above: paste, save, and it's stored encrypted; a wp-config constant (`SYTEOPS_LEADS_RINGTONIC_WEBHOOK_SECRET`) can override it the same way `SYTEOPS_LEADS_RINGTONIC_API_KEY` does.
 
-### 5. Click-to-call: the calls key and caller ID (set up by your hub operator)
+### 5. Calling and callbacks: the calls key and caller ID (set up by your hub operator)
 
-Calling a lead back from SyteOps uses a **second, separate RingTonic key**, minted with the **calls:place**, **call-logs:read** and **tracking-numbers read** permissions. Your Agency API key above keeps doing the CRM sync; the two are never swapped, so the permission that places calls never sits on the key every form submission uses. Your hub operator normally adds it for you. To add it yourself, open the **Click-to-call** part of the RingTonic card, paste the whole key (including the number and bar before `rt_`), and save. A wp-config constant (`SYTEOPS_LEADS_RINGTONIC_CALLS_API_KEY`) can override it the same way.
+Calling a lead back from SyteOps uses a **second, separate RingTonic key**, minted with the **calls:place**, **call-logs:read** and **tracking-numbers read** permissions. Your Agency API key above keeps doing the CRM sync; the two are never swapped, so the permission that places calls never sits on the key every form submission uses. Your hub operator normally adds it for you. To add it yourself, open the **Click-to-call** part of the RingTonic: callbacks card, paste the whole key (including the number and bar before `rt_`), and save. A wp-config constant (`SYTEOPS_LEADS_RINGTONIC_CALLS_API_KEY`) can override it the same way.
 
 Once a key is set, the card shows its RingTonic key number and a fingerprint (never the key itself), and SyteOps checks with RingTonic, within a few minutes, what the key can do: whether it can read call logs and tracking numbers. Use **Check now** to check again at any time. Placing calls can only be confirmed by a real call, so the card never tests it.
 
@@ -83,7 +83,9 @@ With the key, live notifications (step 4) and a verified caller ID in place, peo
 
 When you change a lead's status in SyteOps — **New**, **Contacted**, **Qualified**, **Unqualified**, or **Customer** — the matching RingTonic contact's stage is updated in the background a short time later. Repeated changes to the same lead in quick succession are collapsed into a single push of the final status.
 
-A lead's status changes from your site in three ways, and all three are sent the same way: someone changes it in the Leads list; a person presses **Not a lead** on a callback while **Not a lead also marks the lead Unqualified** is on (Settings, the RingTonic card; off by default), which marks the caller's most recent lead **Unqualified**; and **Reopen** on that callback, which puts the earlier status back only if the lead is still Unqualified. A callback the AI closes or that expires never changes a lead. See [Mark a callback](../features/callbacks#mark-a-callback).
+A lead marked **Spam** in the plugin is **Unqualified** with the reason Spam, so RingTonic receives the ordinary **Unqualified** stage and nothing more; the spam mark stays on your site when RingTonic reports the same stage back. Moving the lead to any other status takes the mark off.
+
+A lead's status changes from your site in three ways, and all three are sent the same way: someone changes it in the Leads list; a person presses **Not a lead** on a callback while **Not a lead also marks the lead Unqualified** is on (Settings, the RingTonic: callbacks card; off by default), which marks the caller's leads that are still New (and their most recent lead while it is Contacted) **Unqualified**, never a Qualified or Customer lead; and **Reopen** on that callback, which puts each earlier status back only if that lead is still Unqualified. A callback the AI closes or that expires never changes a lead. See [Mark a callback](../features/callbacks#mark-a-callback).
 
 There's one nuance when you move a lead **backward** — for example from **Customer** back to **Contacted**, or when you re-engage a lead that RingTonic currently shows as **Unqualified** or **Lost** by moving it to any other status. RingTonic only accepts a move like this if your API key is allowed to force stage changes; SyteOps asks for exactly that only when the move is a genuine regression from what it last knew RingTonic to hold. If your key isn't permitted to force stage changes, your change still saves in SyteOps as normal, but RingTonic keeps its earlier stage. A forward move (moving a lead further along, including out of Unqualified/Lost) is sent as a plain update and never needs forcing — but like any request, RingTonic can still decline it for an unrelated reason (a plan or permission issue); SyteOps never retries a declined request as a forced move, so a genuinely-declined forward change stays exactly where RingTonic left it rather than being pushed through by force.
 
@@ -106,9 +108,29 @@ Once your hub operator has set up the connection (see [Live notifications](#4-li
 | In RingTonic | In your SyteOps Leads list |
 |---|---|
 | An **inbound** call completes or is missed | A new lead appears (or an existing one is updated), carrying the caller's number, when the call started, whether it was a first-time caller, and — when RingTonic has it — the visit that led to the call (landing page, referrer, click ids, medium). An **outbound** call (someone on your team calling a lead back) never creates a lead: it is recorded on that caller's callback instead (see [Callbacks](../features/callbacks#calls-back-to-the-caller)). RingTonic's own "send test" delivery is acknowledged and changes nothing. |
-| RingTonic marks a call qualified | The **specific lead that call belongs to** moves to **Qualified** — but only moving *forward* (from New or Contacted). A lead already Qualified, Customer, or Unqualified never moves backward because of this. |
-| A contact's stage changes | Every lead bound to that contact has its status moved along too, where RingTonic's stage has a SyteOps equivalent. A stage RingTonic tracks that SyteOps doesn't have a status for (there are more RingTonic stages than SyteOps ones) is still recorded on the lead for reference and as the baseline the outbound sync compares against — it just doesn't change the status shown in your list. |
+| RingTonic marks a call qualified | The **specific lead that call belongs to** moves to **Qualified** — but only moving *forward* (from New or Contacted). A lead already Qualified, Customer, or Unqualified never moves backward because of this. A call can be judged more than once: each new verdict counts, the same one sent again does not move the lead a second time, and an older one arriving late is ignored. |
+| A contact's stage changes | Every lead bound to that contact has its status moved along too, where RingTonic's stage has a SyteOps equivalent (see [When a stage change moves a lead](#when-a-stage-change-moves-a-lead)). A stage RingTonic tracks that SyteOps doesn't have a status for (there are more RingTonic stages than SyteOps ones) is still recorded on the lead for reference and as the baseline the outbound sync compares against — it just doesn't change the status shown in your list. |
+| RingTonic marks a call **junk** | Nothing, unless you turn on the junk switch in [Spam and RingTonic](#spam-and-ringtonic). With it on, the lead of that call is marked spam, except a Qualified lead or a Customer, which is kept as it is (a lead with several calls: see [Repeat calls](#repeat-calls)). Setting the call to anything else later takes that mark off again, unless someone has pressed Spam on the lead since: then the mark is theirs and stays. |
 | A form is submitted | If SyteOps already has a lead for that same RingTonic contact, RingTonic's form record is linked to it. **RingTonic form submissions never create a new lead** — your own site's forms already do that, and this would just duplicate it. |
+
+### When a stage change moves a lead
+
+A stage change from RingTonic carries the time it happened. When it does, SyteOps applies it to every lead bound to that contact, whichever direction the move goes (for example Customer back to New), and ignores a change older than the last one it applied to that lead.
+
+In the rare case a stage change arrives with no usable time, SyteOps cannot tell whether it is newer than a change you made yourself, so it only moves a lead **forward**:
+
+| The lead is | A change with no time can move it to |
+|---|---|
+| New | Contacted, Qualified, Customer or Unqualified |
+| Contacted | Qualified, Customer or Unqualified |
+| Qualified | Customer |
+| Unqualified or Customer | Nothing; it stays where it is |
+
+A change that is held this way does not change the lead's status. RingTonic's stage is still stored on the lead for reference, and the held change is written to a short record on the lead (the newest 20 per lead): the status before, the status RingTonic asked for, whether it was applied, RingTonic's event id and the times. The record holds no names, phone numbers or emails. A change that leaves the status as it is, or a stage SyteOps has no status for, is not recorded.
+
+Your hub operator can read the record through the [Manage API](../features/manage-api). To put a status back so RingTonic follows, use the status menu on the Leads screen and pick the "before" status shown in the record: a change a person makes there is pushed to RingTonic. A change made through the Manage API's lead status action changes your site only. A change that came from RingTonic is never pushed back.
+
+A held change leaves your lead at its old status while RingTonic shows the new stage. Choosing the old status again in the status menu does nothing, because the lead is already there. A stage change with no time should be rare, because RingTonic sends the time with every change. The record covers stage changes from RingTonic and the move to Qualified when RingTonic qualifies a call; a change made on the Leads screen or through the lead status action is not recorded here.
 
 Each of these also records the call detail RingTonic already has — duration, how the call ended, the tracking number's name, the caller's city and state and the tags — and, if you switch it on, RingTonic's AI summary of the conversation. See [What lands on the lead](#what-lands-on-the-lead) for the full list and how each field is written.
 
@@ -133,6 +155,10 @@ In **Leads → Settings**, open the **RingTonic** card and find **Create contact
 4. Save.
 
 The contact is sent right after your visitor's page has been answered, so they never wait for RingTonic, and a RingTonic outage never affects your form. A background task makes sure it still goes out if that first attempt is interrupted. If RingTonic is busy or briefly down, the send is tried again after 5, 30 and 120 minutes before it is recorded as failed.
+
+A send that is recorded as failed is not lost: open the lead and, in the **From RingTonic** card, press **Send to RingTonic again**. It sends the lead's details again with a fresh set of attempts, and RingTonic still treats it as the same contact, so no duplicate is made. A connected tool or the command line can do the same, after confirming.
+
+If a field you mapped is later removed or renamed in the form, the saved choice no longer matches anything, and that value would silently stop being sent. SyteOps now says so: the form's row on the card shows one line naming the field (and warns when no **Name** field is mapped, since the contact is then created without a name), and the same warning appears in the setup status for connected tools.
 
 The card shows how those first attempts fared: **In-request sends: N finished, M cut off (last 30 days)**. A cut-off attempt is one the web server stopped after answering the visitor; its contact still arrives a few minutes later from the background task. On a **LiteSpeed** server the card also offers **Let the contact push finish after the visitor's page responds (adds a LiteSpeed rule to .htaccess)**: it adds a short rule to your site's `.htaccess`, for form submissions only, that lets the first attempt finish. Turning it off removes the rule, and so does switching the Leads module off or deleting the plugin. If your `.htaccess` cannot be written, the setting stays off and the card shows the exact lines to paste at the top of the file yourself. On OpenLiteSpeed the server must be restarted once after the rule is added or removed.
 
@@ -171,6 +197,30 @@ A form that holds its entries until something else happens creates the contact w
 Each submission carries a **Submission id** (by default `{site}-ff{form}-{entry}`: your site's address, the form id and the entry id). RingTonic uses it to recognize a repeat of the same submission, so a retry never creates a second contact or a second conversion. If your site already sends contacts to RingTonic some other way, set that same pattern here **in the same save that switches the form on**, then turn the other one off for the forms SyteOps now handles (a site developer can have it check whether SyteOps already handles a form). While both run, only the same pattern lets RingTonic count each submission once; with different patterns the conversion is recorded twice.
 
 When such a site push checks with SyteOps before it sends, the card shows it on each form that is switched on: **A site push on this site checked in 5 minutes ago and stood down** (SyteOps sends that form's contacts) or **… and kept sending**. While a site push has checked in and the Submission id is still the default pattern, the card warns: **Set the Submission id to the pattern your site push uses, or each lead may count twice.** If no site push has ever checked in, a short note says so; that is fine when your site has none.
+
+### Get an email when a lead fails for good
+
+Under **Create contacts in RingTonic**, tick **Email the call admin when a lead fails to reach RingTonic for good**. It is off by default.
+
+When SyteOps has tried again and again and given up on a lead, the call admin gets one short email for that lead, and never a second one for the same form entry. The email gives the form entry number, a short reason (for example, the email and the phone number belong to two different RingTonic contacts), the time of the first try, how many tries there were, and a link to the lead. It holds no names, phone numbers or messages.
+
+- **It only tells you.** It does not send the lead again and it does not fix it: someone has to open the lead and look. If your site has its own way of sending leads on to RingTonic, it may have sent the lead since, so check before acting.
+- **The call admin is the person chosen in the Call emails card.** With none, nothing is sent and the settings screen says so; once one is chosen, an alert that was waiting goes.
+- **No flood.** No more than three of these emails go in a day; any others wait for their turn.
+- **Turning it off stops it, and drops what was waiting**: nothing is recorded and nothing is sent, and an alert that was still waiting for its turn is given up, so turning it on again does not send old ones. Failures that happened while it was off are never emailed later.
+- **A busy list of failures.** The website remembers the last 200 alerts. If a failure comes while all 200 are still too new to forget, it is not alerted, and the RingTonic status read counts it as dropped.
+
+### Send the contact when no lead could be saved
+
+Under **Create contacts in RingTonic**, tick **Also send the contact when no lead could be saved**. It is off by default.
+
+Now and then a form entry is stored by your form plugin but SyteOps cannot save a lead for it. With this on, SyteOps still creates or updates the RingTonic contact from the stored entry and records the "form submitted" conversion, using the same Submission id as an ordinary lead, so the entry is never sent twice. It tries again on the same schedule as an ordinary lead, for about two and a half hours.
+
+- **What is sent.** Only the form fields you chose for that form. There is no campaign, click id or landing page, because no lead exists to hold them.
+- **What is never sent.** A held entry, a spam entry, a form test, or an entry from internal traffic. If SyteOps cannot tell whether an entry was spam or internal, it does not send it and the call admin gets the failure email instead.
+- **One email at most.** If the contact still cannot be sent after the last try, the call admin gets the same "failed for good" email, once for the entry; it says no lead was saved.
+- **A limit per hour.** **Most contacts sent this way per hour** (20 until you change it, from 1 to 200) keeps a broken form from flooding RingTonic. Past it the entry is not sent, and the call admin gets one note that hour.
+- **Turning it off stops it at once.** Entries still waiting are dropped without a send or an email, and your site's own push may still take them.
 
 ### Where to see the result
 
@@ -254,6 +304,65 @@ An inbound call can carry the phone carrier's caller-ID name for the number. Syt
 
 Everything here is ordinary lead data: it is deleted with the lead, included in a Leads data export, and removed when the plugin is uninstalled, after a copy has been saved (if no copy could be saved, uninstalling keeps the lead records and says so; see Private storage).
 
+## Repeat calls
+
+By default, every call makes its own lead, so a person who calls twice appears twice. To keep one lead per caller, go to **Leads → Settings → RingTonic → Repeat calls** and set a number of days; 90 is a sensible value. Leave it blank (or enter 0) to turn it off, which is the default. The status beside the field reads **Off**, or for example **On: 90 days**.
+
+While it is on, a repeat call is added to the caller's existing lead when that lead is **New**, **Contacted** or **Qualified** and their last call on it was within that many days. Otherwise a new lead is made, as before. An **Unqualified**, **Spam** or **Customer** lead, a held lead and a test lead never take a repeat call.
+
+- Every call still shows in the lead's history, in the Callbacks panel and in the call counts.
+- The lead is counted once in reports, in the month it was created.
+- A repeat call sends no second new-lead email or webhook. A missed repeat call still reopens the caller's callback. With contact details stored as **Masked** or **Off**, or with Callbacks off, there is no callback to reopen, so **a missed repeat call that joins a lead raises no new alert**.
+- One number is one caller. People who share a phone number (an office line, a household) become one lead.
+- The lead's own call details (length, tags, where the visit came from, the call summary) stay those of the first call.
+- The same caller means the same phone number. With contact details stored as **Masked** or **Off**, it means the same RingTonic contact, so a call RingTonic links to no contact makes its own lead, and only leads made by a call after you turned this on can take one. A withheld number never joins a lead, and neither does a call from one of your own business lines (the number called, your tracking numbers, the caller ID number, the callback number or your [other business numbers](#other-business-numbers) in these settings).
+- If the junk switch is on and RingTonic marks a call of a lead with several calls as junk, the lead is marked spam while it is **New** and no person has changed its status or amount, or when every call on it is junk. Otherwise it is kept and a note on it says so. The mark comes off again only when none of its calls is junk any more.
+- When you mark a lead with several calls as spam yourself, or take the mark off, only its first call is marked or restored in RingTonic.
+- Leads you already have are not merged, and website forms are not affected.
+
+## Other business numbers
+
+If a number your business owns can show up as the caller, for example an old main number that now forwards its calls to a RingTonic number, list it under **Leads → Settings → RingTonic → My other business numbers**: one per line, up to 20. The box is empty by default, and while it is empty nothing changes. Numbers are shown in full, because they are your own. A line that is not a whole phone number is not added, and the save tells you how many were refused.
+
+One such number stands for many different people, so for a call that shows it:
+
+- Every call makes its own lead, even with **Repeat calls** on.
+- It is never withheld as spam, and it cannot be a test caller.
+- **Spam**, **Not a lead**, **Done** and **Spoke with them** on its callback close the callback and change no lead. Mark a single lead on the Leads screen.
+- A new missed or short call reopens its callback, even one closed as Not a lead or Spam. One exception: a Spam callback stays Spam while a RingTonic block this site made may still be on the number, so that **Reopen** can remove the block.
+- The AI read of its calls can reopen its callback or set a follow-up on a closed one. It never closes it or moves a waiting callback to a follow-up by itself (it suggests that instead), and it fills no contact field.
+- The number is never blocked in RingTonic, its calls are never marked junk there, and a junk verdict from RingTonic flags the lead without marking it.
+- Its leads are not linked to a RingTonic contact: no stage, value, edit or delete is sent for that contact, nothing is read from it, and a change to that contact moves none of these leads.
+
+Things to know:
+
+- All its calls still share one callback, so that row's name, history and summary mix several callers.
+- Calling back from that row dials your own number.
+- If a callback for the number was already marked Spam, the settings card says so. Press **Reopen** on it: that also removes a RingTonic block this site made. If a callback is no longer marked Spam but such a block may still be on the number, the card says that too: remove the number from the blocked numbers list in RingTonic.
+- With contact details stored as **Masked** or **Off**, the rules about a lead apply to calls received after you listed the number.
+- Your caller ID, callback and tracking numbers keep their own treatment. List one here too if calls from it can forward back to you.
+- A file restored or imported from another site never changes this list.
+
+## Spam and RingTonic
+
+Marking a lead as spam always works inside SyteOps. Three optional switches let it reach RingTonic too, and one lets RingTonic's own verdict reach you. You find them under **Leads, Settings, the RingTonic: calls card, Spam in RingTonic**. **All of them are off by default**, and while they are off nothing about spam leaves your site. What this section describes follows RingTonic's published API description of September 2026 and has **not been tried against a live RingTonic account**, so test with one lead before you rely on it.
+
+These switches follow RingTonic's September 2026 API documentation. They have not yet been checked against a live RingTonic account, so try each one on a test call first.
+
+| Switch | What it does when it is on |
+|---|---|
+| **Mark the call junk in RingTonic when a lead is marked spam** | The lead's call is set to junk in RingTonic and gets a tag (the tag is called **Spam** unless you rename it in **Tag name**). The call's other tags are kept. Marking the lead **Not spam** puts back only what SyteOps changed: a tag or a status someone set in RingTonic since then is left alone. It applies to a lead that came from a RingTonic call, never to a test lead. |
+| **Offer "Also block this number in RingTonic" when a callback is marked Spam** | The Spam confirmation in the callbacks list shows an **unticked** box, **Also block this number in RingTonic**. Only an administrator (a WordPress user who can manage the site's options) sees the box and can block; other portal people with Callbacks access never see it. The box starts unticked every time and is never remembered. Only when someone ticks it does the caller's number go to RingTonic's blocked list, with the reason spam and a note naming your site and the lead reference (no names). **A block that turns out to be wrong is lost business:** RingTonic stops that caller's calls from reaching you. Reopening the Spam callback, or marking its lead **Not spam**, removes a block your site made; it never removes one made in RingTonic itself. One exception: if the same lead is also on another callback that is still marked Spam by its own **Spam** button, that callback keeps its block until you reopen it. When that happens after you mark a lead **Not spam**, the lead's RingTonic lines (the lead view under Callbacks and the single-lead screen) and the Not spam message say **This number stays blocked in RingTonic because callback** the lead's reference **is still marked Spam; reopening it removes the block.** in place of the plain blocked line for that callback. If SyteOps cannot tell which callback marked the lead, or that callback has been deleted, it removes the blocks it made for all of that lead's callbacks. |
+| **A call RingTonic marks junk marks its lead spam** | When RingTonic reports a call as junk, the lead of that call is marked spam. A lead that is **Qualified** or a **Customer** is never moved: it is kept, the lead shows that RingTonic called it junk, and the settings screen counts how many were kept. If RingTonic later changes its mind (pending, qualified or not qualified), only a spam mark RingTonic made is taken off; a mark a person made stays. A junk mark that your own site just sent to RingTonic is ignored, so the two never bounce back and forth. This one sends nothing to RingTonic and needs no extra permission. |
+
+**What is sent to RingTonic.** With the first switch on: the call's RingTonic id, the word junk, the tag name, and the call's existing tags (so none is lost). With blocking on: also the caller's number, which RingTonic already has, the reason spam, and the note. Nothing else.
+
+**Permissions.** A RingTonic key's permissions are fixed when it is made, so a key from before these switches may need replacing with a new one. Marking the call needs **call-logs:write** and **tags:write** on your Agency key, and **call-logs:read** on the key that reads the call: your separate calls key when you have one, otherwise the Agency key. Blocking needs **blocked-numbers:write** on the Agency key. When RingTonic refuses for a missing permission, the lead and the settings screen name it, the spam mark inside SyteOps still stands, and the line goes away after the next success. A temporary failure is tried again up to four times, five minutes apart.
+
+### Tagging test calls
+
+Under **Test calls in RingTonic**, one more switch (off by default) tags test calls in RingTonic. It needs the same permissions as marking spam calls (**call-logs:write** and **tags:write** on your Agency key, **call-logs:read** on the key that reads the call). With it on, a new test call and the calls of a lead marked as a test get the tag you name; only the call's id and its tags are sent. Calls recorded before you turn it on are not tagged. Taking the test mark off a lead removes only a tag this site added.
+
 ## Deleting a lead
 
 Deleting a lead on the **Leads** dashboard only moves it to the **Deleted** list. It does not change anything in RingTonic, and neither does restoring it from there. A lead left in **Deleted** is removed for good after 30 days; that automatic removal also leaves the RingTonic contact as it is.
@@ -288,7 +397,7 @@ If nothing matches, the delivery is acknowledged and changes nothing — it neve
 ### Status changes aren't reaching RingTonic
 
 1. Confirm the **RingTonic** integration is toggled ON in the Integrations tab.
-2. Confirm your **Agency API key** is saved on the **Leads → Settings** RingTonic card (or defined via the `wp-config.php` constant), and read the **Key status** line under it. If it says RingTonic rejected the key, or that the key in use does not look like a RingTonic API key, paste the key again (see [Add your Agency API key](#2-add-your-agency-api-key)).
+2. Confirm your **Agency API key** is saved on the **Leads → Settings** RingTonic: connection card (or defined via the `wp-config.php` constant), and read the **Key status** line under it. If it says RingTonic rejected the key, or that the key in use does not look like a RingTonic API key, paste the key again (see [Add your Agency API key](#2-add-your-agency-api-key)).
 3. Confirm your RingTonic account is on the **Agency plan** — API access isn't available on lower plans. RingTonic reports this distinctly (as a "plan required" refusal) rather than a generic error, so SyteOps' logs (Debug Mode required — see the note above) will call it out by name if this is the cause.
 4. Make sure the lead actually matches a RingTonic contact by **phone or email** (see [How outbound status pushes are matched](#how-outbound-status-pushes-are-matched)). A lead created purely from a phone call, with a masked phone number on the lead, can't be matched this way yet — SyteOps logs that case rather than sending an unusable value to RingTonic.
 5. Give it a minute — the push runs via a background task shortly after the change, not instantly.
@@ -301,7 +410,7 @@ Note that SyteOps only attempts a forced move when the change is genuinely backw
 
 ### A change I made in RingTonic hasn't appeared in SyteOps yet
 
-1. Confirm your hub operator has set up **Live notifications** for your site — check the **Live notifications** line on the **Leads → Settings** RingTonic card. If it says "Not configured yet," this side of the connection hasn't been set up, and changes made in RingTonic have no way to reach SyteOps.
+1. Confirm your hub operator has set up **Live notifications** for your site — check the **Live notifications** line on the **Leads → Settings** RingTonic: calls card. If it says "Not configured yet," this side of the connection hasn't been set up, and changes made in RingTonic have no way to reach SyteOps.
 2. If it says **Configured**, check the "last event" and time shown on that same line — it updates every time RingTonic delivers anything, even one SyteOps doesn't act on. If that time never moves, deliveries aren't reaching your site at all (a firewall or security plugin may be blocking them) — ask your hub operator to check.
 3. If deliveries are arriving but a specific change doesn't show up, confirm your lead is actually matched — see [How inbound deliveries are matched](#how-inbound-deliveries-are-matched) (a DIFFERENT matching order from the outbound push above — inbound deliveries match by call or contact identity, never by phone/email). A change to a call or contact SyteOps has never linked to one of your leads has nothing to update.
 

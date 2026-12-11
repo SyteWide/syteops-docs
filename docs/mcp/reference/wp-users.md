@@ -92,7 +92,7 @@ List WordPress users with optional search, role filter, and pagination.
 
 ## `update_user`
 
-Update an existing WordPress user. Only provided fields change.
+Update an existing WordPress user. Only provided fields change. Changing the email needs confirm: true (a JSON true), sent only after the operator confirmed it: SyteOps sends callback emails to a linked WordPress user's email when that person's user slot has none, so a new address can redirect them. Sending the current email needs no confirm; leave email out when it is not changing.
 
 **Profiles:** `full`, `wp`
 
@@ -101,7 +101,7 @@ Update an existing WordPress user. Only provided fields change.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `id` | integer | yes | User ID. |
-| `email` | string | no |  |
+| `email` | string | no | New email. A change needs confirm: true. |
 | `password` | string | no |  |
 | `name` | string | no |  |
 | `roles` | array | no |  |
@@ -112,4 +112,5 @@ Update an existing WordPress user. Only provided fields change.
 | `nickname` | string | no | Nickname. |
 | `slug` | string | no | URL-friendly user slug. |
 | `meta` | object | no | Registered user meta fields. |
+| `confirm` | boolean | no | Required (JSON true) to change the email, sent only after the operator confirmed that change. Never sent to WordPress. |
 

@@ -724,7 +724,7 @@ Generate a new key for a license. The old key stops working immediately, on ever
 
 ## `fcart_request`
 
-Call any FluentCart REST route (scoped to /fluent-cart/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use fcart_list_routes to discover available paths.
+Call any FluentCart REST route (scoped to /fluent-cart/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use fcart_list_routes to discover available paths. Replies have credentials masked (credential-named values, and tokens or passwords inside URLs); sending a masked value back in a write is refused.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles

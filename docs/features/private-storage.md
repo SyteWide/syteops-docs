@@ -63,7 +63,9 @@ dismissible warning across the admin until you deal with it.
 Two things fix it:
 
 - Ask your host to honor the deny rules for that folder, or to move your site to a configuration
-  where the folder above WordPress is writable, or
+  where the folder above WordPress is writable (on nginx, which does not read `.htaccess`, a deny rule
+  in the site's server block closes the folder inside `wp-content`; the
+  [Documents page](./documents.md#if-new-work-is-paused) gives it), or
 - Have a developer pin private storage to a folder of your choosing outside the web root, using the
   base-directory filter named in the warning itself. A location set that way always wins, and SyteOps
   will not second-guess it.
