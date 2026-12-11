@@ -835,7 +835,7 @@ Unenroll a student from a FluentCommunity course.
 
 ## `fc_request`
 
-Call any FluentCommunity REST route (scoped to /fluent-community/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use fc_list_routes to discover available paths.
+Call any FluentCommunity REST route (scoped to /fluent-community/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use fc_list_routes to discover available paths. Replies have credentials masked (credential-named values, and tokens or passwords inside URLs); sending a masked value back in a write is refused.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles

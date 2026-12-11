@@ -8,7 +8,46 @@ description: Manage API operations for the review resource.
 
 # `review`
 
-15 operation(s). All run through `POST /syteops/v1/manage/dispatch` (reads may use the documented GET form).
+17 operation(s). All run through `POST /syteops/v1/manage/dispatch` (reads may use the documented GET form).
+
+## `agent_report`
+
+A coding session reports what it did with a Review Portal agent prompt: the report is added to the post's Agent reports list in the portal's AI agent prompts card, labeled as an agent report, never as a reviewer note. It changes no review state: no note is opened or resolved, nothing is approved, published or scheduled, and nobody is emailed. status is done, partial, blocked or failed; summary is plain text of 1 to 2000 characters (tags are removed; never put secrets or contact details in it); changed is a list of at most 50 file paths or http(s) URLs (one line, at most 300 characters, no credentials, query or fragment, else the whole report is refused 422 invalid_changed; a file path containing an @ such as logo@2x.png is left out on its own and the rest of the report is accepted, with changed_dropped counting the entries left out; never file contents). prompt_ref is the reference the prompt quoted: a report whose prompt_ref is not the current prompt's is kept and marked stale:true. A post with no generated agent prompt is refused (409 no_agent_prompt). idempotency_key (1 to 64 letters, digits, _ . : -) makes a retry answer the stored report with replayed:true and write nothing; only a keyed hash of it is stored. The post keeps its 20 newest reports by default; the oldest is dropped (dropped counts it). At most 60 reports per hour per site by default (429 rate_limited with retry_after_s). Who sent it is the API key or the signed-in SyteOps Admin, never a param.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `post_id` | integer | yes | Record id, digits only. |
+| `status` | string | yes | done, partial, blocked or failed. |
+| `summary` | string | yes | Plain text, 1 to 2000 characters: what changed and where, and what was not done. |
+| `changed` | array | no | At most 50 changed file paths or http(s) URLs, each one line of at most 300 characters. A URL with credentials, a query or a fragment, or a path with ? or #, refuses the report; a path containing @ is left out and counted in changed_dropped. |
+| `prompt_ref` | string | no | The 16 hex characters the prompt quoted as prompt_ref. |
+| `idempotency_key` | string | no | 1 to 64 letters, digits, underscores, dots, colons or hyphens; the same key on a retry. |
+
+
+**Returns**
+
+data: &#123;post_id, replayed, report: &#123;id, status, created_at, summary_chars, changed_count, prompt_ref|null, stale, source: agent_report}, kept, dropped (older reports removed by the cap), changed_dropped (changed entries left out because the path contained @; 0 when none), cap}
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "agent_report",
+  "params": {
+    "post_id": 0,
+    "status": "string",
+    "summary": "string",
+    "changed": [],
+    "prompt_ref": "string",
+    "idempotency_key": "string"
+  }
+}
+```
 
 ## `approve`
 
@@ -203,6 +242,31 @@ data: &#123;post_id, title, post_status, changes_requested, open_notes, total_no
   "params": {
     "post_id": 0
   }
+}
+```
+
+## `notify_status`
+
+Read-only, and allowed to the read-only key. The Review Portal notification outbox, counts and times only: pending (queued, not yet tried), retrying (failed at least once, waiting for the next try), people (how many have rows), oldest_pending_age (seconds since the oldest queued notice was queued, 0 when none), last_success and last_success_age (the newest routine digest that reached anyone; a direct or Now live send does not move it; null age when none yet), given_up and last_given_up (notices given up for good, and when the last one was; the counter starts when this release is installed), and truncated (the row cap was hit). No person, address, article or note text. Sign-ins and magic links are not counted. Also wp syteops review notify-status.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+_No parameters._
+
+
+**Returns**
+
+data: &#123;pending, retrying, people, oldest_pending_age, last_success, last_success_age|null, given_up, last_given_up, truncated}
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "notify_status",
+  "params": {}
 }
 ```
 

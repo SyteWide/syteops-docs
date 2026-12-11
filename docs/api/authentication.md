@@ -31,6 +31,16 @@ curl -X POST "https://your-site/wp-json/syteops/v1/manage/dispatch" \
 
 Replace `som_YOUR_KEY_HERE` with the key you minted from the SyteOps admin UI.
 
+### Read-only key
+
+A second key, prefixed `somr_`, is sent in the same `X-API-Key` header but can only read. It is meant for reports and dashboards that should never be able to change anything.
+
+- **Allowed:** the `status.get`, `leads.list`, `leads.stats`, `leads.tracked_link_metrics` and `leads.setup_status` operations through `POST /wp-json/syteops/v1/manage/dispatch`, and `GET /wp-json/syteops/v1/manage/manifest`. None of them returns a name, email, phone number or message.
+- **Refused:** every other operation answers HTTP 403 with the error code `read_only_key`. Any other endpoint that takes an API key, for example `GET /wp-json/syteops/v1/leads/tracked-links/metrics`, answers 403 with `syteops_manage_read_only_key`; call the `leads.tracked_link_metrics` operation instead.
+- **Where:** create, rotate or revoke it on the **Manage API Key** card, in the **Read-only key** row under the **Full key** row. No API call can create or change a key.
+
+The full `som_` key is unchanged and can still call every operation.
+
 ## Minting and rotating a key
 
 API keys are managed entirely from the **SyteOps admin UI** — no WP-CLI or database access is required.
@@ -46,7 +56,7 @@ Keys are **encrypted at rest**; SyteOps never stores them in plaintext.
 
 Every operation, on every path, needs one of two things: a signed-in SyteOps admin, or a valid API key. Nothing else is checked at this step.
 
-- **API key:** a valid key may call every operation. It is not checked against WordPress capabilities.
+- **API key:** a valid full key may call every operation. It is not checked against WordPress capabilities. A read-only key may call only the operations listed under Read-only key above.
 - **Signed-in user:** the user must be a SyteOps admin. Holding `manage_options`, or the Administrator role, is not enough.
 - **Destructive operations** also need `confirm: true` in the request. See [Dispatch contract](./dispatch-contract#destructive-operations).
 

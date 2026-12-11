@@ -8,6 +8,855 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v1.8.000
+
+- Leads: a call email for a call that never rang a person no longer says Missed call. A call the caller left in the phone menu is titled "Call never rang anyone, caller left in the phone menu", and a call sent straight to voicemail is titled "Call never rang anyone". A call that rang and was not answered keeps "Missed call, not answered".
+- Leads: a call email goes 10 minutes after the call, as before. A call record the phone system no longer has is now asked for only twice, so the email goes about 12 minutes after the call instead of up to 16, and the record of a call longer than 5 minutes (which cannot be a voicemail) is read once and never waited for. The phone-menu settings card shows how many times a call was decided late and by how many seconds.
+- Leads: a new choice for calls on a line this site does not list: Ignore. A call on an unlisted line then makes no lead, email, callback or AI summary and keeps no caller data, so two sites can share one RingTonic account by listing their own lines. It works only while the site is Live, needs at least one listed line, and a settings import keeps this site's choice.
+- Leads: the Callbacks list shows each call on one line: the caller and number, how the call went, one lead status pill, one main button (Done, or Reopen on a closed call) and a menu for Mark as spam, Not a lead and Call. The pill sets the lead's status to Qualified, Contacted, New or Not qualified from the list or from the lead panel, and RingTonic is updated with it. A new Callbacks setting, on by default, turns the status control off.
+- Leads: the lead panel is one column (summary, contact, team note, status, share), with the call facts and the web source in a closed Call details block. After a status change the panel says RingTonic is updating and no longer shows RingTonic's old stage as the current one.
+- Leads: a lead on your New leads list shows a small Callback link when the same caller has a callback still on your Callbacks list and you have Callbacks access.
+- Leads: the periodic lead summary email now says what it is in its subject, such as "Daily lead summary: 3 leads" (also Weekly and Monthly), instead of "3 new leads", because it counts every lead created in the period. The instant digest keeps "new leads".
+- Call emails: a fresh phone-menu wait is no longer missed when many old waits are queued, so AI call summaries hold back for it as intended.
+
+## v1.7.244
+
+- Leads: the periodic lead summary email now says what it is in its subject, such as "Daily lead summary: 3 leads" (also Weekly and Monthly), instead of "3 new leads", because it counts every lead created in the period. The instant digest keeps "new leads".
+- Call emails: a fresh phone-menu wait is no longer missed when many old waits are queued, so AI call summaries hold back for it as intended.
+
+## v1.7.243
+
+- Leads: the Callbacks list shows each call on one line: the caller and number, how the call went, one lead status pill, one main button (Done, or Reopen on a closed call) and a menu for Mark as spam, Not a lead and Call. "View lead" is the arrow at the end of the line.
+- Leads: the status pill sets the lead's status to Qualified, Contacted, New or Not qualified from the list or from the lead panel, and RingTonic is updated with it. If someone else changed the lead first, the pill shows the status they set and nothing is overwritten.
+- Leads: the lead panel is one column (summary, contact, team note, status, share), with the call facts, the web source of a web lead and one "Open in admin" link in a closed Call details block.
+- Leads: after a status change the panel says RingTonic is updating, checks a few times and clears the line once the change has gone through, and it no longer shows RingTonic's old stage as the current one. A stage RingTonic holds that differs from the status is shown marked as differing.
+- Leads: a lead on your New leads list shows a small Callback link when the same caller has a callback still on your Callbacks list and you have Callbacks access. It takes you to the Callbacks card.
+- Leads: a new Callbacks setting, on by default, turns the status control off; the status then shows without a menu.
+
+## v1.7.242
+
+- Leads: a call email goes 10 minutes after the call, as before. When the call record cannot be read it used to be asked for again three times, so the email could take up to 16 minutes; a record the phone system no longer has is now asked for only twice, so the email goes about 12 minutes after the call, and the record of a call longer than 5 minutes (which cannot be a voicemail) is read once and never waited for. The email for such a long call that nobody is known to have picked up says how long it lasted and no longer says it could not check for a voicemail. The problem list shows how many seconds after the call began the slowest late phone menu decision was made. The card now says when an email goes. The setting for a call on a campaign with no phone line row has a third choice, Ignore them: no lead, no email, for a RingTonic account that two websites share; it is refused while there is no phone line row or call emails are not Live, a settings import never brings it from another site, and a call that names no campaign is never ignored. A long call whose record shows a voicemail is still sent as a voicemail, and a call record that is gone is reported as not checked. AI summaries wait for the next scheduled check while a phone menu call is waiting to be decided.
+
+## v1.7.241
+
+- Leads: a call email for a call that never rang a person no longer says "Missed call". A call the caller left in the phone menu is titled "Call never rang anyone, caller left in the phone menu", and a call sent straight to voicemail is titled "Call never rang anyone", each with one plain sentence saying no phone rang. A call that rang and was not answered keeps "Missed call, not answered". The Missed call switch, the people told and the lead behavior are unchanged.
+
+## v1.7.240
+
+- Leads: a leftover internal flag on each stored goal that nothing ever read is removed once, the next time an administrator opens the dashboard after the update. Lead tracking, the data layer option and every goal setting work as before, and importing an older settings file with the flag still works.
+- Documents: the PDF comment list also draws long lists faster (it no longer rescans every thread it has already drawn).
+
+## v1.7.239
+
+- Email look: in the branded emails for calls, reviews, welcome, documents and notices, a logo with no width chosen is now drawn at about 42 pixels tall (a square mark 42 pixels wide, a wide logo up to 208) by an explicit width every email program obeys, instead of as large as the picture file. A logo that is not an upload in the media library is drawn 120 pixels wide. A chosen width is unchanged.
+- Leads: the RingTonic card now says how many submissions in the last 30 days could not get a name on a contact RingTonic already had, because RingTonic could not confirm the contact had none. It shows a number only, and nothing at zero.
+- Documents: a document with hundreds of comment threads now opens much faster (drawing the list no longer rescans every thread it has already drawn).
+
+## v1.7.238
+
+- Leads: in the branded lead and callback emails, a site logo with no width chosen is now drawn at about 42 pixels tall (a square mark 42 pixels wide, a wide logo up to 208) by an explicit width every email program obeys, instead of as large as the picture file. A logo that is not an upload in the media library is drawn 120 pixels wide. A chosen width is unchanged.
+- Leads: a contact RingTonic already had, created by its own page script with no name, now gets the visitor's name from the form when RingTonic confirms the contact's name is empty. SyteOps checks the contact once, by the phone or email that matched it. A name already there is never changed, and when the check cannot confirm an empty name, no name is sent.
+
+## v1.7.237
+
+- Leads: on a site that asks first (opt-in) and runs Full Picture 11, a visitor who has not answered the cookie banner stays not tracked and nothing stored is deleted; the banner's Accept is picked up for about 70 seconds after the page loads even on a site with no Google tag, and again whenever Full Picture reports it. Known limit: such a visitor stays undecided for as long as they do not answer.
+- Leads: a Full Picture script that loads late, more than 10 seconds after the page, on a site without a Google tag is now waited for up to about a minute longer, so its answer is still applied. Nothing is tracked before it answers.
+- Leads: the setup status line for a consent tool that was not seen now says it is based on at least that many page views in the last 24 hours, and its count starts again after 24 hours.
+- Leads: the deletion job that blanks old call words now re-reads its own settings without overwriting other saved options held in a shared cache.
+- Leads: the consent documentation was completed: cookies Full Picture sets without a click, purging the page cache after switching Full Picture on, what counts as consent for the call-source tap, and the retention job limits.
+- Form emails: new switch "Drop the empty Message box when no message was written" (off by default). When a visitor leaves the message blank, the Message heading and its empty box, and the empty Message line of the reply link, leave the team email. A message with text is never touched.
+- Forms: a call button row can now leave its number out. New switch "Call button: use the published phone number" (off by default): such a row shows and dials the published phone number; a row with its own number is unchanged.
+- Forms: new switch "Privacy line inside the disclaimer, and a phone icon" (off by default). The privacy line moves into the form's own disclaimer text with a closing full stop, and the call button gets a phone icon. With it off, nothing changes.
+- The three new form switches are on the settings screen and can be read and changed through the Manage API, MCP and the command line.
+
+## v1.7.236
+
+- Leads: after this update the call-source tap goes quiet for visitors who ignore the cookie banner on sites running Full Picture 11 (it already behaved that way on version 10). It records a tap only after the visitor accepts.
+- Leads: a visitor who declined in WP Full Picture 11 is read as a refusal again when a form is sent. Full Picture 11 stores the choice in a new cookie format that the form capture could not read, so the form page's own tags could still be recorded for that visitor. Both formats are read now.
+- Leads: the conversion option that named WP Full Picture is now called "Push conversions to the data layer" and says what it does: it adds a conversion event to the data layer for a Tag Manager container. Behavior is unchanged.
+- Leads: the setup status now checks the site's home page for the consent tool when it is enabled, and says so when the page does not carry it (for example when the Full Picture integration is on but no Full Picture module is). A page that cannot be read is reported as unchecked, never as a problem.
+
+## v1.7.235
+
+- Leads: a new optional switch, off by default, makes the phone and address links in form email notifications safe. A phone link dials the number the visitor typed, an address link takes only an http or https address, and any other link built from a form field points nowhere. Email links are handled by the existing mailto switch.
+- Leads: a new optional setting holds the one phone number the site shows its visitors, stored in international format and separate from the staff callback number. Blank by default, in which case nothing changes. It can be read, set and cleared on the settings screen, from the command line and from connected tools.
+- Email look: a new optional footer text applies to form emails only. Blank keeps the shared footer text, and other emails are unchanged.
+
+## v1.7.234
+
+- Leads: connected tools (an API key, an Application Password or the MCP bridge) no longer see the internal visitor mark values in the Leads settings: the mark parameter, cookie name and value, and header name and value read as [set]. Signed-in people, the settings screen and the command line still see them. Sending [set] back leaves the stored value unchanged.
+- Leads: the help text for the internal user-agent rules now says the list is printed in every public page's consent config, so a private test-runner marker belongs in the private drop cookie.
+- Leads: the consent documentation was corrected: while the consent tool is absent from the page, the visitor's opt-in or by-location mode does not delete stored data; only a Global Privacy Control signal, a refusal from the site's own consent tool and an unmet consent cookie still do.
+
+## v1.7.233
+
+- Leads: sites that run the Full Picture consent tool no longer track a visitor when the tool is switched on in the settings but does not appear on the page. This holds in the optout, optin and geo modes: after 10 seconds the browser script tracks nothing and sends nothing, and the lead receiver now needs the consent flag before it accepts a visitor.
+- Leads: the setup status shows a line when the consent tool is enabled but not seen on the page.
+- Leads: a visitor whose consent tool is only slow, blocked or delayed keeps the attribution already stored in the browser. Not seeing the tool is treated as unknown, not as a refusal, so the first-touch source is left in place and is used again as soon as the tool appears and allows tracking. Stored attribution is deleted only after an explicit refusal.
+- Leads: this replaces the earlier statement in v1.7.228 that tracking follows its own consent mode. That no longer holds when the consent tool is absent from the page.
+- Leads: pages cached with an older tracker script send no consent flag and are refused until the cache refreshes.
+
+## v1.7.232
+
+- Leads: the "Send reports to" list now reads commas, semicolons and any spaces or new lines between addresses, never alters an address, and drops an entry that is not a valid address instead of mailing a wrong one; the screen says how many were dropped.
+- Leads: a new setting can blank the words of old calls (transcripts, voicemail words, the AI read and the AI call summaries) after a number of days you choose. It is off, and nothing is blanked until you turn it on and save a number of at least 30 days; staff notes and every call record, number and status are kept. A dry run counts what would be blanked, and turning it on over a connected tool needs confirmation.
+
+## v1.7.231
+
+- Remote management: one place to read and change the on or off state of features: the Review Portal mails and reminder, Social Publishing, Documents, Site Code areas, and the REST restriction, sign-in hardening, debug log guard and REST logging switches. A read shows the state in force; switching on anything that sends mail or outbound data or runs site code, and any change to a security switch, needs an explicit confirmation, and every change leaves a lasting record. Turning the REST restriction, sign-in hardening or debug log guard off is refused over a connected tool and stays a wp-admin action.
+- Remote management: the matching command line group lists, reads, switches on and switches off the same features, with the same confirmation rule.
+
+## v1.7.230
+
+- Security: a request that hides a REST route in its body is refused on the SyteOps webhook routes, including the home page and method-override spellings; the old query form keeps working. Emails that embed images are capped in number and size, and extra images go as remote images instead.
+- Form leads: a new form entry that reuses the number of a deleted entry makes its lead again, one entry makes one lead even if the submit fires twice, and a failed contact request in a full form test is now a failed test.
+- Held form entries: the list keeps a history of releases and deletions, the limit of 500 counts only entries still waiting, and past it a doubtful submission goes to the team as a normal lead marked as not held (the call admin is told once a day, on by default). Optional reminders at day 7 and day 25 are off by default.
+- Spam refusals are counted per rule, and a new browser rule needs at least 6 characters.
+- Call emails: a phone line can be bound to its campaign by an explicit, confirmed action (an optional automatic bind at a call is off by default), the status shows when a line was bound, the screen warns when transcripts arrive while Record calls is off, and the AI read no longer sends the lead's email address.
+- Call source: a call's website source is settled after the spam and veto outcome; two overlapping calls can show each other's source.
+- RingTonic: a failed contact push can be sent again with a confirmed action; a lead's name is filled in when the contact has none; the status lists what needs attention and warns about stale mapped fields and lost keys (a calls key removed on purpose no longer alerts).
+- Remote management: connected tools read lead addresses without query strings and without event payloads or hashed addresses; new read-only status reads cover the review notifications, the Kitchen outbox, GA4 yield and the privacy tools.
+- Privacy: the WordPress personal-data exporter and eraser now cover leads (by email address); the eraser keeps what another record shares and lists a RingTonic contact for manual deletion.
+- Consent: the Full Picture flag is sent only when the plugin is installed, and the free build of that plugin is recognized.
+- IndexNow: a failed send no longer blocks a resend, the card shows the last failure, the queue-full count and the key-file check, and a staging or development copy sends nothing.
+- Hot and warm lead rules never lower an automatic hot tier; a consent cookie name needs its value; a marked phone extension is cut before the number is read.
+
+## v1.7.229
+
+- Connected tools (an API key, the MCP bridge or an Application Password) now read call-back lists and details as if contact details were Masked: no caller name, number, summaries, transcript quotes or AI suggestions. Signed-in people in wp-admin and the portal are unchanged.
+- Call emails: a transcribed call that the summary email did not take is no longer closed with no email. It goes as a missed or answered email, and a missed call's summary says it was not answered. Sites in Preview will see these mails, to the call admin only, where they saw none before. Calls closed with nothing to send are now counted in the RingTonic status. A call that ended quietly on 1.7.228 can be reopened by a redelivered event within 2 days and then send a late answered email.
+- Call alerts: the receiver-key alert (off by default) now watches the webhook secret, the API key and the calls key, and names which one is missing. A key removed with its clear box no longer raises it.
+- REST restriction: an allow-list entry that would allow every path is refused on save and ignored if already stored, and a line with an accented letter is no longer split in two.
+
+## v1.7.228
+
+- Leads: when Full Picture is switched on but puts nothing on the page, SyteOps now waits 10 seconds, then follows its own consent mode, so events and attribution are no longer stuck. It still waits for Full Picture's answer when it appears.
+
+## v1.7.227
+
+- Forms: per-form rules for Fluent Forms, all off by default: a list of allowed values for hidden fields, a lower reCAPTCHA v3 pass mark, autocomplete hints, phone and length checks, a privacy line and a call button.
+- Leads: optional GA4 events for a form start, a sent form and a phone tap, under the event names your site already uses. Turning it on asks to confirm.
+- Email look: three off-by-default options for Fluent Forms emails: a credit line with your wordmark, a dark-mode plate and an iPhone font fix.
+- Form emails: a switch that makes email links in notifications safe, and an admin Resend now gets the inline pictures too.
+- Content Pipelines: a per-source option to scroll wide tables.
+- Every new option is off until you turn it on.
+
+## v1.7.226
+
+- Hide empty fields now also removes blank rows and blank heading blocks in hand-built form emails.
+- A form test link can opt in to the spam refusal, and the result is recorded without anything typed in the form.
+- Call card emails put the record link on the same line as the first footer text.
+
+## v1.7.225
+
+- Lead forms can now show US phone numbers as (555) 123-4567 while visitors type. Off by default, chosen per form and field. Fluent Forms only.
+- Numbers that are not 10-digit US numbers, and international or masked phone fields, are left as typed.
+
+## v1.7.224
+
+- New Call card email design: a white page, a large Call back button, clearer call details and one footer. Classic emails are unchanged.
+- Email look has a new accent line color for the Call card design.
+- Changing a form field map by script now asks to confirm when it would remove an existing field.
+
+## v1.7.223
+
+- Leads: a new spam filter for Fluent Forms refuses matching submissions before anything is saved. It has a preview mode that only counts.
+- Leads: browsers you mark as internal can record no lead, one cookie tells your analytics to skip them, and tap-only leads can be kept off the open lists.
+- Leads: phone leads now show the caller and each call (time, length, status, menu choice and call IDs) in wp-admin and on private pages.
+- Leads: form emails can carry your pictures inside the email, a Reply button, no empty rows, and the visitor as Reply-To.
+- Leads: a form test can send all mail from that submission to your safe inbox, and can keep the visit source on the hidden test lead.
+- Call emails can show the referrer and call IDs, a new alert warns when the phone system secret can no longer be read, and calls received in Preview are no longer emailed to the team after switching to Live.
+- Leads can now be set up by script, with a setup check that reports only on, off, set or empty.
+- Every new option is off until you turn it on.
+
+## v1.7.222
+
+- Leads: a form test link that does not work now shows a page saying so, because that browser is not in test mode. Saving an out-of-date Leads settings page is refused so it cannot undo a newer change. IndexNow sending can now be read and switched on or off by a connected management tool or a terminal command.
+
+## v1.7.221
+
+- Leads: form test links have a new full path option (the command `leads form-test-link` with `--full`). A full path test still sends its emails only to the safe inbox and makes a test lead that stays out of reports, and it also creates a RingTonic contact whose name starts with your test tag name, records the form_submitted conversion and notes the result on the form entry. It never writes to a contact without the test mark, and sends nothing when the tag name is blank. Links without the option work as before.
+
+## v1.7.220
+
+- Leads: a new Hot and Warm rule for Fluent Forms, off by default. An entry is Hot when the fields you name are answered and one of your patterns matches the message; everything else is Warm. It works with scoring off, sends no qualified webhook, can write the result into entry fields you name, and can add a Hot tag to the subject of the notification emails you list.
+
+## v1.7.219
+
+- Leads: when a form you hold entries for refuses a visitor, you can now show your own message with your phone number. Three switches on the Held form entries card, all off by default, cover a failed reCAPTCHA check, the spam trap, and a reCAPTCHA that is blocked or does not answer.
+
+## v1.7.218
+
+- Leads: a new opt-in in the Internal traffic card, off by default, drops a form submission's lead when the visitor's browser holds a private cookie that only you set, with a name and a long secret value of your choice. The form still saves its entry and sends its own emails, a signed form test still works, and nothing is sent to the CRM from SyteOps. Links and the internal cookie never trigger it.
+
+## v1.7.217
+
+- Leads: a new switch under Create contacts in RingTonic, "Also send the contact when no lead could be saved" (off by default), sends a form entry to RingTonic from the stored form entry when saving its lead failed, so the contact is still created and gets its form submitted conversion. It never sends a held, spam, test or internal entry, and never sends an entry twice. If it cannot tell whether an entry is spam or internal, it does not send it and the call admin gets the usual failure email. A limit per hour (20 until you change it, from 1 to 200) keeps a bad hour from flooding RingTonic; past it the entry is not sent and the call admin gets one note that hour. Turning it on sends contact details to RingTonic, so it needs the confirm step in the management tools and the command line, and turning it off drops what is waiting. Both settings can be read and changed there.
+
+## v1.7.216
+
+- Leads: two new switches in the Leads settings, both off by default, add choices to the private page. "Portal people can mark a lead Test Caller" adds a Test Caller choice to the New leads status list and to the Add a lead Source list. It marks the lead a test, so it leaves the lists and reports; no new-lead email or webhook is sent, and a test lead from the form is stored under the Other source. A test lead's callback closes if no real lead is on it, and its call is tagged in RingTonic when that setting is on. "Portal people can delete a New lead" adds a Delete lead button to each New lead. It asks first, moves the lead to Deleted and offers Undo for 15 minutes; it needs the WordPress trash, and only people with New leads access can use it. Nothing is sent to RingTonic. Both switches can be read and changed through the management tools and the command line.
+
+## v1.7.215
+
+- Leads: the last help texts and notices on the Leads screens that ran past 160 characters, such as the RingTonic calls card, the tracked links and privacy settings, the form contact settings and the call email and webhook secret notices, are cut to one short sentence that keeps what you need to act on, and the detail stays in the documentation.
+
+## v1.7.214
+
+- Leads: help text on the Leads screens that had grown to several sentences, such as the RingTonic calls card, the tracked links card and the form contact settings, is cut to one short sentence that keeps what you need to act on, and the detail stays in the documentation. The notices about the webhook signing secret and about deleting a lead are shorter too. The documentation now spells out the callback status rules, test call tags and what happens when the webhook signing secret cannot be read. No setting or behavior changes.
+
+## v1.7.213
+
+- Leads settings: How to store contact details and the default deal currency now sit in the Consent & privacy card, and the switch that stops new leads from a caller marked Spam sits under Spam in RingTonic. Who gets the call summary email, the follow-up reminder fallback and the weekly list is now ticked by name, like the Call emails card, and a list saved before shows up already ticked. The one RingTonic card is now three, connection, calls and callbacks, all saved by the one Save button. In Users, the Callbacks note no longer links to a page that is not there while Leads is off. Nothing already saved changes.
+
+## v1.7.211
+
+- Screens and notices: help text that had grown to several sentences, such as the FlowMattic input protection help, is cut to one short sentence that keeps what you need to act on, and the detail stays in the documentation. The management tools and the command line describe that protection in one sentence too. This covers settings help, licensing and backup notices, cache and GEO card help and a few email notes. No setting or behavior changes.
+
+## v1.7.210
+
+- Leads: a new switch in the Call emails settings, "AI summary when none comes" (off by default), writes a short summary with your AI provider when a call's transcript arrives and the phone system sent no summary of its own. It is used only for the summary email, only when contact details are stored in Full, and at most once for each call, however many people get the email; the email calls it the AI-written summary, and the phone system's own summary always wins. The caller-ID name, phone numbers, emails, links and street addresses are taken out of the words before they are sent, and the words are never stored or logged; a detail the caller says aloud in another way may still be sent. A daily limit (25 until you change it, from 1 to 500) keeps the cost down, and the call admin gets one email a day when the limit left calls without a summary. Turning it on sends call transcripts to your AI provider, so your privacy policy should say so. Both settings can be read and changed through the management tools and the command line, and turning the switch on or off needs the confirm step there.
+
+## v1.7.207
+
+- Email look: a new Email layout setting, Classic by default so your emails look as they do today, and a Footer bar color. Choose Call card to give call emails and call alerts a card look: a label beside the logo that says what the email is, the caller's name, number and city centered at the top with a First-time caller tag when it applies, a grid of buttons (only the ones that have something to open), the details in a bordered table, the call summary in a gray box and a dark footer band with an Open call record link. Other emails keep their look. It can be read and changed on the settings screen, with WP-CLI and with the Manage API.
+
+## v1.7.206
+
+- Leads: a new switch in the Call emails settings, "Show the page the caller landed on, as a path" (off by default), adds one Landing page row to every call email, such as /blog/bridge-loans/. It shows the path only, with no website name, no query and no link, at most 300 characters, taken from your phone system's own record of the visit (no cookie or script on your website). A page address that looks like it holds a person's detail leaves the row out, and Preview and test emails show a sample path. It can be read and changed through the management tools like the other call email options. Form emails are built by the form plugin and are not changed.
+
+## v1.7.205
+
+- Leads: the held form entries hold now has a site-wide score bar, from 0 to 1 and 0.3 until you change it, which every listed form without a bar of its own follows. A submission that scores below the bar is held and one that scores exactly the bar is not, and a score that cannot be read is still held. A website's own code can ask the hold to leave a form alone. Two new switches, both off by default, email the call admin once when the last five reCAPTCHA scores could not be read (at most once a day) and once for each reason holding is not working (switched off, no inbox, Fluent Forms not on reCAPTCHA v3, or the ticked forms gone); the emails hold counts, times and a reason in plain words only. The settings screen refuses a bar with more than two decimals instead of rounding it. The Held form entries card shows a warning while holding is off, and the held entries report that connected management tools read now shows the bar, the last hold, the holds in the last 24 hours and the alert times. The bar and both switches can be read and changed in the settings, through those tools and from the command line.
+
+## v1.7.204
+
+- Leads: a new switch under "Create contacts in RingTonic" in the Leads settings, off by default, emails the call admin once when a lead could not be sent to RingTonic after all the tries. The email gives the form entry number, a short reason, the time of the first try and how many tries there were, with a link to the lead, and holds no names, phone numbers or messages. It is a notice only: it does not send the lead again or fix it. No more than three go out in a day; any others wait for their turn. Turning the switch off also drops any alert still waiting. The email says the website's own push may have sent the lead since. The switch can also be read and changed over the management API and WP-CLI, and the RingTonic status read shows how the alert stands.
+
+## v1.7.203
+
+- Users and Integrations screens: the Callbacks access help now says what callbacks need (RingTonic on, contact details stored in Full, a WordPress user linked to the person) with links, the Associate WP User row says what depends on it, and the RingTonic member email and Kitchen member id help link to their setup cards. The RingTonic tile now reads as the master switch for call emails, callbacks, call source and spam handling, the Fluent Forms and Lead IP Block tiles gain a button to the Leads cards they feed, the PhantomStudio and SyteHero descriptions are shorter, and Kitchen has one pointer to its settings instead of two.
+
+## v1.7.202
+
+- Leads settings: clearer labels and pointers, no change in what anything does. A Jump to row at the top of the Leads settings lists the Calls cards and the Form emails cards, and a small row under the RingTonic card's title jumps to its parts. The RingTonic card is now "RingTonic: connection, calls and callbacks", says in one plain line what each of its three secrets is for, and its "Click-to-call" part is "Calling and callbacks". The contact details help now says that callbacks, calling and call emails with recordings need Full, and the Calling and callbacks part and the Call emails card link to it. Form test links and the Call back link point to the card that fixes what they are missing, with no setting key in the words, and Test callers, Test calls in RingTonic and Form test links point to each other. The "AI mapping" card is now "AI for Leads" and the AI read of call transcripts links to it, "Check now" is "Save first, then check now" because it leaves the page, and wording such as "hub operator" and "observe mode" is plain. Names now match across the screen: a call's line is always a phone line, and a person is User 3 as on the Users tab rather than user slot 003.
+
+## v1.7.201
+
+- Leads: new alert emails to the call admin, all off by default, in the Call emails settings: when call emails are overdue, when the call handler hits an error, when a call email could not be sent, and, if you choose it, when no calls have reached the website for a number of hours. Each problem sends one email (a kind never sends more than one every six hours or three a day, even when the problem keeps coming and going) and holds no phone numbers or names, and alerts can be limited to weekdays from 8 am to 6 pm in the site's time zone; an alert held outside those hours goes when they start, if the problem is still there. The RingTonic status report that connected management tools read now also shows the alert states, and the settings can be read and changed through those tools and the command line. When a site reroutes an email on purpose and marks it with the X-SyteOps-Sent-To-Reroute header, the "This email was sent to" line now names only who the copy really went to, or just says it was rerouted, and the header is removed before the email leaves.
+
+## v1.7.200
+
+- Leads: a call on a campaign that is not on a phone line row can now go to the call admin alone. A new choice under the line rows in the Call emails settings, "What happens to a call on a campaign that has no row", keeps today's behavior by default. Set to the call admin only, the call still becomes a lead, but its email goes only to the call admin, with a subject starting "Unlisted campaign:", the caller's number cut to its last four digits and no name, place, recording or words; with no call admin who can be emailed, the default people are told as before. A second switch, off by default, sends the call admin one short email the first time such a campaign is seen, naming the campaign only, and at most ten such emails go in a day. A row matches by campaign id, else by its exact name, so a row whose name was mistyped or renamed counts as no row: choosing the call admin only moves that line's mail to the call admin until the name is fixed, so the API asks for confirmation to choose it. Both can be read and changed through the API and from the command line, and the RingTonic status read shows their state.
+
+## v1.7.199
+
+- FlowMattic: a new setting under Admin > Other Options, "Protect FlowMattic from typed variable names" (on by default, and used only while FlowMattic is active), replaces every opening curly brace and every backslash in the text an incoming webhook carries with a look-alike full-width character, so a visitor cannot type the name of one of your FlowMattic Variables, build it from several fields, or hide it behind line breaks, backslashes or JSON escapes, and have its value filled in. A lead's text shows those look-alike characters where a brace or backslash was typed; the text and the lead are kept, nothing is dropped, JSON bodies keep working (the JSON is read first and only the text inside it is changed; a JSON body that holds no brace or backslash keeps its exact bytes, otherwise its spacing and escapes may change), other text is unchanged, no workflow is edited, signed webhooks keep working (the raw body is left as it came while FlowMattic's raw body capture is on), and it is safe next to the site template's own copy. Content your own site sends to one of its own FlowMattic webhooks (social posts, content-source forwards) is changed the same way, so switch the setting off for such a site. You can switch it off in the same place. The management API and the command line report whether the protection is armed and how many values it has changed, and switch it on or off. Steps that decode text later (URL or HTML decode, pattern extraction), the get-variable-by-name step and workflows started by some other route are not covered. Both forms of the webhook address (rewrite and REST) were checked in the FlowMattic 7.3.2 source and both apply the filter. See the developer documentation.
+
+## v1.7.198
+
+- Leads: a new switch under the Spam switch in the RingTonic settings, off by default, emails the call admin one short count each morning of the calls held back as spam the day before, from 8:00 in the site's time zone. It holds a count and a date and nothing about the callers, and a day with none sends nothing. The count is kept whether or not the email is on, the RingTonic status read shows it, and the switch can be read and changed through the API and from the command line.
+
+## v1.7.197
+
+- Leads: the call source line in call emails now reads "Likely website source" (small letters after the first word), and a visitor who came with no link or referrer shows as "Direct" and one whose first page is not known as "Unknown". Sources taken from your own links are shown exactly as written.
+
+## v1.7.196
+
+- Leads: with Leads turned off, the call back link tags in a Fluent Forms email now print nothing instead of their raw text; a template that wraps the link tag in its own anchor keeps an empty link. The RingTonic status report that connected management tools read now also shows when the last call event arrived, when the last receiving error happened, how many call emails are waiting or late, when the background watchdog last ran and whether it is running.
+
+## v1.7.195
+
+- Kitchen: changing the board or the workspace now cleans up the running card you leave behind. Before the new board gets its own card, the card on the old board is given its last description (it says the list is no longer updated, with no names, numbers or lines), the same text a card gets when you stop keeping the running card. This happens once, whether you change it on the card, with the management API or the command line, or by an import or a restore (the ten-minute check catches that), and a second save sends nothing more. If the old card is in another workspace and Kitchen refuses the saved token there, or Kitchen cannot find it, the site gives up on it after one answer and the status line on the card says so for 30 days, so you can remove the names in Kitchen yourself. While the sync is off, nothing is sent, so the old card keeps its text until you switch the sync on again. Cards for each item are not touched.
+
+## v1.7.194
+
+- Leads: a checklist at the top of the Click-to-call part of the RingTonic card lists what callbacks still need: the Leads module, the RingTonic integration, contact details stored in Full, the webhook signing secret (and that live notifications are not stuck in observe mode), a person with Callbacks access who is linked to a WordPress user, and, for placing calls, the calls key, a caller ID that RingTonic can use, and a person with Call access who is linked and has an email address. Each line is ticked when done, and an open one links to where it is fixed; the management API and the command line return the same lines. The Call emails and Website source of calls cards now say when this site is not told about calls, and the Website source card says when Call emails is Off. The Callbacks access field on the Roles & Users Leads tab notes when RingTonic is off or contact details are not Full. The RingTonic tile on the Integrations tab now describes what it does, shows how many callbacks steps are left and opens the RingTonic setup.
+
+## v1.7.193
+
+- Leads: when not every call is recorded, the answered call email no longer mentions a transcript. It says the call was answered, how long it lasted when that is known, and to call back if it still needs an answer.
+
+## v1.7.190
+
+- Kitchen: the Kitchen sync card moved from the Integrations tab to the Leads settings screen (Leads, then Settings), because Kitchen works only with Leads and most of what it needs is set up there. It now has one Save: the Save settings button at the bottom of the Leads screen saves the card too, and the card has no Save button of its own. A checklist at the top of the card lists what sending and receiving still need, ticked when it is in place, with a link to where each missing piece is fixed; the management API and the command line return the same lines. Only a SyteOps Admin sees the card. The Integrations tab keeps the Kitchen switch and a link to the card.
+
+## v1.7.189
+
+- Leads: the Website source of calls setting now does the whole job. A call on one of the listed campaigns takes the taps from the minutes before it and shows a Likely Website Source line in the call emails and the callback summary email: the source, or Uncertain when the taps came from different places, or Unknown when there was none. The answer is settled once per call, is kept on the lead (in the lead's API and export data, and as a last column of the CSV export), and every email about the call shows the same one. A call-started notice from your phone system settles it at once; without it the first later notice does. The Manage status read now also counts the calls settled. A line with the same name that your site adds to the call email is dropped while the setting is on. Taps are not proof: a faked tap can make a call read Uncertain. The privacy paragraph in the Lead Attribution guide now covers the matching.
+
+## v1.7.188
+
+- Kitchen: Save Changes on the Integrations tab now saves the Kitchen sync card too, so the card's own button is no longer needed (it still works and saves just the card). A changed card is checked and saved first; if a value is refused, or a changed Kitchen address turned sending and receiving off, the page stops there, the card says why, and everything you typed stays in place. A token or secret is saved only when typed or pasted, and a blank one keeps the saved one, as before.
+
+## v1.7.186
+
+- Kitchen: the running card is now assigned to the person chosen under Record actions as and due today (your site's time), so it shows in their My Tasks in Kitchen. Each person has a Kitchen member id on the Users screen (Leads tab), shown only while the Kitchen integration is on. A new Assign the running card switch (on by default; also in the API and on the command line) turns the assignee and the due date on or off. With no member id the card gets a due date only, and if Kitchen refuses either the card is still updated and the status line says so.
+
+## v1.7.185
+
+- Kitchen: the sync now keeps ONE running card per site that lists everything open, instead of a card for each callback and lead. It is titled Open callbacks and leads with your site's host name, sits in Ready for you, and has a Callbacks and a Leads section with one line for each open item, such as Jane Roe, (616) 555-0143, Wants quote, 2026-12-04, CB-61. Closing a callback or lead takes its line off and reopening puts it back; a deleted lead or a change from Full to Masked takes the names off the card within seconds, a deleted callback or blanked name within about 10 minutes, and leaving the running card sends one last description with no names. The sync rewrites the card's description, so add your own notes as comments. A name and phone number appear only when contact details are stored in Full. Sites that already send cards switch to the running card; the older cards stay as they are, and a Cards setting on the card, in WP-CLI and in a connected management tool returns to a card for each item. Two new switches, Send callback cards and Send lead cards, choose what is sent. See the Kitchen page for the privacy note.
+
+## v1.7.184
+
+- Leads: you can now choose the day the weekly callbacks list goes (Monday stays the default for every site), in the Weekly callbacks list settings, through the API and from the command line. It still goes at 8:00 am site time, and changing the day moves the next send at once without sending a week twice or skipping one. The settings text now says 8:00 am (it said 7:30). The Kitchen integration tile now shows the Kitchen logo. A list that was missed is made up even after its week ends, but turning the list back on after a long break waits for the next chosen day.
+
+## v1.7.183
+
+- Leads: a new Website source of calls setting (off by default) keeps one small record each time a visitor taps your website phone number, so a later release can show where a call came from. It is kept only when the visitor has agreed to analytics and only while that number is listed, holds no name, phone number, email address or IP address, and is deleted within three hours. For now it only keeps the taps; your call emails do not show the source yet. Set it under Leads, Settings, from a terminal or through a connected management tool.
+
+## v1.7.181
+
+- Kitchen: the card now shows the last refused delivery, such as "Last refused delivery: 2026-12-06 14:03, signature did not match.", next to the last signed one, so you can tell Kitchen sending nothing from Kitchen being refused. A settings read through the Manage API or WP-CLI carries the same refusal time and reason.
+
+## v1.7.180
+
+- Screens: the help text on the call back link, held entries, form test links, test callers, call summary email and Kitchen cards is now one short sentence each. The full explanations stay in the documentation.
+
+## v1.7.179
+
+- Leads: the line "This email was sent to: Name (address), ..." can now be added to the email your team gets for a Fluent Forms lead. A new **Sent-to line in form emails** switch (off by default) turns on one merge tag for your form's email template, and the line appears wherever you put the tag. It names only your team: it is left out of the visitor's own copy, out of any email that goes to an address that is not a person in Users or a shared mailbox, and out of any email whose recipients another plugin changed on the way out. A held or test copy names only the inbox it was sent to. The settings card and a settings read name any form whose email uses the tag but cannot draw the line, and why. The switch is on the Leads settings screen, in WP-CLI and in the Manage API.
+
+## v1.7.178
+
+- Kitchen: changes now show on your Kitchen board within a few seconds instead of about a minute, including a callback closed from Kitchen. When a Done or Not a lead label has been handled, the site now takes that label off the card again. When your site declines to apply a label (the callback was already closed or the chosen person may not act on it), the card goes back to the list that matches the callback's real status and gets a short note that names only the reference and a reason code, never a name, number or email address. Nothing is sent while the sync is off or its token is missing. On a LiteSpeed server that does not let a page keep working after it is sent, the quick send does not run there and the scheduled task sends the change instead.
+
+## v1.7.177
+
+- Kitchen: a Kitchen portal with its own address (white-labeled) can now be connected. A new **Kitchen address** field on the Kitchen sync card takes the portal's host name, such as portal.example.com; left empty, the workspace's kitchen.co address is used as before. The card shows exactly where the API token is sent, and the token goes only to that address, over https. Only a SyteOps Admin can set the address, on the card: a connected management tool and WP-CLI can read it but not change it, and an import or restore always keeps this site's own. Changing the address turns sending and receiving off until they are turned on again. **Test connection** now says which check failed (the members check or the board check) and what kind of answer came back.
+
+## v1.7.175
+
+- Kitchen: a Done or Not a lead label added in Kitchen can now close a callback on your site. A new **Receive label changes** switch on the Kitchen sync card (off by default) accepts Kitchen's signed webhook at the address the card shows: adding the Done or Not a lead label to a callback's card in Kitchen marks that callback done or not a lead, recorded as the person chosen under **Record actions as**, exactly as the buttons do. Nothing else done in Kitchen changes the site, a callback that is already closed stays as it is, and each delivery is acted on at most once. A delivery without a valid signature changes nothing and is told nothing. The card shows the last signed delivery, so the first one can be checked with receiving still off. A connected management tool and WP-CLI can read the Kitchen settings and turn sending and receiving on and off; neither can read or set the token or the webhook secret. A delivery that arrives again, however much later, changes nothing; when Kitchen does not say which label was added, a card with more than one label is left alone; and a flood of bad requests from elsewhere never blocks Kitchen's real deliveries. The status line also names a chosen person who has no slot on the Users screen or may not act on callbacks, and saving the card gets a person who may act ready to record actions. A card closes its callback from Kitchen only while it has no other label; when a label change is left alone for that reason, the status line says so.
+## v1.7.174
+
+- Leads: a one-tap "Tap to call back" link can now be put in the email your team gets for a Fluent Forms lead. A new **Call back link in form emails** setting (Off, Preview or Live; off by default) turns on two merge tags for your form's email template, one that draws a finished button and one that gives the link alone. Each team member who may place calls gets their own link, so the call back is placed as them. Preview gives the link only to the call admin's copy, and Live to every copy that goes to one team member. The visitor's auto-reply, an outside address, a list of recipients, and held or test submissions get a plain phone link, or nothing for the button, and so do the visitor's confirmation message and a form's other connected services, because the link goes only into your team's email. If another plugin adds a recipient after the link is placed, the link is taken back out. The settings card warns when Preview names a call admin who cannot place calls, calling is not set up, or (in Live) nobody can place calls. The setting can be read and changed on the settings screen, from WP-CLI and through the management API.
+
+## v1.7.173
+
+- Leads: held form entries can now be released or deleted. A new **Held entries** card on the Leads dashboard, for SyteOps Admins only, lists every held submission with its form, reason, score, bar, times and state, and how many were held because no score could be read. **Release** sends a held entry on once, a few minutes later from WP-Cron, as if it had just arrived: the team's emails, the visitor's auto-reply, every form integration, Leads and RingTonic. It is refused for an entry that is spam, in the trash, or still waiting for approval or confirmation in Fluent Forms. **Delete** permanently removes the Fluent entry at once; otherwise it is deleted 30 days after it was held. Both ask for a confirmation first. A released entry can never be sent again, and a release that is cut short is shown as interrupted and never repeated. The card warns when a release has waited more than an hour, which usually means WP-Cron is not running. A connected management tool and WP-CLI can list, release and delete held entries, and must confirm each release and delete.
+
+## v1.7.172
+
+- Leads: doubtful form submissions can now be held instead of refused. A new **Held form entries** card in the Leads settings (off by default) holds a submission to each ticked Fluent form when Google reCAPTCHA v3 scores it below that form's bar (0.3 by default) or no score can be read: its emails, the visitor's auto-reply included, go only to the chosen held entries inbox with **[HELD: ...]** in the subject, it is not added to Leads or pushed to RingTonic by SyteOps, and no other form integration runs. The entry stays in Fluent Forms with a note and is permanently deleted 30 days after it was held. Payment forms, forms without a reCAPTCHA field, sites that load another captcha on every form, and form test links are never held. The card warns when a bar is not 0.3. A connected management tool can read and change the settings and must confirm a change of inbox. Importing a settings file never changes the switch or the forms.
+
+## v1.7.171
+
+- Leads: form test links can now be made. A new **Allow form test links** switch (off by default) in the Leads settings lets you make a signed link from WP-CLI, lasting 5 to 60 minutes (30 by default). A browser that opens it has its Fluent Forms submissions handled as tests until it expires: their emails go only to the safe inbox for test calls with **[TEST]** in the subject, no form integration runs, and the lead is marked as a test. Links need the safe inbox to be set. Turning the switch off stops new links only: a link already made keeps working until it expires. The rotate option stops every earlier link at once, and it works even while the switch is off or the site is not ready for tests. A connected management tool can read and change the switch but never makes a link. Importing a settings file never changes the switch.
+
+## v1.7.170
+
+- Leads: the groundwork for signed form test links. A browser holding a valid link has its Fluent Forms submissions handled as tests: their emails go only to the test inbox with **[TEST]** in the subject, no form integration runs, the website tracker stays off, the lead is recorded as a test and the entry carries a note saying so. When a test entry is approved or confirmed later, it is still handled as a test, and any other entries processed in the same step are not. Nothing can make a link yet, and every other submission is unchanged.
+
+## v1.7.169
+
+- Leads call emails: a new **Call summary** switch on the Call emails card (off by default) sends one email for each transcribed call with no voicemail, titled **Call summary:** and the caller, with the call's length, your phone system's own summary, the Call ID and the Call SID. The transcript itself is never in the email, and the summary needs contact details stored in full. Whether a call gets it is decided when its transcript arrives. A transcript that arrives after an answered call email already went sends the summary once, titled **Call summary after an earlier email about this call**, while the one follow-up switch is on. With the Call summary switch off nothing is summarized. The late note on call emails now counts from when the call ended, so a long call no longer shows it wrongly.
+
+## v1.7.168
+
+- Leads call emails: when a voicemail turns up after a missed or answered call email went, or its written words after a voicemail email went without them, one follow-up email now goes within two days, titled **Voicemail after an earlier email about this call**. It follows the voicemail email's own rules at that time and never goes twice for one call. A new switch on the Call emails card, **One follow-up when a voicemail comes late** (on by default), turns it off. No follow-up goes to a caller marked as spam after the first email, or when the first email reached nobody.
+
+## v1.7.167
+
+- The **Email look** settings now also apply to your call, review, welcome, document and compatibility emails. If you filled in any of those fields, or your site's code sets the email look, these emails change with this update; if not, they look as before. A Review Portal branding override still wins on review, welcome and document emails. On these emails a chosen logo with no width keeps the old height limit, and a footer wordmark stands on a white plate in dark mode. New: preview your branded emails with made-up data through the Manage API or WP-CLI; the preview sends nothing. A new Use this email look switch (on by default) turns the whole look off without losing what you filled in. Fixed: the two section headings of the review digest email could not be seen in dark mode.
+
+## v1.7.166
+
+- Leads call emails: before a missed or answered call email goes, SyteOps now checks the call record for a voicemail and sends the voicemail email when there is one (none at all if your Voicemail switch is off). It also checks calls of a kind you switched off. An email says **Call answered** only when the phone system tags the call picked-up; otherwise it says **Call ended, no voicemail**, or that the voicemail could not be checked. The Call emails card now counts call records it was not allowed to read, and calls of a switched-off kind whose record never showed whether there was a voicemail.
+
+## v1.7.165
+
+- New **Email look** settings on the General tab: logo, button, link and text colors, font and footer line for the lead, callback and lead alert emails. Nothing changes until you fill a field in. Image and link addresses must start with https (images as .jpg, .png, .gif or .webp), and a color you choose that would be hard to read, on a button or as a link, is replaced with a readable one. Tick "Use my colors exactly as entered" to keep your button, hover and link colors; the card then warns about low contrast instead.
+
+## v1.7.164
+
+- Leads: you can now set the address of your call page under Leads, Settings, Call emails, and call emails then carry an Open the call page button. It is empty by default, and an address your site's own code already supplies still wins.
+
+## v1.7.163
+
+- Leads: groundwork for moving a site's own custom code into SyteOps. A new check lets that code stand down once SyteOps does the same job; no job has moved yet, so nothing changes on a site.
+
+## v1.7.162
+
+- Leads: on a phone menu line, a call your menu tags `no-ring` (sent to voicemail without ringing) with no message left is emailed as a missed call that says so, instead of as an answered call.
+
+## v1.7.161
+
+- Leads: a Mark as spam button on call emails and on the new-lead email for calls. It opens your page and asks first, nothing changes until you confirm, and Undo puts the callback back as it was, unless that number has called or written since. A caller with no callback can now be marked too.
+
+## v1.7.160
+
+- Manage API: secret variable values are no longer returned. Management tools see a masked placeholder and whether a value is set, new variables are secret unless marked otherwise, and sending the placeholder back never overwrites the stored value.
+
+## v1.7.159
+
+- Leads: a Record calls switch for sites where not every line records calls. Off, answered calls reopen closed callbacks, and the Monday list, call emails and portal stop expecting a transcript for every call.
+
+## v1.7.158
+
+- Portal Documents now accept PDF files up to 25 MB, with page pins and an Allow download switch.
+
+## v1.7.157
+
+- Portal Documents: the editor of a web page document has two views. Visual shows the page as formatted text with the same formatting toolbar as the content portal (bold, italic, underline, strikethrough, Heading 2, Heading 3, bulleted and numbered lists, insert and remove link, clear formatting); HTML is the code box. Both edit the one copy of the text, so saving, Save automatically, the saved history, Send, Update and Load an HTML file work the same in either. Switching views changes nothing, and an edit changes only what you edited. Pasted text is cleaned. A page with its own styling, classes, tables, scripts, forms, embedded media or comments stays in the HTML view, with a line that says why, so its layout is never rewritten. Each person's choice of view is remembered in their browser. The visual view needs a site served over https. PDF documents have no editor.
+
+## v1.7.156
+
+- Email: team emails about calls and leads now say who they were sent to, under the message, with each name and address. The line is left off a copy a site redirects and any email that reaches an address on no user slot or shared mailbox.
+
+## v1.7.155
+
+- Leads: reopening a test caller now says when the number is still on Test callers, and unmarking one lead no longer reopens a caller you marked as a test while its other leads are still marked.
+
+## v1.7.154
+
+- Leads: test calls can now be tagged in RingTonic. The new switch is off until you turn it on, the tag name can be changed, and removing a later test mark takes off only the tag that was added for it.
+
+## v1.7.153
+
+- Leads: SyteOps Admins can now mark a whole caller as a test from the Callbacks card (Test caller), optionally adding the number to the test callers. Test callers are hidden from the closed list until Show test callers is on, and Reopen takes the marks off again. See [Callbacks](./features/callbacks#mark-a-test-caller).
+
+## v1.7.152
+
+- Leads: the Leads screen can now mark a lead as a test, or take a later mark off, from its row, its own page or for several ticked leads at once (SyteOps Admins only). Test leads are now hidden in Recent leads until you press Show test leads. See [Lead Attribution](./features/lead-attribution#marking-a-lead-as-a-test-later).
+
+## v1.7.151
+
+- Leads: a lead can now be marked as a test after it arrived, through the Manage API, and that mark can be taken off again. A marked lead drops out of reports, counts, exports and the client's lists, nothing more is sent for it (nothing already sent is recalled), and its callback is closed when no real lead is left on it. A lead that arrived as a test always stays one. See [Lead Attribution](./features/lead-attribution#marking-a-lead-as-a-test-later).
+
+## v1.7.150
+
+- Leads: call emails now let you tap to call. The caller's number is a phone link and a Call back button places the call in one tap for people with Call access, and dials the number for everyone else. Call details start with the call's direction, and voicemail emails can have a Play voicemail button. See [Callbacks](./features/callbacks#call-emails).
+
+## v1.7.149
+
+- Leads: every call email now shows the caller's phone menu choice in the call details, not only Preview and test emails. See [Callbacks](./features/callbacks#call-emails).
+
+## v1.7.148
+
+- Shared mailboxes: an address containing `*`, such as the hidden form a management tool lists, can no longer be saved over a mailbox's real address.
+
+## v1.7.147
+
+- Leads: callback emails (call summaries, reminders, the Monday list, session summaries and shared notes) now go only to the email address saved on a user slot in **Users**. A linked WordPress account's email address is no longer used. See [Callbacks](./features/callbacks#call-summary-emails).
+- Users: on sites using Leads, when your site updated, each user slot with no email address got its linked WordPress account's address once, so the same people keep getting their emails. The copied address is also used by call email lists and by that slot's FlowMattic email variables. A notice names the slots that were filled; an address you clear later is not copied again, and if a filled slot's address becomes blank again the notice comes back as a warning naming it.
+- Leads: a callback email that goes to nobody because the people it was for have no email address saved is counted on the **Call emails** card under **Problems so far**, as is a callback email given up because that one-time copy never finished. A filled slot whose address is blank again is listed there too.
+- Users: a shared mailbox named in the call email settings cannot be deleted, even while Leads is off. Two changes to the shared mailbox list at the same moment no longer undo each other.
+
+## v1.7.146
+
+- Manage API: every call email setting can now be set, the phone line rules included. A list with any mistake in a row is refused whole.
+- Manage API: new `leads.test_callers_set` adds and removes test callers. It answers with counts only and never repeats or records a number.
+- Manage API: setting, changing or removing any of a person's email addresses (`email`, `ringtonic_email`, `email_personal`, `email_alternate`) now needs `confirm: true`. See [User management](./features/user-management#changing-an-email-address-with-a-management-tool).
+- The optional REST request log keeps no query string for the Manage API's dispatch route, and keeps its body only when it is JSON naming an existing operation other than `test_callers_set`.
+- Manage API: `leads.ringtonic_status` lists the phone lines seen on calls, with any phone number in a name hidden, and the call email mode and problem counts.
+
+## v1.7.145
+
+- Leads: a phone line can be set to **Decided by the phone menu**: tags on each menu choice say who is told and whether the call is a lead. See [Call emails](./features/callbacks#call-emails).
+- Leads: a **Preview** or **[TEST]** call email on such a line says how the menu decided, and the **Call emails** card lists any problems with the wait.
+- Leads: a call waiting for the phone menu is never stuck when the site's scheduled tasks stop or run late: the next notification of any call finishes it.
+- Leads: the temporary **Menu tags on test calls** table is removed, with what it stored.
+- Manage API: `leads.ringtonic_status` drops `tag_probe` and adds `call_menu`.
+
+## v1.7.144
+
+- Leads: your website's own code can add rows, such as a likely website source, to call emails. Rows that cannot be read are left out and counted on the **Call emails** card under **Problems so far**. See [Call emails](./features/callbacks#call-emails).
+- Leads: a call page link filter that fails now costs the **Open the call page** button only, never the email.
+
+## v1.7.143
+
+- New: **Shared mailboxes** on **Roles & Users** hold addresses that are not a person, such as a team inbox, each with a label and an optional phone menu name. See [Shared mailboxes](./features/user-management#shared-mailboxes).
+- Leads: a shared mailbox can be picked as the call admin, a default or line recipient and the test callers' safe inbox. A mailbox that a call setting names cannot be deleted.
+- Manage API: new `mailboxes.list`, `mailboxes.set` and `mailboxes.delete`; every change needs `confirm: true`.
+- Shared mailboxes travel with Users and full exports. Importing a file from another website never changes this site's mailboxes.
+
+## v1.7.142
+
+- Leads: on the **Call emails** card, each line row has a new choice, **Calls on this line are**: **A lead**, **Not a lead** or **A private direct line**. A line marked not a lead or direct makes no lead, callback or call history while call emails are **Live**, and in **Preview** only for calls from your test numbers. See [Call emails](./features/callbacks#call-emails).
+- Leads: **A private direct line** emails only the people ticked for that line, and must name at least one.
+- Leads: new switch **Also send every call email to the call admin**, off until you turn it on.
+- Manage API: new Leads setting `call_email_admin_copy`; changing it needs `confirm: true`.
+- Leads: in a **Preview** or **[TEST]** call email, what would happen live is now a box below the call details: **Counts as a lead**, **Would go to** and **Phone line setting**.
+- Leads: call emails and notices name people by first name, without the user slot number. A caller ID that is only a place, such as a city and state, no longer stands in for the caller in the subject.
+- Leads: while call emails are **Live** with a line marked not a lead or direct, a transcript or recording notice that arrives before the call's first notification is not added to callback history.
+
+## v1.7.141
+
+- Leads: a **Preview** call email, and the **[TEST]** email of a call from a test number, now list **Kind**, **Lead** (yes or no), **Would tell** and **Matched line**, so you can check a setup line by line. See [Call emails](./features/callbacks#call-emails).
+- Leads: **Menu tags on test calls**. For calls from your test numbers only, the **Call emails** card shows whether RingTonic sends the phone menu's tags with each notification, and whether its call record has them about 0, 1 and 5 minutes later. Only the last 4 characters of the call's id and tags made of small letters, digits and hyphens are kept.
+- Manage API: `leads.ringtonic_status` adds `tag_probe`.
+
+## v1.7.140
+
+- Leads: the **Call emails** card now lists the eight kinds of news RingTonic should send this site, with when each was last seen. While call emails are on and calls are arriving, one that has never been seen is marked: either it has not happened yet, or the webhook does not send it. See [Call emails](./features/callbacks#call-emails).
+- Leads: if the site's security keys change, test numbers stop matching and calls from them count as real calls. The **Test callers** card and the Leads screens now say so, and the call admin gets one email. Tick the old numbers to remove them, type each number again and save.
+- Manage API: `leads.ringtonic_status` adds `events_required`, `events_seen` and `test_list`.
+
+## v1.7.139
+
+- Leads: **Call emails**. One email per phone call: a voicemail with its recording and transcript, a missed call, or, if you switch it on, an answered call with no transcript. Set it up on the new **Leads → Settings → Call emails** card, with a **Preview** mode that sends only to the call admin. See [Call emails](./features/callbacks#call-emails).
+- **Action needed:** call emails replace the voicemail email, and its settings are not carried over. A site that had the voicemail email on sends nothing until call emails are set up.
+- **Action needed:** the safe inbox for test calls is now a person (a user slot), not a typed email address. A saved address must be chosen again, or test calls send nothing.
+
+## v1.7.138
+
+- Leads: the voicemail email goes to a user slot only at the email address saved on that slot in **Users**. A linked WordPress account's address is no longer used, and a slot needs no WordPress account. Check that every slot you named has an email address saved.
+- The **Voicemail email** card names any slot that gets nothing. When others are named for the call, the fallback address gets one notice about the slot; when nobody is left, it gets the usual notice.
+- Call-back share and summary emails are unchanged.
+
+## v1.7.137
+
+- Leads: the Delete permanently window now tells you when some scheduled sends or syncs for the lead have not run yet. If one runs before you confirm, the delete is refused and nothing is removed; wait, then open the window again. The delete preview of the Manage API answers the same in a `warnings` list, and a refused confirmation names this as a common cause. What gets deleted, and when a delete is refused, are unchanged.
+- Leads: tidier spacing in that window, and the two buttons of the Deleted list line up on a phone.
+
+## v1.7.136
+
+- Leads: My other business numbers. Under the RingTonic settings you can list up to 20 numbers your business owns that can show up as the caller, for example an old main number that now forwards its calls. A call showing one of them makes its own lead and is never added to another call's lead or withheld as spam; the number cannot be a test caller, is never blocked in RingTonic, marked junk there, or bound to, read from, written to or deleted as a RingTonic contact. On its callback, Spam, Not a lead and Done change no lead, a new missed or short call reopens it after Not a lead or Spam (a Spam one stays while a RingTonic block this site made is still on the number, so Reopen can remove it), and the AI read can reopen it but never closes it or fills a contact field. A configuration import from another site keeps this site's list. The list is empty by default and then nothing changes.
+
+## v1.7.135
+
+- Leads: voicemail email. Each voicemail can be emailed, with its transcript and recording, to the people you name for its campaign, one email per person. Off until you set it up under **Leads → Settings → Voicemail email**.
+- You can name who receives voicemails from an unknown or unnamed line (empty until you fill it). A voicemail nobody is named for sends only a notice, without recording or transcript, to a fallback address; Preview mode sends only to that address.
+- If an email is refused with the recording attached, the next try for that person goes without it, with the call link.
+
+## v1.7.134
+
+- Groundwork for emailing a voicemail recording: the email sender can attach a private temporary file, and the recording can be fetched safely from RingTonic. Nothing uses it yet, so no screen or email changes.
+
+## v1.7.133
+
+- Kitchen integration, second part: while Sync with Kitchen is on, each caller or lead gets one card on your Kitchen board, and the card follows the status: waiting work in Ready for you, follow-ups in Scheduled with their date, closed ones in Done. Cards carry only a reference, the status, the channel, the date and a link back to WordPress, never names, phone numbers, emails, notes or summaries. A card that already has the reference in its title is taken over instead of duplicated. Test and held submissions never make a card. Switching the sync on sends only callbacks still waiting and New leads from the last 14 days, with limits, not your history. The sync now needs all five list ids and no longer needs the webhook secret. Changes made while a setting is missing are sent once it is complete, a Kitchen outage drops nothing, and if the answer to making a card is lost, no second card is made. Nothing done in Kitchen changes your site yet.
+
+## v1.7.132
+
+- Leads: test callers. A new Test callers card in the Leads settings (shown while the RingTonic integration is on) holds up to 20 phone numbers and one safe inbox. A call or voicemail from a listed number is a test: it makes no real lead and no callback, nothing goes to the AI read, the automation or CRM webhooks or RingTonic, and reports leave it out; the Leads screen still lists it, marked Test. Its new-lead email goes only to the safe inbox with [TEST] in the subject, follows "Email me on each new lead", and is not sent when no safe inbox is set; it carries no reply-to address. Only an incoming call from exactly that number matches, and a withheld or short number never does. Your business numbers are refused on save and a call from one is always a normal call, so forwarded calls are never hidden. Importing another site's settings file keeps this site's list and safe inbox. The number itself is not kept: the screen shows its last four digits. The list is off until you add a number. A site that used its own code to redirect test calls can retire it after adding its numbers here; email that your site or its automations send outside SyteOps is not affected.
+
+## v1.7.130
+
+- Kitchen integration, first part: switch Kitchen on under Integrations and a Kitchen sync card appears on the same tab. It stores the Kitchen workspace, the ids of the lead board and its lists, milestones and labels, the person Kitchen actions will be recorded as, and the API token and webhook secret. The token and secret are stored encrypted, are never shown again, and are left out of exports, backups and FlowMattic. Importing another site's configuration file or backup keeps this site's Kitchen settings unless you confirm it, and never turns the sync on. On the Backups tab, the switch that confirms this when you restore now reads "Also apply this file's lead contact and Kitchen sync settings". Test connection checks that the token works and can see the board. The sync switch is off by default, and this version sends nothing to Kitchen and receives nothing from it. See the Kitchen Integration page for setup.
+
+## v1.7.129
+
+- Callbacks: voicemail messages from RingTonic. When your RingTonic webhook is also subscribed to `voicemail.received` and `voicemail.transcribed`, a new caller's voicemail makes the lead, with the usual new-lead email once. While contact details are stored in Full, it returns a Done, Returned, Expired or Held caller to the waiting list (never one marked Not a lead or set to a follow-up), the call reads Left a message with its words, and the AI read of the message only suggests: it never changes or closes anything from a voicemail. On every site with AI reads on, the AI now waits 10 minutes before it reads the transcript of a call the lead made to you, so that a voicemail from the same call arrives first; calls your team placed are read as before. If another call or a status change has happened on that callback since the call being read, the AI only suggests. The Monday list counts a call that has only a voicemail. The link to the recording is never stored or sent, and SyteOps sends no voicemail email. Sites that do not subscribe see no other change.
+
+## v1.7.127
+
+- Portal Documents: autosave now saves while you type (at most two seconds after a change) instead of waiting for you to stop, and the status says Saved only when everything you typed is saved. A Save automatically switch lets each person turn this off; then a Save button saves, leaving the page warns about unsaved changes, and Send and Update ask you to save first. A Saved history card keeps the last 30 saved copies of a web page draft, with who saved each and when: preview any copy in the draft preview, or restore it. Restoring keeps the current draft in the history first, so a restore can be undone. A saved copy is never changed once kept: before a save replaces the draft, the draft is kept when the newest copy is ten minutes old, someone else is saving, the change is large (a quarter shorter, emptied or mostly replaced) or a file was loaded, so a bad paste never takes the earlier text with it. With Save automatically off, a tag beside the status line says so. A busy server is asked again less often, up to every 30 seconds. PDF documents keep no saved history.
+
+## v1.7.126
+
+- Portal Documents: an Update button puts your saved draft into the newest sent version in place, with no new version number and no email, and readers see a quiet Updated date. Each sent version now keeps the title it was sent with, so a rename reaches readers only through Send or Update. A comment posted from a page opened before an Update is not saved: the page asks for a reload and keeps the typed text.
+
+## v1.7.125
+
+- Portal Documents: while Documents is on, the plugin menu has a Documents item for the people who manage documents. A person set up under Users with a linked account now sees the documents shared with them, newest first, on their personal page.
+
+## v1.7.124
+
+- Portal Documents: on a new PDF the title stays editable during the upload and is saved, the page number of a PDF can be typed to jump to a page, changing pages no longer shifts the PDF, and the guide gives the nginx rule that closes the private storage folder. PDF documents are not yet available.
+
+## v1.7.123
+
+- Portal Documents: PDFs load their fonts and image decoders on sites whose firewall blocks those file types, and the notice says whether text or images may be missing. PDF documents are not yet available.
+
+## v1.7.122
+
+- Documents screens now have the same design as the content review portal: its top bar, cards with title strips, side column for sharing and sending, buttons, drop-down arrows and delete confirmation, on the staff list, the editor, a new document, the reader page with its comments and the Documents card on the personal page. Remove is a small button (full tap size on phones and touch screens), lines such as Added. are evenly spaced, and file sizes read KB and MB. Size limits are unchanged.
+
+## v1.7.121
+
+- Fixed: on the private page, the "Edit name" button on a New leads card is smaller and lines up under the name and number, and the rename form and its buttons are evenly spaced and aligned.
+
+## v1.7.120
+
+- Fixed: custom role cards on a user's Roles tab now match the Role(s) cards, so role names no longer break in the middle of words.
+
+## v1.7.119
+
+- Groundwork for PDF documents: renaming (not yet available). When PDF documents are switched on, staff will be able to change a PDF document's title after it is created, with a Title field and a Save title button on the document. Readers will see the new title, also on versions already sent, and nobody is emailed about it.
+
+## v1.7.118
+
+- Groundwork for PDF documents: staff screens (not yet available). When PDF documents are switched on, staff will choose between a web page and a PDF file when they create a document, send the PDF to the server in pieces with a progress bar, replace the file, and turn Allow download on or off for each document. The screens tell staff that screen readers cannot read PDFs here yet, so Allow download is best left on. Nothing shows these screens yet: the one switch that holds PDF documents back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.117
+
+- Groundwork for PDF documents: finishing an upload and cleaning up after one (not yet available). When every piece of a PDF has arrived, staff will be able to finish the upload. The server checks that the file is the one that was announced (its size and its fingerprint), that it starts like a PDF, and that the upload is still the one this person started, and only then makes it the document's file. An upload that fails a check is thrown away and the file the document already had is left exactly as it was. Changing a setting of the document while an upload runs no longer costs the upload. A daily job removes the partial files of uploads that were never finished, and does nothing at all while Documents is off. Nothing sends a PDF yet: PDF documents still cannot be created or opened, the one switch that holds them back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.116
+
+- Groundwork for PDF documents: chunked upload, the first half (not yet available). Staff will be able to send a PDF to the server in pieces of at most 512 KB. Each upload belongs to one document and one person, a newer upload replaces an older one, every piece must arrive at the exact position the server expects, and the running total can never pass the declared size or 25 MB. Only staff can start an upload or send a piece, the server checks first that it is not handing its files out to the web, and a document deleted during an upload never gets a file or a folder back. Nothing sends a PDF yet: PDF documents still cannot be created or opened, the one switch that holds them back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.115
+
+- Groundwork for PDF documents: page pins, the reading side (not yet available). A reader will be able to pin a comment to one spot on one page of a PDF. A marker sits on the page at that spot, stays there when the reader zooms, scrolls or reloads, and has a name that says its number, its page and the start of the comment. A pin is placed by clicking or tapping a spot after pressing Pin a spot, or without a mouse with Pin this page: arrow keys move a crosshair, Enter places it and Escape cancels. After pressing Pin a spot, a short instruction appears under the controls without moving anything on the page. Beside the PDF, a comment panel lists the threads with their page, takes a new comment or a reply, and lets staff resolve a thread. Focusing a thread, or pressing Show on page, takes the view to its pin, sideways as well as down when the page is zoomed in, and pressing a pin highlights its thread. A pin the server refuses, an expired session and removed access each get a clear line. None of it shows while PDF documents are off.
+
+## v1.7.114
+
+- Groundwork for PDF documents: page pins, the server half (not yet available). A comment on a PDF will be able to point at one spot on one page. The server now accepts such a pin only on a PDF document and a pin on an element only on an HTML document, and refuses any other pin with a clear answer and no comment saved, where before a pin of the wrong kind would have been saved as a plain comment. Comments on a document of a kind the server does not know, or on a PDF while PDF documents are off, are refused too. The frame that shows a PDF can now tell the page where each page of the document is and which spot a click chose, and holds no pin itself. Nothing shows a PDF yet: PDF documents still cannot be created or opened, the one switch that holds them back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.113
+
+- Groundwork for PDF documents: the PDF viewer and the staff preview (not yet available). A page that shows a PDF now exists, with buttons for the previous and next page and for zooming, a note that the pages are pictures with no text a screen reader can read, and a Download button that appears only when the document allows downloads. Browsers that cannot show a PDF get Download only, or nothing when downloads are off. A person who has been removed from a document is told so and nothing more is downloaded. Nothing shows a PDF yet: PDF documents still cannot be created or opened, the one switch that holds them back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.112
+
+- Groundwork for PDF documents: the isolated PDF frame (not yet available). The page that will show a PDF now exists. It has no network access and room for only one program file, and the loader that downloads a PDF in parts, checks it against its stored fingerprint and hands it to that page is in place, together with the guards that shut the page down if it reloads itself, takes too long or asks for anything that is not on a fixed list. Nothing shows a PDF yet: PDF documents still cannot be created or opened, the one switch that holds them back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.111
+
+- Groundwork for PDF documents: a pinned PDF reader library (not yet available). The reader that will show PDF documents is now included at one fixed version, together with its character maps, standard fonts, image decoders and their license texts, all built from the published package and checked on every build. Nothing loads it yet: PDF documents still cannot be created or opened, the one switch that holds them back is still off, and Documents you already have behave exactly as before. The plugin download grows by about 4 MB.
+
+## v1.7.110
+
+- Groundwork for PDF documents: secure file delivery (not yet available). Signed-in people will be able to fetch a PDF's file from the server in parts of at most 4 MB, and every part is checked again against who is asking: a person removed from a document is refused on the very next part, only staff can fetch a draft, a version must belong to the document being asked about, and a file that changed on disk since it was sent is refused. The file is streamed and never read into memory as a whole, is sent as a download that is never stored by a browser or a cache, and an HTML document can never be fetched this way. PDF documents still cannot be created or opened: the one switch that holds them back is still off, so this address answers that PDF documents are not available, and Documents you already have behave exactly as before.
+
+## v1.7.109
+
+- Groundwork for PDF documents: storage (not yet available). A PDF document can now keep its uploaded file, and sending a PDF saves that exact file as the next version, without making a second copy when the server allows it, after checking that it is still the file that was uploaded. A PDF is never read into memory as a whole, and a new file always replaces the old one under a new random name, so a version already sent never changes. Each PDF document also gets an Allow download setting, on by default, that staff will be able to switch from the Documents page in a later version. PDF documents still cannot be created or opened: the one switch that holds them back is still off, and Documents you already have behave exactly as before.
+
+## v1.7.108
+
+- Groundwork for PDF documents (not yet available). Portal Documents now records whether a document is an HTML document or a PDF, fixed when the document is created, and every screen and address that reads or serves a document's text checks it, so an HTML page can never be shown a PDF. PDF documents themselves cannot be created or opened yet: one switch, off in this version, holds them back. Documents you already have are HTML documents and behave exactly as before. The Documents database gets 12 new columns, added automatically; until that update finishes, Documents keeps working and only creating a PDF would be refused.
+
+## v1.7.107
+
+- Administrators can now add a lead by hand from the Leads dashboard: the new Add lead card takes where the lead came from and a campaign (from the Source and Campaign lists), a starting status, a name, phone, email, the tracked-link person and a note, shows a preview that warns about a lead you already have with the same phone or email, and adds the lead only when you confirm. The phone field formats as you type, as (555) 010-0100, and a number from another country starts with +. A lead added this way shows as By hand and sends no new-lead email or webhook unless notices for leads added by hand are on. The duplicate check also finds a stored phone that ends in a pasted space and reads more dash and space look-alikes. Nothing to set up.
+- Leads, Settings has a new Manual leads card for leads your team adds by hand. Manual leads send notices (off by default) decides whether such a lead sends the new-lead email and the automation webhook. The Source list and Campaign list editors set what the form offers: each row has a label the lead stores and a display name the form shows, with Add a row and Remove, up to 50 rows each. Labels are lowercased as you type. None is always offered as a campaign; removing every source brings the default list back. A row that is not accepted keeps that list as it was, saves the rest of the form, and the notice names the row to fix. Nothing to set up.
+- People you give the new Add leads right can now add a lead by hand from their private page: the Add a lead section takes where the lead came from, a campaign and a starting status from the Leads lists, a name, phone or email and a note, shows a preview that warns about a lead you already have with the same phone or email, and adds the lead only when they confirm. A lead added this way shows as By hand and sends no new-lead email or webhook unless notices for leads added by hand are on. Set the right per person in Users, Leads tab, Add leads (Off or Add); it is off for everyone until you turn it on. The New leads section of the private page, and the new Add a lead section, now start closed every time the page opens; the New leads heading still shows how many new leads there are, and pressing it opens the list. On the private page, the office phone in a callback's Edit contact and the Phone in Your details now format as you type, as (555) 010-0100, with the same hint as Add a lead; a number already saved in another shape, or with an extension, is left exactly as it is. Nothing to set up.
+- The Add leads right can also be set through the Manage API users field add_leads or the Roles & Users save. It does not let the person set statuses or see who a lead is.
+- A person at the "Set status and see who" level of New leads can now fix a lead's name from their private page: the Edit name button beside the name (Add name when the card shows only the reference) opens a Name box that saves on its own, keeps the status and amount picked on that lead, and does what a contact edit in Callbacks does (RingTonic's contact and the webhooks that already hold the lead are updated). It needs contact details stored in full; a name cannot be cleared there, and a name someone else changed in the meantime is never overwritten. Scripts and connected tools can rename such a lead through the Manage API's new leads.set_name, which previews unless told to save and refuses a name that changed since it was read.
+
+## v1.7.106
+
+- Portal Documents now checks whether this server hands out its files to anyone on the web. It places two throwaway test files where a document's files live and asks the site's own web server for them. When the server serves them, creating, saving and sending documents are paused with a clear message, while reading and deleting keep working; the Documents page shows a notice with a Check again button. When the check cannot run, work is allowed and a warning is shown. The answer is remembered for 12 hours (1 hour when the check could not run), and a store outside the web root is never requested.
+
+## v1.7.105
+
+- Portal Documents files saved before v1.7.104 are now renamed to unguessable names by a background task. It runs once a day until every old file name is gone, even while Documents is turned off, and never deletes a document file: each file gets its new name first, the document is pointed at it, and only then is the old name removed. Temporary files older than a day that an interrupted save left behind are removed. On a network of sites that share one storage folder, a document another site's task renamed still opens at once: reading it finds the renamed file in the same document's folder, checks it against the stored fingerprint of the sent version, and records the new name. Downgrading to an earlier version after this update is not supported.
+
+## v1.7.104
+
+- Portal Documents files now get unguessable names. A new draft and every newly sent version are stored under a name with a long random part, so on a server that does not block the private storage folder nobody can build a file's address from the reader link. Documents created before this update keep working: their sent versions still open, and a draft gets a new name the next time it is saved. Draft text, titles and comment text are no longer kept in the optional REST request log. While the site finishes its Documents database update, creating or saving a document is refused with a message to try again in a few minutes; sending and reading keep working. Downgrading to an earlier version after this update is not supported.
+
+## v1.7.103
+
+- Phone numbers given to the Manage API's lead creation are now stored in one format, +15550100100, so the same number typed two ways is one number. A 10-digit number sent without a + is read as a US number, so send a number from another country with a + and its country code. Phone numbers from other countries now show grouped, like +44 207 946 0958, wherever a phone is shown: the Leads list and lead details, the new-lead email, lead review, and the Callbacks page and its emails. A number with a + and a country code other than 1 is no longer shown as a US number. US numbers still show as (555) 010-0100, and the call link on a lead dials a number from another country with its own country code. The lead creation answer also says whether the phone or email already belongs to a lead (by reference only), and a caller can now ask for a quiet lead that sends no new-lead email or webhook. This prepares adding a lead by hand: such a lead will need a name, phone or email, will start as New, Contacted or Unqualified, will be quiet unless notices for leads added by hand are turned on, will warn before it duplicates a lead, and shows as By hand in the Leads list. Leads also gains three settings for it, set through the Manage API for now: whether leads added by hand send the new-lead email and webhook (off by default), and the Source list and Campaign list to choose from. Nothing to set up.
+
+## v1.7.102
+
+- A repeat call can now be added to the caller's open lead instead of making a second one. In Leads, Settings, RingTonic, Repeat calls, set a number of days (90 is a sensible value; blank or 0 is Off, the default). While it is on, a call from someone whose last call on a New, Contacted or Qualified lead was within that many days is added to that lead: every call still shows in its history and the call counts, no second new-lead email or webhook is sent, and reports count the lead once, in the month it was created. Otherwise a new lead is made, as before. Withheld numbers and calls from your own business lines never join a lead. With contact details stored as Masked or Off, the same caller means the same RingTonic contact. With the RingTonic junk switch on, a junk call marks a lead with several calls spam only while it is New and no person has changed it, or when every call on it is junk. Leads you already have and website forms are not changed.
+
+## v1.7.101
+
+- New leads on a person's private page now looks like Callbacks. Each lead is a card with a shaded header: the name and number when that person's access allows it (otherwise the lead's reference), whether it was a call or a form, and when it arrived. The status and amount boxes, the Review changes and Apply buttons and the saved, refused and failed rows follow the same look, on phones too. What each access level can see is unchanged, and so is setting a status or an amount, reviewing and applying. Callbacks looks as before. Nothing to set up.
+
+## v1.7.100
+
+- Pressing Spam on a caller now always asks first. Spam marks every lead from that caller (except leads that are Qualified or Customers), and until now some Spam buttons did it on one press. Spam and Spam again on a callback, the Spam call result, and Mark the caller Spam in New leads now show the same question the email link already showed, with Yes and Cancel; nothing is sent until you press Yes. The box that also blocks the number in RingTonic appears only where it did before and still starts unticked. Marking a single lead as spam works as before. Nothing to set up.
+
+## v1.7.099
+
+- A fix for calls judged more than once in RingTonic. RingTonic tells your site each time someone marks a call Qualified, Not qualified, Junk or Pending, but only the first of those for a call was used for 30 days, so a call marked junk and then set back left its lead marked spam. Every change now counts: setting a junk call back takes off the spam mark RingTonic made, and Not qualified followed by Qualified moves the lead. The same notification sent twice is still used once, an older one arriving late never undoes a newer one, and a lead you moved back yourself is not moved again by a repeat. Your own decision also stands: taking a spam mark off a lead no longer lets RingTonic's reply move the lead you had set, and pressing Spam on a lead RingTonic marked makes it your mark, which RingTonic does not take off. Nothing to set up.
+
+## v1.7.098
+
+- Callbacks and New leads now keep each other up to date. A new switch under Leads, Settings, the RingTonic card, New leads closes the callback when the caller's last New lead is set (off by default), closes a caller's open callback as Done when their last New lead is set to Contacted (only after a call has been recorded on it), Qualified or Customer, in the portal card or on the New leads tab; a callback set to follow up, one already closed and one with a call in progress are never touched, and a person who may not act on Callbacks moves only the lead. After a lead is set Unqualified or Spam in the portal New leads card, a button offers to close the caller's callback as Not a lead or to mark the caller Spam; nothing that affects the whole caller happens on its own. When both cards are on a portal page, a change made in one shows in the other without reloading. Also fixed: with Not a lead also marks the lead Unqualified turned on, Not a lead no longer moves a Qualified or Customer lead back to Unqualified (it is kept and named in the reply); it now moves every lead of the caller that is still New, five per press, and Reopen puts each one back unless someone changed it since. The review step in New leads (on the person's page and on the Leads, New leads tab) now says, before you press Apply, what each change will do to the caller's callback: it will also close it, it stays open and why, or it was already closed; with the switch off it is unchanged. The result also names a callback that was already closed, and a close that lost a race to someone else's change says so and claims nothing. Also fixed: after a lead is marked Not spam, when another callback of that lead is still marked Spam and keeps its RingTonic block, the lead's RingTonic lines and the Not spam message now say which callback keeps it and that reopening it removes the block.
+
+## v1.7.097
+
+- The status and deal amount boxes for New leads now look like the rest of your pages, in the New leads card on a person's private page and on the New leads tab under Leads. The two boxes are the same size, a dollar sign shows inside the amount box for a lead in US dollars, an amount that cannot be read is outlined in red with the reason in red right under it, which screen readers announce as an error, a lead you have changed on a private page is highlighted, and on a phone the boxes stack. Reviewing and applying changes works as before.
+
+## v1.7.096
+
+- A small fix for the optional RingTonic number block. When one lead belongs to more than one callback, taking its spam mark off, with Not spam or with Reopen, now keeps the block on another callback that is still marked Spam by its own Spam button; reopen that callback to remove it. If SyteOps cannot tell which callback marked the lead, it removes the blocks your site made for all of that lead's callbacks, as before.
+
+## v1.7.095
+
+- A maintenance release with nothing new to set up. When the New leads screen looks up how long each caller's last call lasted, it now reads only that one call, however many calls the caller has made, and the lookup has an upper limit.
+
+## v1.7.094
+
+- Spam can now reach RingTonic, through three optional switches under Leads, Settings, the RingTonic card, Spam in RingTonic. All three are off by default, and while they are off nothing about spam leaves your site. The first marks a spam lead's call junk in RingTonic and tags it (the tag is called Spam unless you rename it), keeps the call's other tags, and puts back only what it changed when the lead is marked Not spam. The second adds an unticked box, Also block this number in RingTonic, to the Spam confirmation in the callbacks list; only a site administrator sees it, a block is made only when they tick it for that one press, and Reopen or Not spam removes only a block this site made (a number that was already blocked in RingTonic is left alone). If removing a block fails, the row says the number is still blocked and offers Try removing the block again. A wrong block is lost business. The third lets a call that RingTonic marks junk mark its lead spam, except a Qualified lead or a Customer, which is kept as it is, flagged on the lead and counted on the settings screen. Once a person takes the spam mark off a lead, RingTonic's junk for that same call never marks it again. A key made before these switches may need replacing with one that has the new permissions; when RingTonic refuses for a missing permission, the lead and the settings screen say which. This follows RingTonic's API description of September 2026 and has not been tried against a live account. Also, the IP block link's Also mark this lead as spam box now checks the lead's first form submission, which is the one its entry number belongs to, and marks nothing, and says so, when that cannot be decided; and the line saying the caller's number is not marked as spam now appears for call leads only, on the New leads tab and in the portal New leads card.
+
+## v1.7.093
+
+- Spam is now a choice everywhere a lead's status is set: on the Leads screen (with a Spam filter and an "Unqualified · Spam" badge), on the lead's page in the portal (Spam and Not spam), in the callbacks portal and its emails (a Spam button and a Spam call result), on both New leads screens, through the Manage API and through the IP block link's "Also mark this lead as spam" box, which now really marks the lead. A spam lead stays Unqualified, so every count that leaves out Unqualified leaves it out too, and the CSV export gains a status_reason column at the end. Spam on a callback marks every lead from that caller, a batch at a time with the rest finished in the background, leaves Qualified and Customer leads as they are and says so, and Reopen puts each lead back to the status it had. A new Leads setting, off by default, stops a caller marked Spam from creating new leads; each call it holds back is counted on the callback and on the settings screen, and Reopen ends it at once. The automation webhook's status change event carries the reason, and a new spam change event is sent under the same switch. Nothing about spam is sent to RingTonic yet. The IP block link's box now marks a lead only when one lead can be named with certainty, and says so on the result page when it cannot. A callback keeps its withheld-call count after Reopen as history, the Leads settings screen says a Spam mark has no expiry and how many numbers are marked now, Reopen takes off only the marks that callback's Spam made (a lead marked spam on its own stays spam), the message after a Spam on a callback names the Qualified and Customer leads it left alone, a call lead's Spam control says the caller's number is not marked, and the status badge is no longer clipped on narrower screens.
+
+## v1.7.092
+
+- Team members can now work leads that are still New from their own private page, when a site administrator gives them access. A new per-person setting on the Users tab, Leads section, is off for everyone until set: Set status lets a person pick each New lead's status and deal amount; Set status and see who also shows each lead's name and phone, as far as the site's contact-details setting allows, and never an email address. The list shows up to 200 New leads, newest first, with a count of older ones. A review step lists every change and what applying it sets off before anything is saved, a lead someone else changed in the meantime is never overwritten, and each change appears in the lead's status history under the person's name. Each outcome looks different on the list, and a change that may not have landed asks you to check the lead. A page left open renews its sign-in check by itself while the person still has access. On the Callbacks card, the line saying how many more of a caller's New leads were not moved to Contacted now shows on the screen, not only to screen readers.
+
+## v1.7.091
+
+- The Leads screen has a New leads tab: every lead still at New on one screen, newest first (up to 200, with a count of older ones), each as a card with how it came in, who it is as far as your contact-details setting stored it, its source, campaign, landing page and arrival, and for a call the last call and its summary. Pick a status and a deal amount on any number of cards, press Review to see exactly what each change sets off on this site (a status history line, an automation webhook message only when change messages are on, a RingTonic update when connected, never an email), then Apply. Saving stops at the first lead that does not go through, such as one someone else changed meanwhile, and a results table says what happened to each lead.
+
+## v1.7.090
+
+- A new Leads setting, off by default, makes Done on a callback, and a Spoke with them result in the calling panel, move the caller's leads that are still New to Contacted, up to five each time; when more are still New, the message after the button says how many were not moved. A lead at any other status, and a test lead, is never changed; a status someone else sets at the same moment is kept; Left voicemail, No answer, Wrong number and Follow up change no lead; and Reopen does not undo it. The usual RingTonic status update and the automation webhook's status change event follow, as for any status change.
+
+## v1.7.089
+
+- A lead's page on the Leads screen now has a Status history card: each status change, newest first, with when it happened, the change, who made it and how. A person is named only when contact details are stored in Full; otherwise they are shown by account number. The card is for site administrators and is not part of the shareable proof link.
+
+## v1.7.088
+
+- The Manage API Key card now issues a second, read-only key for reports. It can read the site status, lead counts, tracked-link counts and the lead list, which holds no contact details, and nothing else: a change, delete, export, settings change or import sent with it is refused, and it cannot create or change any key. The full key works as before.
+- Each lead in the lead list read through the Manage API now also has its deal value and currency and the date its status last changed, still with no contact details.
+
+## v1.7.087
+
+- The Debug Tool's Test Import now only checks a file. Before, it imported the file into your site. It now changes nothing, and lists errors, warnings, the names of settings an import would add, change or remove, integration switches it would turn on or off, and the lead contact settings an import would keep for a file from another site.
+- The check does not compare everything an import does, and the report says what it leaves out.
+- Fixed: when the plugin added its Wordfence or tracked-link rules to your robots.txt, any line already containing certain letters, such as "Å" or the Cyrillic "х", could be broken in two, so your site served a corrupted robots.txt.
+
+## v1.7.086
+
+- An export can hold lead webhook addresses, email recipients and phone numbers. When you import a configuration file, restore a backup package or import a lead data export from another site, this site now keeps its own, names what it kept and says how to apply the file's values. Before, another site's file applied them here.
+- Applying them takes a confirmation for that one import. It is never remembered.
+- This site also keeps its own lead sending switches, and the whole card of a team slot whose email address, linked accounts, removed state or Callbacks access differ in the file, so one slot never mixes two people.
+- The site is recognized by the address saved in the file. The difference between http and https, letter case, "www." and a trailing slash do not matter. A different port or folder does. After a domain move, or on a staging copy, you need to confirm, including for restore points saved at the old address. An older lead data export counts as this site's only when the site marker inside it matches, and a file with no such proof counts as another site's.
+- The saved address is not signed, so this protects against mistakes, not against a file that someone edited on purpose.
+- The screens that export these files now say that the files hold contact details.
+
+## v1.7.085
+
+- If you delete a test lead, or move it to the trash, later events of that test call now stay part of the test: they create no real lead and send nothing.
+- For a day after a test call, calls to or from the test's phone number are not sent to your AI provider, even when a real lead has the same number. Those calls still show in the callback history and their summary email still goes, but later AI summaries leave them out.
+- There are limits. For example, a new call coming in from the test's number still creates a real lead, a call that starts more than a day after the test is read as usual, and a test whose lead was removed before this version is not remembered.
+- Robots.txt checks no longer cut a line that ends in certain accented letters or punctuation marks. Before, a warning about your robots.txt could be wrong or garbled, and a line of your own ending in such a mark could be mistaken for a rule the plugin added.
+
+## v1.7.084
+
+- In earlier versions, importing a configuration export could remove your lead settings, and also the settings of a few other features. This version keeps your current settings for anything the imported file does not include. Where the file does include a section of settings, the file's version still replaces that whole section.
+- A configuration export now includes your Lead Attribution settings, such as webhook addresses and email recipients. Keep the file private: importing it on another site applies those settings there.
+- Restoring a full backup now applies its integration on and off choices, with only one SEO tool on at a time. Restoring a restore point puts those choices back exactly as they were.
+- Reset All Settings now saves a restore point first, which you can find under Saved Backups. It does not hold keys or passwords, and restoring it does not turn debug mode back on.
+
+## v1.7.083
+
+- Test calls from RingTonic now stay test calls on later events about the same call that do not carry the test mark, such as a missed-call notice, a recording or a transcript, so they create no real lead and send nothing. A later event counts as part of a test when it carries a unique call ID that only a test call has used. When it carries only the numeric call ID, it counts when no real lead has that ID, the test lead with it is no more than 24 hours old and the caller's phone number is the same. There are limits. An event that arrives before the first marked one is treated as real. An event that names only a contact cannot be linked to a test. If the first test event had no unique call ID, later events that have one are treated as real. A real call that carries only a numeric call ID can be taken for a test when all of those conditions happen to match; it still appears in Leads with a Test badge. A test lead saved before this version has no phone number to compare, so a later event that carries only the numeric call ID is treated as real. A call back to a test lead is also treated as real: if a real lead has the same phone number, the call can appear in that lead's callback history, and when AI call reads are on, its transcript is then sent to your AI provider. Keep a test lead until its call is finished: if you delete it or move it to the trash before a later event of that call arrives, the event is treated as real, so it can create a real lead with its notifications or add to the callback history of a real lead with the same phone number.
+- Importing a configuration file, importing Leads module settings and restoring a backup or restore point no longer change whether your site sends status and deal value changes to the automation webhook. Your site keeps its own choice.
+- When a connected tool tries to turn that setting on through the API without confirming, it is still refused, and the message now says which new sends the setting starts.
+- A name with an accented letter no longer leaves the date and sender line of an agent report blank, and shortened share card text that ends in an accented letter is no longer garbled.
+
+## v1.7.082
+
+- A schedule email now says only what is true. It tells people an article has been approved, and that no further action is needed, only when an approval is on record. When nobody has reviewed it yet, for example a draft someone placed on the content calendar, the email says who scheduled it, by role (the site's team, an integration or an automation), for when, and that it has not been reviewed yet, with a button to open the review; a rescheduled email follows the same rule. A connected tool that moves a post on the content calendar can now ask for no schedule email for that one call, without changing the post or its history; it can never make the email go out when the Published or scheduled setting is off.
+
+## v1.7.081
+
+- A coding session handed an AI agent prompt from the Review Portal can now report back to the page or post it worked on. The report appears at the foot of the AI agent prompts card under Agent reports, labeled as an agent report and kept apart from reviewer comments: whether the work is done, partly done, blocked or failed, a short summary, the files or page addresses it changed, and when it was sent, with a mark when it was sent for an earlier prompt. A report changes nothing else: it does not count as an open note, mark anything handled, approve, publish or schedule anything, and nobody is emailed. A changed file whose name contains an @ sign, such as logo@2x.png, is left out of the list on its own and the answer says how many were left out, while an address that carries a password, query or fragment still refuses the whole report. Newly generated prompts end with a short section telling the session how to report; the older prompt format is unchanged.
+
+## v1.7.080
+
+- Every message the Leads automation webhook sends is now signed, so a receiving workflow can check that it came from your site and was not changed on the way; workflows that do not check keep working as before. The automation webhook can now also be told when a lead's pipeline status or deal value changes, with who changed it and when, and never with the person's contact details. This is off until you turn on Also send status and deal value changes in the Leads settings, so a site that already uses the webhook receives nothing new until then; once on, it follows the same switch and address as the new-lead message, is never sent for a test lead, and is sent only when something actually changed. The scored message keeps its existing name for current workflows and now also says plainly that it means the answers were scored, not that the lead reached the Qualified status. A new signing secret can be generated from the Leads settings screen, where it is shown once. A new secret made through a connected tool is never shown anywhere, so every receiver that checks signatures rejects messages until a new one is made on the settings screen, which makes it a quick way to stop such a receiver acting on them. If a first signing secret cannot be created and stored, a warning now appears on the SyteOps screens instead of messages stopping silently.
+
+## v1.7.079
+
+- A connected tool can now read and change a site's lead qualification setup through the API: the questions and the points each answer earns, the score tiers (Hot, Warm and Cold, or your own), the qualification form and the form field mapping. A change names only what it wants to change and is checked by the same rules as the Leads settings screen, except that a value the screen would quietly correct is refused instead, with a message saying where, and nothing is saved. What a tool reads can be sent back unchanged. Leads that were already scored keep their score and tier; only answers that come in after the change are scored with the new setup.
+
+## v1.7.078
+
+- A lead can now be marked as a test, so the whole flow can be tried without anything reaching a client or another service. A signed call from RingTonic that says it is a test, or a lead made through the API with test turned on, is still saved with its activity record and status history, but it opens no callback in the client's list, is not sent to RingTonic, fires no automation or CRM webhook and sends no new-lead email. Test leads are left out of the lead list, the export, the lead counts, the dashboard figures, the summary emails and the tracked-link counts unless a connected tool asks for them, each one shows a Test mark on the Leads screen, and it can still be deleted without anything being sent to RingTonic. A test can only be declared by a signed call or an authenticated API request, never by a visitor.
+
+## v1.7.077
+
+- A connected tool can now create a lead through the API, for example when a person replies to outreach, with a source, an optional campaign, the team member whose link brought the person in, a note and the person's contact details. The lead is stored and announced exactly like a captured lead: it appears in the activity record, the site's contact storage setting decides whether the contact details are kept in full, masked or not at all (a note is kept only with full storage), and the new-lead email and automation webhook go out as usual. A repeated request with the same request key returns the same lead instead of making a second one, a preview mode checks a request without saving anything, and the number of leads a tool can create per hour is limited. The answer never contains contact details, and the site keeps only a one-way hash of the request key, so a key should not contain personal data.
+
+## v1.7.076
+
+- A lead's tier can now be set by hand through the API, for example to park a vetted lead that is not ready as Cold, or handed back to scoring with the word auto, which works the tier out from the lead's score again (a lead that was never scored ends with no tier). A tier set by hand is kept: a later submission from the same visitor still updates the lead's score and answers but never changes its tier, and sends no tier change to the CRM or automation webhook. The lead list, the lead detail and the lead export say whether a lead's tier was set by hand. The site keeps who set it (a signed-in person or the API key) and when, but no earlier history, and the tier must be one the site has configured.
+
+## v1.7.075
+
+- The lead list and the lead export in the API now show each lead's score and tier, and show nothing (null) for a lead that was never scored. The export also shows the tier name, the deal value and its currency, the date of the last status change and the length of the last call, each empty when the lead has none, and says exactly whether more leads match than one export can carry. No names, emails, phone numbers or messages are added.
+
+## v1.7.074
+
+- Each lead now keeps a history of its status changes: who or what set each status (a signed-in person, a connected tool or the API key, a person in the callbacks portal, RingTonic, or the system when the lead was first captured), which path made the change, and when. The history shows on a lead's detail answer from the API, newest 50 changes. It holds no names, emails or phone numbers, only account numbers and fixed words. Leads that were imported or restored from a backup, and leads whose status has not changed since this release, show no history.
+
+## v1.7.073
+
+- A new read-only lead count lets a connected tool or report ask the site how many leads came in over a date range, split by source, campaign, tier and status, by the post that sent each visitor to the form and by the page they first landed on, with a coverage figure for how many website leads name a page at all. Each lead is also credited to one page, so pages can be added up without counting a lead twice, and a campaign or source name that includes a date is shown as written. Leads with chosen statuses, such as Unqualified, can be left out. The answer holds no personal details: no names, emails, phone numbers or full web addresses. Test leads cannot be left out yet.
+
+## v1.7.072
+
+- A database error while the email notices for document comments check what is waiting no longer reads as "nothing is waiting": the check is not treated as idle, nothing is cleaned up on a failed read, and the comment is emailed once the database answers again, instead of possibly aging out unmailed. A comment older than the age limit is also never emailed after a failed re-read of a document's position.
+
+## v1.7.071
+
+- Emails sent by the plugin now read better: the plain-text version of an email starts with the greeting or the brand name instead of the subject and preview text run together, a branded button keeps the brand color in dark mode instead of turning teal and gets a visible edge, and the header, body and footer text now line up on the same left edge.
+
+## v1.7.070
+
+- Email notices about documents now stop being re-checked person by person once everyone on a document has been told, so a site with many recent documents does less background work, and the background check for waiting comments is faster. Nobody who should be emailed is skipped: a person who gets an email address later, or a retry that is still waiting, keeps the document open until they are told. Existing sites update their Documents tables the next time the background email check runs or a Documents page is opened, and Documents keeps working while that update is pending.
+
+## v1.7.069
+
+- The logo in the portal header is now a full-size touch target on phones and tablets, with no change to how the header looks. The Copy my links menu in the header now works on the Documents pages, where its copy buttons did nothing before.
+
+## v1.7.068
+
+- People on a document's list are now emailed about it: when a version is sent to them, when someone replies to their comment and, for staff, when someone writes a new comment. Comments and replies are batched, so a person gets at most one email every few minutes for a document. Email notifications have their own switch next to the Portal Documents switch in the SyteOps Admin Management settings, and it is off by default.
+
+## v1.7.067
+
+- Staff can now create, preview, share, send and delete documents from a Documents page and a Documents card in the portal. A document shows in a protected preview before anything is sent, you choose who can read it (everyone you add sees every comment on it), and sending saves the current draft as a new version for them. Portal Documents stays off until a SyteOps admin turns it on in the SyteOps Admin Management settings. Nothing is emailed yet.
+
+## v1.7.066
+
+- Signed-in people on a document's access list can now comment on a document from its viewer page: they can write a general comment, pin a comment to an element, and reply to a comment, and staff can mark a comment resolved or reopen it. Nothing is emailed yet, other people's new comments appear after the page is reloaded, and Portal Documents is still off by default.
+
+## v1.7.065
+
+- Signed-in people on a document's access list can now open it in a viewer page that matches the portal's look. The page shows the newest sent version in a protected frame, shows the comments pinned on their elements, and lets them switch between versions. Nothing can be written from the page yet, and Portal Documents is still off by default.
+
+## v1.7.064
+
+- Adds the document, access and comment groundwork and the sandboxed viewer frame for Portal Documents. It stays off by default and has no screens yet.
+
+## v1.7.063
+
+- Adds the storage groundwork for Portal Documents. It is off by default and has no screens yet.
+
+## v1.7.062
+
+- The automation webhook switch can no longer be on with no webhook URL. A switch you never saved now reads on only when a URL is set, a save with no URL leaves it off, and turning it on with no URL is refused. On the settings screen the rest of the form is still saved and a notice says the webhook was left off.
+
+## v1.7.061
+
+- RingTonic stage changes now leave a short record on each lead of the status the lead moved from and to, and whether the move was applied or held. A stage change that arrives with no time on it now only moves a lead forward, so it can no longer undo a newer change made in SyteOps. A read-only Manage API list shows these records, without names, phone numbers or emails.
+
+## v1.7.058
+
+- The visitor check now looks at the files a site serves through ExactDN (Easy IO) instead of skipping every one of them, so it can find a missing style or script there. The Visitor check panel also says how many files were not requested and why, and warns in plain words when no file was requested at all, because that pass only shows the pages load.
+
+## v1.7.057
+
+- Page Bundles now has its own link in the sidebar, right under Content Pipelines, and opens straight to the page bundles. The Integration compatibility switch on Systems / API can now be turned on: its track used to come loose from the switch, so the switch never showed as on.
+
+## v1.7.056
+
+- Callbacks can now be queued during a session and sent as one combined email when you end it. Add each callback to the session email, then press End session, choose who should get it, and leave Send me a copy ticked if you want your own copy, or choose Send only me to see how it looks. Each callback appears as its own card with its details and notes. A queue left for more than a day sends you one reminder email. Nothing is sent to anyone until you press Send.
+
+## v1.7.055
+
+- The note that warns a summary may be unreliable is now plain: it says some text in the callback reads like instructions to the summary tool, and names where it found it (a call on a date, a team note, the caller's note or a name) without quoting it. The check that raises the warning is unchanged.
+
+## v1.7.054
+
+- The callback email now says plainly what happened. Its heading and subject name it as a callback update, and it shows when the callback was made, where the callback stands (open, a follow-up date and owner, or done) and the note. A callback with no call yet says so, and one with no note says that instead of repeating the heading. The copy you send to yourself is marked as your copy. The Send to... panel also has a Send only me option: tick no one, keep Send me a copy ticked, and it sends the email to you alone so you can see how it looks. Each callback is laid out as one card with its details and notes together. It also lists how the person's earlier calls went (for example missed or hung up) so you can see how they first tried to reach you.
+
+## v1.7.053
+
+- Callbacks: you can now send a callback and its notes to other people on your team by email. A "Send to..." control in the callback view lets you pick one or more people (anyone with an email address on the Users page, except you), and a copy to yourself is ticked by default. The email carries the caller, the reason, the follow-up, the latest call note and the pinned note, and it goes out within a few minutes. A person without access to the callbacks page gets the email without a link. Nothing is sent unless you press Send, and a double click sends once.
+
+## v1.7.052
+
+- The user enumeration defense can now let one author's page through. By default it still returns a not found page for every author archive, for any link that carries an author number, and for the user list that WordPress offers to visitors. Now a site can name the authors whose own page (their name, bio and articles) may load for visitors who are not logged in, for example when a client wants a real author page linked from article bylines. The names are listed through the SyteOps management interface or the MCP, which can read and replace the list, and a site's own code can add or veto an author through a new filter. A link with an author number is never allowed, even next to a listed author, and nothing changes for any site that lists nobody.
+
 ## v1.7.051
 
 - The "Block this sender's IP" link now works on sites that do not use the Leads module. Until now its code loaded only together with Leads, so a site without it (for example one that does not use RingTonic) had the Lead IP Block integration turned on with nothing behind it: the Fluent Forms, WPForms, Elementor Pro and FlowMattic links, the block page and the expiry of timed blocks were all missing, and a FlowMattic step reported that the function does not exist. The code now loads whenever the Lead IP Block integration is on, whether or not the Leads module is.

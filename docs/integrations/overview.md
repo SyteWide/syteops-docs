@@ -26,7 +26,7 @@ Each integration card shows a small **tier badge** next to the category label. T
 | Tier | What it means | Examples |
 |---|---|---|
 | **Basic** | Toggle-only. Flip it on and you're done. Some Basic integrations store a single credential (like an API key), but there's no dedicated control panel. Most integrations live here. | Slack, Cloudflare, AWS SES, WooCommerce, Wordfence |
-| **Extended** | Has its own settings area inside SyteOps, stores credentials, and includes light AI configuration where applicable. More involved than Basic but doesn't drive deep AI features. | LLMS Amplifier, RingTonic, Google Drive, Squirrly SEO, LinkedIn |
+| **Extended** | Has its own settings area inside SyteOps, stores credentials, and includes light AI configuration where applicable. More involved than Basic but doesn't drive deep AI features. | LLMS Amplifier, RingTonic, Google Drive, Kitchen, Squirrly SEO, LinkedIn |
 | **AI-Powered** | A full control panel with deep AI features — you pick which AI provider and model to use, SyteOps runs background jobs on your behalf, and the integration has quality gating built in. | LinkCentral |
 
 The tier is purely informational. It doesn't change how an integration works or what it costs — it just helps you plan your setup time and understand what each toggle unlocks.
@@ -90,6 +90,10 @@ WooCommerce REST and payment gateway support for stores that run on WooCommerce.
 ### RingTonic
 
 AI call-tracking and attribution with a lightweight built-in CRM (built on SignalWire). When enabled, SyteOps pushes a lead's **pipeline status** from your SyteOps Leads list to the matching RingTonic contact shortly after it changes (via a background task, not instantly) — and, once your hub operator sets up live notifications, RingTonic notifies SyteOps back: completed and missed calls, qualified leads and stage changes all land in your Leads list automatically. Requires a RingTonic **Agency plan** for API access. See the dedicated [RingTonic Integration](ringtonic) page for setup.
+
+### Kitchen
+
+Keep a Kitchen card for each lead and callback, carrying only a reference, the status, the channel, the date and a link back to WordPress, never contact details. Needs the Leads module. Set it up on the **Kitchen sync** card of the Leads settings screen (workspace, encrypted API token and webhook secret, board and list ids). Cards are sent from your site to Kitchen; acting from Kitchen arrives in a later update. See the dedicated [Kitchen Integration](kitchen) page for setup.
 
 ---
 

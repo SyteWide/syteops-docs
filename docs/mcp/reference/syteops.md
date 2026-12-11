@@ -7,7 +7,7 @@ description: MCP tools provided by SyteOps (provider id syteops).
 
 # SyteOps
 
-Provider id: `syteops` · 86 tool(s).
+Provider id: `syteops` · 122 tool(s).
 
 ## `syteops_builder_guard`
 
@@ -152,7 +152,7 @@ Cancel a scheduled post's publication and return it to a draft (SyteOps calendar
 
 ## `syteops_dispatch`
 
-Invoke any SyteOps Manage operation. Pass resource + action (see syteops_manifest) and params per that operation's schema. Destructive operations (the manifest marks them) require confirm:true. The dedicated secret-slot writes (crm.set_secret, ai.set_key, any action ending set_secret or set_key, and any operation that takes one of its own secret_keys as a param) are refused, so stored API keys are set from a terminal or the SyteOps admin, not as an MCP tool input. Returns &#123;ok, changed, data} on success. SyteOps 1.6.982+: users.create and users.update take email_photos, that person's own choice of article photos in their review emails: JSON true or '1' (show), false or '0' (hide), or '' (follow the site default, see syteops_review_email_options_get). Send it exactly so: "false", "true", 2 or null is 422 invalid_params and nothing is written. SyteOps 1.6.804+: modules get_config and update_config reach only the syteops_banners bucket (other modules 403 config_not_exposed; update_config 422 unknown_config_key or invalid_config_value; Leads uses leads.settings_get and settings_set). 409 busy is retryable.
+Invoke any SyteOps Manage operation. Pass resource + action (see syteops_manifest) and params per that operation's schema. Destructive operations (the manifest marks them) require confirm:true. The dedicated secret-slot writes (crm.set_secret, ai.set_key, any action ending set_secret or set_key, and any operation that takes one of its own secret_keys as a param) are refused, so stored API keys are set from a terminal or the SyteOps admin, not as an MCP tool input. leads.create and leads.delete_confirmed are refused too: use syteops_leads_create and the syteops_leads_delete_preview / _confirm pair, whose gates dispatch would skip. leads.set_name is refused as well, preview included: use syteops_leads_set_name, which previews by default and renames only with dry_run:false and confirm:true. The legacy leads.delete (use the preview / _confirm pair) and leads.tracked_link_rename (use syteops_tracked_link_rename, which previews) are refused whatever the params. kitchen.settings_set (SyteOps 1.7.175+) is sent only with params.values holding nothing but the 13 plain Kitchen ids (board, lists, milestones, labels; prefer syteops_kitchen_settings_set, which previews and verifies): sync_enabled, inbound_enabled, workspace, actor_user_id, the Kitchen address, the token and the webhook secret are refused here, set by the owner by hand on the Kitchen card; kitchen.settings_get and settings_set replies are reduced to what syteops_kitchen_settings_get answers (0.52.7: also the card switches and mode, the card times, the checklist as words and booleans, and the last refused delivery's time and reason code), and their errors to the code. integrations.enable and integrations.disable with slug kitchen (any casing or spacing) are refused: the owner switches Kitchen by hand. site.fm_input_scrub_set (SyteOps 1.7.199+) with enabled anything but a JSON true (false, 0, "0", "off", null, "true" and the like, a key spelled another way included) is refused whatever the confirm: the owner switches the FlowMattic input scrub off by hand; turning it on (enabled: true), reset_count and site.fm_input_scrub_get are sent as usual. variables.catalog, variables.get and variables.set replies answer a credential value (a SyteOps API variable, a credential-shaped name, description or value) as "[redacted by SyteWide MCP]", and only their documented keys. content_sources replies mask credentials in forward_url, static fm_variables values and the stored sample, and withhold a new webhook secret (create, import). content_sources.rotate_secret and an import with overwrite are refused (a working secret would die and the new one be withheld): rotate or overwrite in the SyteOps admin (Admin > Content Pipelines > Content Sources), where the new secret is shown once. variables.set holding that marker in any casing is refused, and so is variables.set without a value (missing or null); nothing is sent for either. Without a value SyteOps would store an empty value and empty the FlowMattic variable; send "" to clear one on purpose. leads.callback_action with do spam or do test also requires confirm:true here, on the operator's go (do test, SyteOps 1.7.156+, marks every lead of that caller a test; its confirm is sent on, as SyteOps requires it). leads.set_test &#123;ids, test, confirm} (SyteOps 1.7.156+): a mark (test true) without confirm is an error, confirmation_required, that carries data &#123;test, preview: [&#123;id, result, row_closed, kept_rt_spam}]} and writes nothing; show the preview to the operator and send confirm:true only on their go. An unmark (test false) needs no confirm. users.create or users.update carrying email (blank or unchanged included) also requires confirm:true, because that address decides who receives call emails, and so does carrying ringtonic_email, email_personal or email_alternate (leave them out when not changing). Other calls that decide who receives SyteOps email need confirm:true here too (params.confirm a JSON true), unchanged values included: users.delete; roles.assign, unassign, create, update and delete (SyteOps rewrites FlowMattic's recipient copies from roles); mailboxes.set; leads.settings_set carrying recipient_emails, email_reply_to, call_email_admin, call_email_default, call_email_lines, call_email_lines_autobind, call_test_inbox, the callbacks summary, reminder or weekly slots, a copy switch (call_email_admin_copy, callbacks_reminder_copy_enabled), or a held form entries setting (form_hold_inbox, form_hold_enabled, form_hold_forms, form_hold_bar: a held submission's mail goes only to that inbox), or call_email_unlisted (admin sends an unlisted line's team mail to the call admin alone), or form_email_reply_to or form_test_route_all_mail (SyteOps 1.7.223+: where replies to form emails go; whether every email of a recognized form's test submission goes to the test inbox alone). Lead setup (SyteOps 1.7.223+; prefer the typed syteops_leads_setup_status, _setup_apply, _goal_create, _goal_update, _form_map_set and the other new syteops_leads_* tools): leads.setup_apply, goal_create, goal_update, form_map_set, call_lines_bind and rt_contact_resend take confirm only as a JSON boolean (a confirm of "yes", "true" or 1, top level or in params, is refused); leads.form_map_set needs confirm:true (a JSON true) on every call (any call can change where replies to that form's team emails go while form_email_reply_to is on: map replaces the whole map, enabled:true switches a stored one back on, clear drops it); an absent or false confirm is refused and nothing is sent. leads.call_lines_bind (SyteOps with the call line binding only; it changes which people a private line's call emails go to) and leads.rt_contact_resend &#123;id, confirm} (it sends one lead's contact details to RingTonic again; id a whole number of 1 or more) also need confirm:true as a JSON true, and the replies of them, leads.privacy_status and review.notify_status keep only their documented fields. The replies of the ten setup ops (setup_status, internal_status, form_refuse_status, recipients_list, goals_list, forms_list and the four writes) keep only their documented fields, with addresses, links and phone numbers in owner text masked. Held form entries (SyteOps 1.7.173+): leads.held_list is read-only (ids, form title, reason, score, bar, times, state, who acted, lead id; never a field value or contact detail, and only those keys pass here; SyteOps 1.7.205+ also form_hold, the hold's site bar, switches, counts and times, only its 18 documented fields; and history[], at most 1000 rows). leads.held_release (sends the held submission on once: Fluent emails including the visitor's auto-reply, form integrations, Leads, RingTonic) and leads.held_delete (deletes the Fluent entry for good) are refused here while the site has leads.held_list: use syteops_leads_held_preview, then syteops_leads_held_release or syteops_leads_held_delete with its single-use token. Only on a SyteOps without held_list do they go through here, with confirm:true (a JSON true) after the operator saw the row and said so; neither takes a dry run. email.brand_preview &#123;kinds?} is read-only: one sample email per kind as HTML, made-up data in the site's look, sends nothing (the HTML is large: pass kinds). Feature switches (SyteOps 1.7.231+; prefer the typed syteops_switches_list and syteops_switches_set): switches.set needs confirm:true as a JSON true on every call here (a confirm of "yes", "true" or 1, top level or in params, is refused), enabled a real JSON true or false, and switch exactly one of the 20 ids; switches.list takes switch only; both replies keep only their documented fields. switches.set with enabled false for rest_restriction, auth_hardening or debug_log_guard is refused (dashboard_only): the owner turns those off in the SyteOps dashboard; on is allowed. Blank call words after N days (SyteOps 1.7.232+; prefer syteops_leads_retention_preview): leads.retention_preview &#123;days?} is read-only, counts only, days a whole number of 30 to 3650 (else refused here, nothing sent), and its reply keeps only its documented fields; leads.settings_set with retention_blank_words_enabled (a JSON boolean) or retention_blank_words_days (a JSON whole number, 0 or 30 to 3650) is type-checked here, and true or any days above 0 needs params.confirm true: once on, it blanks old call words for good. Returns &#123;ok, changed, data} on success. SyteOps 1.6.982+: users.create and users.update take email_photos, that person's own choice of article photos in their review emails: JSON true or '1' (show), false or '0' (hide), or '' (follow the site default, see syteops_review_email_options_get). Send it exactly so: "false", "true", 2 or null is 422 invalid_params and nothing is written. SyteOps 1.6.804+: modules get_config and update_config reach only the syteops_banners bucket (other modules 403 config_not_exposed; update_config 422 unknown_config_key or invalid_config_value; Leads uses leads.settings_get and settings_set). 409 busy is retryable. SyteOps 1.7.093+: Spam is a reason on the Unqualified status, never a sixth status. leads.set_status takes an optional reason: spam marks the lead spam (status unqualified or left out; any other status is 422 invalid_reason_status) and an empty string removes the mark, leaving the lead Unqualified (with status left out changes nothing on a lead that is not Unqualified; with status unqualified moves it there); any other word is 422 invalid_reason. Send reason and not_spam inside params; anywhere else, or spelled another way, is refused here. not_spam is accepted and changes nothing; sent with a reason it is 422 reason_conflict. Without reason, a move to another status removes a mark and unqualified keeps it. Also 409 test_lead, busy, state_changed. The reply's data.reason is the lead's reason after the call. A mark or its removal made with leads.set_status is recorded as inbound and is not pushed to RingTonic. On an older site, asking for Spam (this, or leads.callback_action do spam) answers an error saying site too old for Spam (needs SyteOps 1.7.093), never success: nothing is sent when the site's manifest shows it; if only the reply shows it, a status sent with the call may already have applied. Call setup (SyteOps 1.7.147+): call settings name shared mailboxes as m:&lt;id>. mailboxes.list (addresses masked, like t***@example.com), mailboxes.set &#123;id? (the id from mailboxes.list, without m:; omit to add), label, email, tag? (left out keeps it, an empty string clears it)}: label and email are required on every set, a change included, and email must be the full real address from the operator, never the masked one from mailboxes.list, which SyteOps would store, losing that mailbox\'s emails. mailboxes.delete &#123;id} is refused with in_use while a setting names the mailbox. leads.test_callers_set &#123;add?: whole phone numbers, remove?: last-4 strings} changes the test-caller list and answers counts only: never repeat the numbers, in a confirm prompt either. All these writes need confirm:true, sent only after the operator approved. This tool has NO dry run of its own: a top-level dry_run is refused and nothing runs, and sytewide_bulk refuses a dry run of it before any call. A params.dry_run is sent only where the operation's manifest declares dry_run (see params).
 
 **Profiles:** `full`, `syteops`
 
@@ -162,13 +162,75 @@ Invoke any SyteOps Manage operation. Pass resource + action (see syteops_manifes
 |---|---|---|---|
 | `resource` | string | yes | Manage resource, e.g. 'modules', 'users', 'roles', 'status'. See syteops_manifest. |
 | `action` | string | yes | Action on the resource, e.g. 'list', 'get', 'activate'. See syteops_manifest. |
-| `params` | object | no | Operation parameters per the manifest's params schema for this resource+action. |
-| `confirm` | boolean | no | Set true to authorize a destructive operation (the manifest marks which actions are destructive). |
+| `params` | object | no | Operation parameters per the manifest's params schema for this resource+action. A dry_run here (anything but absent, null or false) is sent as JSON true only where the operation's manifest declares dry_run (users.send_welcome_email, seo.set, pipelines.run; users.send_welcome_email is destructive, so its dry run also needs confirm:true); anywhere else, or when the manifest entry cannot be read, the call is refused and nothing is sent, because SyteOps would drop the flag and run the operation. pipelines.run's dry run is not free (it writes a run-history row and may call the paid AI provider), so it needs confirm:true, which is not sent on, and its answer reports changed:false with SyteOps's own figure as data.would_change. The preview SyteOps answers comes back with credentials masked. Spell the flag dry_run: dryRun, DRY_RUN or dry-run is refused. |
+| `confirm` | boolean | no | Set true to authorize a destructive operation (the manifest marks which actions are destructive), a pipelines.run dry run, a callback Spam or Test, a leads.set_test mark, mailboxes.set / mailboxes.delete, leads.test_callers_set, users.delete, any roles write (assign, unassign, create, update, delete), a leads.settings_set carrying a recipient key (call_email_lines_autobind, form_hold_inbox, form_hold_enabled, form_hold_forms, form_hold_bar, call_email_unlisted, form_email_reply_to and form_test_route_all_mail included), any leads.form_map_set (every call), leads.call_lines_bind, leads.rt_contact_resend, any switches.set, leads.held_release or leads.held_delete, or a users.create / users.update carrying email, ringtonic_email, email_personal or email_alternate (blank or unchanged included). Read as a yes/no here, except for leads.setup_apply, goal_create, goal_update, form_map_set, call_lines_bind and rt_contact_resend, which take only a JSON boolean; params.confirm must be a JSON true. |
+
+
+## `syteops_email_look_get`
+
+Read-only. The saved Email look (SyteOps email.look_get; SyteOps 1.7.165+): &#123;look &#123;enabled, layout always; logo_url, logo_width, primary, link, footer_text, accent, footer_bar, plugin_footer, form_credit, form_credit_dark_css, form_mobile_fixes and the rest only when set}, warnings (the contrast and picture sentences the settings card shows)}. Only the Email look keys with plain values, and warnings as a list of text lines, are passed on (both look tools). Takes no parameters. Read it before syteops_email_look_set.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_email_look_set`
+
+Change the Email look, the branding of every email SyteOps sends (lead, callback, alert, call, review, welcome, document emails) (SyteOps email.look_set &#123;values}; SyteOps 1.7.165+). Partial: only the keys sent change; null clears one ("" clears a text or number). enabled false switches the look off and keeps the saved values. layout classic (default) or card. accent and footer_bar are #rrggbb. keep_colors true keeps colors as entered. logo_dark_plate true puts a white plate behind the logo in dark mode. plugin_footer false hides the plugin footer. SyteOps 1.7.227+: form_credit, form_credit_dark_css and form_mobile_fixes (JSON booleans, off by default) change only a Fluent Forms email: the credit cell becomes the footer text and wordmark on a white plate (white in dark mode too), and phone numbers stop growing on iPhone. form_credit_text (plain text, &#123;year} allowed, at most 300 bytes, no tags; "" or null clears) replaces footer_text in those form emails. Keys and JSON types are checked here before anything is sent (unknown key, layout or type: refused); SyteOps then refuses the whole write for an unusable value (image and link addresses must be https; an image must be .jpg, .png, .gif or .webp). Changes no recipient. Returns &#123;look}. 422 invalid_params; 500 write_failed.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `values` | object | yes | The keys to change: enabled, layout, logo_url, logo_width, logo_dark_plate, primary, primary_text, primary_hover, link, keep_colors, ink, muted, rule, surface, font_stack, footer_text, accent, footer_bar, footer_wordmark_url, footer_wordmark_alt, footer_wordmark_height, footer_wordmark_width, footer_wordmark_href, plugin_footer, form_credit, form_credit_dark_css, form_mobile_fixes, form_credit_text. |
+
+
+## `syteops_kitchen_settings_get`
+
+Read-only. The SyteOps Kitchen sync's settings and state (SyteOps kitchen.settings_get; SyteOps 1.7.175+), reduced to: integration_enabled, sync_enabled, inbound_enabled (JSON booleans; null when unreadable), workspace, token and webhook_secret as the words none, stored or unreadable (never a value), ids &#123;the 13 plain ids: kitchen_board_id, kitchen_list_ready, _waiting, _doing, _scheduled, _done, kitchen_milestone_leads, _followup, kitchen_label_done, _not_lead, _contacted, _qualified, _unqualified; "" when not set or unreadable}, sending_blockers and inbound_blockers (SyteOps's reason words such as switch_off, no_lists, inbound_off; null when unreadable), status (running when SyteOps lists no sending blocker, else not_running), inbound_url (the webhook address to paste into Kitchen), send_callbacks, send_leads, card_assign (JSON booleans), card_mode (running or per_item), running_card_gone_at and old_card_unreachable_at (Unix seconds, 0 = never), checklist (rows &#123;key, scope sending|receiving, ok, where, blockers, waits_on}; never the row sentences) and inbound_last &#123;last_rejected_at (Unix seconds, 0 = never), last_rejected_reason (one of four SyteOps codes: bad_signature, no_signature, no_secret, bad_body; "" = none)}, and, on a SyteOps that has it, queue &#123;pending, retrying, failed, oldest_pending_age (whole numbers), last_success (Unix seconds, 0 = never), hold &#123;active, until, failures}}: the outbox in numbers, never a subject, card id or name, and absent on an older SyteOps; a field of the wrong type is null. Nothing else SyteOps returns is passed on (no api_host, api_url, actor, status sentence or other delivery stats). Ids are not secrets. Takes no parameters. 409 module_unavailable when the Kitchen sync is not loaded. syteops_dispatch kitchen.settings_get answers the same projection.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_kitchen_settings_set`
+
+Write the SyteOps Kitchen sync's plain ids: board, lists, milestones and labels (SyteOps kitchen.settings_set &#123;values}; SyteOps 1.7.175+). Takes ONLY the 13 id keys: kitchen_board_id, kitchen_list_ready, kitchen_list_waiting, kitchen_list_doing, kitchen_list_scheduled, kitchen_list_done, kitchen_milestone_leads, kitchen_milestone_followup, kitchen_label_done, kitchen_label_not_lead, kitchen_label_contacted, kitchen_label_qualified, kitchen_label_unqualified; each value 1 to 64 of letters, digits, _ and -, or "" to clear. Any other key (sync_enabled, inbound_enabled, workspace, actor_user_id, the token, the webhook secret, the Kitchen address, anything unknown) is refused before any call: those switches and secrets are set by the owner by hand on the Kitchen card in wp-admin. PREVIEWS BY DEFAULT: it reads the current ids and answers the plan &#123;key, before, after} and the unchanged keys, writing nothing. A write needs dry_run:false AND confirm:true (JSON booleans), only on the operator's go; it reads first, sends only the ids that differ, reads again and answers written[] and verified (a read-back that differs is an error: do not retry, read the settings again). Answers carry ids and words only. integration_off: the Kitchen integration is off on the site (409); nothing is written and this tool never switches it on. Other errors: 409 module_unavailable; 422 invalid_id, invalid_params; 500 save_failed (read the settings again: the ids may have changed).
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `values` | object | yes | The ids to set, a non-empty object of only the 13 id keys; "" clears an id. |
+| `confirm` | boolean | no | Must be JSON true, with dry_run:false, to write. Never sent to SyteOps. |
+
+
+## `syteops_leads_call_lines_bind`
+
+DESTRUCTIVE: changes which people a private phone line's call emails go to (SyteOps leads.call_lines_bind, 1.7.230+; only on a SyteOps that has it). It gives each Call emails phone line row that has a name and no campaign id the one id seen for that exact name (capitals and extra spaces ignored), when no other row holds that id or that name, so the row stops answering for any other campaign id. A row that is not that clear is left as it is. Read syteops_ringtonic_status first: unlisted.lines_unbound lists each unbound row with its state (bindable, no_id_seen, several_ids, id_claimed or duplicate_name). Needs confirm:true (a JSON true), sent only after the operator approved it: without one nothing is sent (SyteOps itself answers 409 confirmation_required). Nothing is created or removed. Returns &#123;bound (rows given an id), left (rows with no id still)}; changed is false when no row was bound. 500 write_failed. The setting call_email_lines_autobind (syteops_leads_settings_set, needs confirm either way) does the same by itself at the call that shows the id.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `confirm` | boolean | yes | Required (true): this changes which people a private phone line's call emails go to. Send it only after the operator approved it. |
 
 
 ## `syteops_leads_callback_action`
 
-Mark a callback done or not a lead, or reopen a closed one (SyteOps leads.callback_action; SyteOps 1.6.764+). This changes the callback's status, recorded against a person (their people slug) and the time. The verb param is do, not action: action is refused here as an unknown parameter. Safe to repeat: a callback already in that state, already closed by someone else, or not closed when you reopen it, changes nothing and answers ok with changed:false, already:true and who acted and when. Name the person with actor (a people slug held by the current holder of its Users slot, else 422 actor_not_current) or as_user_id, not both (422 actor_required); through MCP omit both to act as yourself, the SyteOps Admin (422 actor_unresolved when you have no people-registry entry). 409 contact_details_not_full unless contact details are stored in Full; 409 in_flight while the same request is still landing (retry shortly); 409 state_changed when the callback moved meanwhile; 403 actor_not_permitted when that person may not act on callbacks; 404 not_found; 422 invalid_action. Returns &#123;id, action, status, already, message, by, by_label (already only), at}. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.
+Mark a callback done, not a lead, spam or a test, or reopen a closed one (SyteOps leads.callback_action; SyteOps 1.6.764+; spam 1.7.093+; test 1.7.156+, see do). It records the person (people slug) and time. The verb param is do, not action (refused as unknown). Safe to repeat: a callback already in that state, already closed by someone else, or not closed when you reopen it, changes nothing and answers ok, changed:false, already:true, with who and when. Name the person with actor (a people slug held by the current holder of its Users slot, else 422 actor_not_current) or as_user_id, not both (422 actor_required); through MCP omit both to act as yourself, the SyteOps Admin (422 actor_unresolved when you have no people-registry entry). 409 contact_details_not_full unless contact details are stored in Full; 409 in_flight while the same request is landing (retry shortly); 409 state_changed when it moved meanwhile; 403 actor_not_permitted when that person may not act; 404 not_found; 422 invalid_action. Returns &#123;id, action, status, already, message, by, by_label (already only), at}. do spam needs confirm:true (JSON true, on the operator's go, else refused). It closes the callback as not a lead and marks the caller's leads spam in batches, never moving Qualified and Customer leads. Spam is a reason on the Unqualified status, never a sixth status. It adds spam &#123;marked, kept[], remaining, failed} and notice: report them. The rest runs by itself a minute later, or at once on another do spam. reopen undoes this callback's marks. Unlike leads.set_status marks, these are not recorded as inbound, so where the site pushes statuses, Unqualified can reach RingTonic. With the setting callbacks_spam_blocks_new_leads (default off), the number's calls make no lead. Older site: site too old for Spam (needs SyteOps 1.7.093), nothing sent. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.
 
 **Profiles:** `full`, `syteops`
 
@@ -177,14 +239,15 @@ Mark a callback done or not a lead, or reopen a closed one (SyteOps leads.callba
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `id` | integer | yes | Callback id from syteops_leads_callbacks. |
-| `do` | string | yes | done, not_lead or reopen (reopen applies only to a done, not_lead or expired callback). The param is do, not action. |
+| `do` | string | yes | done, not_lead, spam, test or reopen (reopen applies only to a closed callback). spam needs SyteOps 1.7.093 or newer. test needs SyteOps 1.7.156 or newer (an older one answers 422 invalid_action, nothing written) and confirm:true: it closes the callback as not a lead and marks every lead of that caller a test in batches, leaving Qualified and Customer leads as they are, and answers test \{marked, kept[], remaining, failed\} and notice: report them. A test lead drops out of every report, count, export and list, and nothing more is sent for it. reopen of such a callback takes off only those marks. test on a spam callback, or spam on a test one, is 409 state_changed. test does not add the number to the test callers (leads.test_callers_set does that). The param is do, not action. |
 | `actor` | string | no | People slug of the person acting; must belong to the current holder of its Users slot. Send actor or as_user_id, not both. |
 | `as_user_id` | integer | no | WordPress user ID of the person acting, resolved to their people slug; use instead of actor. Through MCP omit both to act as yourself. |
+| `confirm` | boolean | no | Required (JSON true) for do spam and do test, sent after the operator confirmed it: each marks every lead of this caller. It is sent to SyteOps only with do test (SyteOps requires it there); ignored and never sent for any other do. |
 
 
 ## `syteops_leads_callback_get`
 
-Read-only. One callback with its 50 most recent events, newest first (SyteOps leads.callbacks_get; SyteOps 1.6.764+). Contact details (phone, display_name, caller_name, AI quote, reason and contact suggestions, data.ai) come back only while SyteOps stores contact details in Full; otherwise phone is absent and phone_masked is the mask. Do not copy them into logs or tickets. 404 not_found. events[]: &#123;kind, actor, at, payload}. Kinds: person actions, contact events, system_expired (1.6.786+); outbound_ and inbound_ completed, missed, recording, transcription, plus outbound_placed (missed status canceled: the rep never pressed 1; no-answer; busy: say the lead's carrier refused the call; inbound never changes the status); contact_edited (1.6.780+; changed lists field names only); ai_read, ai_status, ai_dismissed (1.6.781+; state, outcome, confidence, decision, applied, suggest, follow_up_date). Call payloads add event, duration, call_log_uuid, started_at and transcription_confidence. payload.api_key and payload.recording are booleans: whether an API key authorized the action, never which key, and never a recording link. Never a transcript. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.
+Read-only. One callback with its 50 newest events (leads.callbacks_get, SyteOps 1.6.764+). With SyteOps 1.7.229 or later, connected tools (an API key, an Application Password or the MCP bridge) read callbacks as Masked whatever the contact-details setting: the list has no caller name; a get has no phone, name, summaries, caller-ID name, AI reason, transcript quotes or AI suggestions, and ai is empty. Signed-in people in wp-admin and the portal are unchanged. An older SyteOps still returns them while contact details are Full. Log nothing identifying. 404 not_found. events[]: &#123;kind, actor, at, payload}. Kinds: person actions, contact events, system_expired (1.6.786+); outbound_ and inbound_ completed, missed, recording, transcription, outbound_placed (missed: canceled = rep never pressed 1; no-answer; busy; inbound never changes status); contact_edited (1.6.780+; field names only); ai_read, ai_status, ai_dismissed (1.6.781+). Calls add event, duration, call_log_uuid, started_at, transcription_confidence. payload.api_key and payload.recording are booleans (an API key authorized it, never which key; never a recording link). Never a transcript. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.
 
 **Profiles:** `full`, `syteops`
 
@@ -197,7 +260,7 @@ Read-only. One callback with its 50 most recent events, newest first (SyteOps le
 
 ## `syteops_leads_callbacks`
 
-Read-only. The Leads callback list: people to call back, one row per phone number, oldest first (SyteOps leads.callbacks_list; SyteOps 1.6.764+). By default only open rows (open, returned, follow_up); closed ones (done, not_lead, expired) and held ones are hidden unless status asks for them. An unknown status word is 422 invalid_status; page above 10000 is 422 invalid_page. The phone is always masked here (phone_masked; empty when contact details are Off), and names are empty unless contact details are stored in Full; syteops_leads_callback_get has the number. Returns &#123;items[], total, page, per_page, status}; an item is &#123;id, phone_masked, status, reason, display_name, carry_since, follow_up_date, follow_up_owner, closed_by, closed_at, last_lead_id, created_at, updated_at, expires_on (1.6.786+: only in the 16th week, while the weekly list is on)}. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.
+Read-only. Leads callback list: people to call back, one row per number, oldest first (leads.callbacks_list, SyteOps 1.6.764+). Default: open rows (open, returned, follow_up); closed (done, not_lead, expired) and held rows need status. Bad status: 422 invalid_status; page over 10000: 422 invalid_page. With SyteOps 1.7.229 or later, connected tools (an API key, an Application Password or the MCP bridge) read callbacks as Masked whatever the contact-details setting: the list has no caller name; a get has no phone, name, summaries, caller-ID name, AI reason, transcript quotes or AI suggestions, and ai is empty. Signed-in people in wp-admin and the portal are unchanged. An older SyteOps still returns them while contact details are Full. Returns &#123;items[], total, page, per_page, status}; item &#123;id, phone_masked, status, reason, display_name, carry_since, follow_up_date, follow_up_owner, closed_by, closed_at, last_lead_id, created_at, updated_at, expires_on (1.6.786+; 16th week, weekly list on)}. 1.7.093+ items add spam (marked Spam now), spam_withheld and spam_withheld_last (calls withheld since the last Spam press, and its time; kept on reopen). 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.
 
 **Profiles:** `full`, `syteops`
 
@@ -210,9 +273,32 @@ Read-only. The Leads callback list: people to call back, one row per phone numbe
 | `per_page` | integer | no | Rows per page, 1 to 200 (default 50). |
 
 
+## `syteops_leads_create`
+
+Add a lead by hand in SyteOps (a LinkedIn conversation, a referral, an event): a REAL lead made by leads.create with the hand-made lead rules (origin manual_mcp). Needs SyteOps 1.7.103 or newer whose leads.create takes allow_duplicate, otherwise refused with the site's version. PREVIEWS BY DEFAULT: dry_run defaults to true, and SyteOps then checks every param and answers what would be made, writing nothing. A real create needs dry_run:false AND confirm:true AND an idempotency_key; without any of them it is refused and nothing is sent. Takes source (required), campaign, link_owner (a tracked-link person slug), note, contact_name, contact_email, contact_phone, status (new, contacted or unqualified; default new), allow_duplicate and idempotency_key. At least one of contact_name, contact_phone or contact_email is required (422 missing_contact); a phone must read as E.164 (10 US digits, 11 starting with 1, or + and the country code; a number from another country needs its + and country code, or it is stored as a US number) and is stored so. QUIET BY DEFAULT: no new-lead email and no automation webhook unless the site's Leads setting manual_leads_notify is on; this tool sends no notify of its own. DUPLICATES: SyteOps checks the phone and email against existing leads (only under pii_mode full) and answers duplicates &#123;checked, matches:[&#123;ref, matched}]}, references only, never who; checked false is never "no duplicate". A live create that matches is refused 409 duplicate_lead with the references, and nothing is written; send allow_duplicate:true only after the operator says to add it anyway. The contact details typed here pass through the AI provider; when that matters, use the SyteOps portal form instead. idempotency_key: make one new key (for example a UUID) for each lead you mean to make, never containing personal data, and send the SAME key on any retry after an error or timeout; SyteOps then answers with the lead that key already made (idempotency_key_used:true, created:false) and makes no other. NEVER retry without the key the first call sent: a new key or no key makes another lead. When unsure whether a lead was made, check syteops_leads_list. Keys are site-wide and kept for good, and SyteOps does not compare the other params, so never reuse a key for a different lead. While a live create with a key is still running on the site, a second one with that key is refused; wait and send it again. A preview with a used key shows the id of that lead. note and the contact details are stored only as pii_mode allows (note only under pii_mode full): put no more personal data in them than needed. Live creates are rate limited (60 per hour by default): 429 rate_limited with error.retry_after_s; a dry run does not check the limit. Returns &#123;created, dry_run, id, ref, source, campaign, status, link_owner, test, first_seen, origin, notify, source_listed, campaign_listed, duplicates, idempotency_key_used, summary} (a preview adds rate_limit_remaining). SyteOps returns no contact detail and no note; summary is the lines to show the operator, and the one contact value it repeats is the contact_phone you sent, in the site's display format (not proof it was stored: under pii_mode masked the lead keeps only its last 4 digits, under off none). Errors: 422 invalid_source, invalid_campaign, invalid_link_owner, invalid_note, invalid_contact_name, invalid_contact_email, invalid_contact_phone, missing_contact, invalid_status, invalid_idempotency_key, invalid_params; 409 duplicate_lead, module_unavailable; 500 create_failed (nothing kept).
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `source` | string | yes | Required label, lowercased by SyteOps: 1 to 64 of a-z, 0-9, space, _ . -, starting with a letter or digit. |
+| `campaign` | string | no | Optional campaign label, same rule as source; empty means none. |
+| `link_owner` | string | no | Optional slug of a person in the tracked-link people list (422 invalid_link_owner otherwise). |
+| `note` | string | no | Optional, at most 1000 characters. Kept only under pii_mode full; keep personal data out of it. |
+| `contact_name` | string | no | Optional plain text, at most 200 characters. Stored as pii_mode allows (masked: initials). |
+| `contact_email` | string | no | Optional valid email address. Stored as pii_mode allows; matched lowercased in the duplicate check. |
+| `contact_phone` | string | no | Optional phone that reads as E.164: 10 US digits, 11 starting with 1, or + and 8 to 15 digits (+44 20 7946 0958). Stored as E.164, as pii_mode allows. |
+| `status` | string | no | Optional starting status: new (default), contacted or unqualified. |
+| `allow_duplicate` | boolean | no | Optional JSON boolean, default false. true adds the lead even when its phone or email matches a lead (otherwise 409 duplicate_lead). Only on the operator's say-so. |
+| `idempotency_key` | string | no | Required for a real create, optional for a preview. 1 to 64 of A-Z a-z 0-9 _ . : - (case-sensitive). One new key per lead; the SAME key on every retry of that lead. |
+| `confirm` | boolean | no | Must be JSON true, with dry_run:false, to create the lead. Never sent to SyteOps. |
+
+
 ## `syteops_leads_delete_confirm`
 
-DESTRUCTIVE and permanent: deletes the leads a syteops_leads_delete_preview showed, and everything SyteOps keeps for them (SyteOps leads.delete_confirmed; SyteOps 1.6.954+). There is no undo. Call it ONLY after the operator has seen that preview's counts and told you in chat to delete, and with the RingTonic choice the operator gave; never decide it yourself. It takes the preview's confirm_token, exactly the preview's ids, ringtonic and confirm:true. The token is accepted only from a syteops_leads_delete_preview made by this same WordPress user on this site in the last 10 minutes, and only ONCE: whatever the answer, a second call with it is refused. Never retry this tool after an error: report the error, the results and the warnings to the operator, and on their say-so start again with a new preview. ringtonic has no default: soft_delete sends RingTonic's delete first (a SOFT delete: the contact leaves the contact list and its page, but RingTonic keeps a copy that is still matched by phone and is restored by the next contact push for the same person; an erasure request must also be raised with RingTonic); leave keeps the RingTonic contact. A lead without a RingTonic contact ignores the choice (outcome no_contact). Any refusal deletes nothing: 409 token_invalid (another id set, a change since the preview, another caller), token_expired, blocked, ringtonic_uuid_unknown (only the legacy contact id is known: use leave), ringtonic_unavailable, 404 not_found, 422 ringtonic_choice_required. Leads go in ascending id order, RingTonic first per lead; a failure stops the batch at that lead and the leads after it are not_attempted, while the ones before it stay deleted: 409 delete_in_progress or lead_changed, 502 ringtonic_failed (that lead untouched), 500 delete_failed (that lead untouched) or delete_partial (part of its data went). The answer always carries deleted[], results[] &#123;id, status: deleted, failed, partial or not_attempted, removed counts, ringtonic &#123;choice, outcome, http}}, audit_recorded, warnings[] and ringtonic_note: pass every warning and the ringtonic_note on to the operator. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is not the path to use.
+DESTRUCTIVE and permanent: deletes the leads a syteops_leads_delete_preview showed, and everything SyteOps keeps for them (SyteOps leads.delete_confirmed; SyteOps 1.6.954+). There is no undo. Call it ONLY after the operator has seen that preview's counts and told you in chat to delete, and with the RingTonic choice the operator gave; never decide it yourself. It takes the preview's confirm_token, exactly the preview's ids, ringtonic and confirm:true. The token is accepted only from a syteops_leads_delete_preview made by this same WordPress user on this site in the last 10 minutes, and only ONCE: whatever the answer, a second call with it is refused. Never retry this tool after an error: report the error, the results and the warnings to the operator, and on their say-so start again with a new preview. ringtonic has no default: soft_delete sends RingTonic's delete first (a SOFT delete: the contact leaves the contact list and its page, but RingTonic keeps a copy that is still matched by phone and is restored by the next contact push for the same person; an erasure request must also be raised with RingTonic); leave keeps the RingTonic contact. A lead without a RingTonic contact ignores the choice (outcome no_contact). Any refusal deletes nothing: 409 token_invalid (another id set, a change since the preview, another caller), token_expired, blocked, ringtonic_uuid_unknown (only the legacy contact id is known: use leave), ringtonic_unavailable, 404 not_found, 422 ringtonic_choice_required. Leads go in ascending id order, RingTonic first per lead; a failure stops the batch at that lead and the leads after it are not_attempted, while the ones before it stay deleted: 409 delete_in_progress or lead_changed, 502 ringtonic_failed (that lead untouched), 500 delete_failed (that lead untouched) or delete_partial (part of its data went). The answer always carries deleted[], results[] &#123;id, status: deleted, failed, partial or not_attempted, removed counts, ringtonic &#123;choice, outcome, http}}, audit_recorded, warnings[] and ringtonic_note: pass every warning and the ringtonic_note on to the operator. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is refused by syteops_dispatch.
 
 **Profiles:** `full`, `syteops`
 
@@ -228,7 +314,7 @@ DESTRUCTIVE and permanent: deletes the leads a syteops_leads_delete_preview show
 
 ## `syteops_leads_delete_preview`
 
-Read-only. Shows what a PERMANENT delete of 1 to 25 leads would remove, so the operator can decide (SyteOps leads.delete_preview; SyteOps 1.6.954+). Changes nothing and never contacts RingTonic. Per lead: a label (status, created date, a source word), the counts of every kind of stored data (events, click_rows, callbacks, callback_events, calls, transcripts, attachments, meta, options, cron, pending_outbox, and the *_shared / *_with_batch counts of rows that are kept or go with another lead of the batch), the RingTonic contact (linked, uuid_known) and what each RingTonic choice would do (on_soft_delete: delete, refused_uuid_unknown, refused_not_configured or nothing; on_leave: kept or nothing), and blockers (not_found, held_for_review, contact_write_in_flight, ringtonic_push_in_flight, email_in_flight, call_in_flight, ai_read_in_flight). No names, emails, phones or messages: use the leads read tools for identity. When nothing blocks it returns deletable:true, a confirm_token and expires_at (10 minutes). AFTER THIS CALL: show the operator the per-lead counts, blockers and RingTonic plan, and ask whether to delete and which RingTonic choice to use (soft_delete or leave). Call syteops_leads_delete_confirm only when the operator says so in chat; never on your own judgment. RingTonic's delete is soft: the contact leaves the list but stays findable by phone and comes back on the next contact push for that person. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is not the path to use.
+Read-only. Shows what a PERMANENT delete of 1 to 25 leads would remove, so the operator can decide (SyteOps leads.delete_preview; SyteOps 1.6.954+). Changes nothing and never contacts RingTonic. Per lead: a label (status, created date, a source word), the counts of every kind of stored data (events, click_rows, callbacks, callback_events, calls, transcripts, attachments, meta, options, cron, pending_outbox, and the *_shared / *_with_batch counts of rows that are kept or go with another lead of the batch), the RingTonic contact (linked, uuid_known) and what each RingTonic choice would do (on_soft_delete: delete, refused_uuid_unknown, refused_not_configured or nothing; on_leave: kept or nothing), and blockers (not_found, held_for_review, contact_write_in_flight, ringtonic_push_in_flight, email_in_flight, call_in_flight, ai_read_in_flight). No names, emails, phones or messages: use the leads read tools for identity. When nothing blocks it returns deletable:true, a confirm_token and expires_at (10 minutes). AFTER THIS CALL: show the operator the per-lead counts, blockers and RingTonic plan, and ask whether to delete and which RingTonic choice to use (soft_delete or leave). Call syteops_leads_delete_confirm only when the operator says so in chat; never on your own judgment. RingTonic's delete is soft: the contact leaves the list but stays findable by phone and comes back on the next contact push for that person. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is refused by syteops_dispatch.
 
 **Profiles:** `full`, `syteops`
 
@@ -237,6 +323,211 @@ Read-only. Shows what a PERMANENT delete of 1 to 25 leads would remove, so the o
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `ids` | array | yes | Lead ids (WordPress post ids of the leads), 1 to 25. Read as one batch, deleted later in ascending order; duplicates collapse. |
+
+
+## `syteops_leads_export`
+
+Read-only. The lead ledger as rows, newest first (SyteOps leads.export; SyteOps 1.4.000+). Each row is the leads_list item plus attribution &#123;landing, referrer, utm_*, click ids, first_landing, originating_post, link_owner, link_kind, link_id, ft_via} (the utm values are free text from the link that was clicked): no name, email or phone field. On a SyteOps that cuts them (1.7.230+), a connected tool gets landing, referrer, first_landing and originating_post without their query string and fragment, as leads.get does (the UTM tags and click ids stay in their own fields); a signed-in person gets them as stored. status_reason (SyteOps 1.7.093+, absent on older) is spam on an Unqualified lead marked spam, else empty. This tool returns at most 200 rows; SyteOps itself returns at most its export cap (2000 unless the site lowers it) and, from SyteOps 1.7.075, says when it cut; SyteOps 1.7.078+ also leaves test leads out unless include_test is JSON true. Returns &#123;rows[], count (rows returned here), returned_by_syteops, truncated, truncated_by[] (tool_cap, syteops_cut when SyteOps says it cut, or syteops_limit when an older SyteOps that does not say returned 2000 rows), note}. When truncated is true the set MAY BE INCOMPLETE: narrow it with since and read again. Use syteops_leads_list to page through leads instead. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `lean`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `since` | string | no | Only leads created at or after this date or datetime (UTC unless it names a zone). Use it to narrow a truncated export. |
+| `include_test` | boolean | no | JSON true also exports test leads, each row saying test true (default false: test leads are left out of rows and count; any other value counts as false). Needs SyteOps 1.7.078 or newer; an older SyteOps has no test leads and ignores it. |
+
+
+## `syteops_leads_form_map_set`
+
+Set or clear ONE form's field map: which form field fills the lead's contact_name, contact_email, contact_phone, contact_office_phone and form_message (SyteOps leads.form_map_set; SyteOps 1.7.223+). provider (fluent, cf7, wpforms or gravity) and form_id are required, then map (it REPLACES that form's whole map; every other form stays) and/or enabled, or clear:true alone. Field keys exactly as syteops_leads_forms_list gives them. Needs confirm:true (a JSON true, on the operator's go) on EVERY call, else refused and nothing is sent: while form_email_reply_to is on, the mapped contact_email is where replies to that form's team emails go, and any call can move it (a map without contact_email drops the stored one, enabled:true switches a stored one back on, clear drops it and stops contact details being copied to its leads). Send the full map you want kept. Returns &#123;form (provider:id), map (none, enabled or disabled)}. 422 invalid_map (a target or field key it does not know) or invalid_params; 404 form_not_found; 409 busy; 500 write_failed. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `provider` | string | yes | fluent, cf7, wpforms or gravity, exactly so. |
+| `form_id` | string | yes | The form id, digits as a string. |
+| `map` | object | no | \{target: field key\}, targets contact_name, contact_email, contact_phone, contact_office_phone, form_message (exact). Replaces the form's whole map: a target left out is dropped, contact_email included. |
+| `enabled` | boolean | no | Use the map (true; the default for a new one) or keep it but stop using it (false). |
+| `clear` | boolean | no | true removes this form's map; send it alone. |
+| `confirm` | boolean | no | A JSON true, on the operator's go: required here on EVERY call (an absent or false confirm is refused and nothing is sent), because any call can change where replies to the form's team emails go while form_email_reply_to is on. Anything but a JSON boolean is refused here. |
+
+
+## `syteops_leads_form_refuse_status`
+
+Read-only. The spam-wave refusal for Fluent Forms (SyteOps leads.form_refuse_status; SyteOps 1.7.223+): &#123;mode (off, preview or on), rules (how many are saved), ignored_rules (saved but failing the checks, never used), forms[] &#123;form_id, refused, last_refused_at, would_refuse, last_would_refuse_at}, by_rule[] &#123;form_id, rule (its number now, or null when the rule was edited or removed), rule_hash (8 hex characters, never a pattern), refused, last_refused_at, would_refuse, last_would_refuse_at} on a SyteOps that has it}; times are ISO 8601 UTC or null. Never a pattern, field value, address or IP, and only these fields pass here. In preview mode would_refuse counts what on would have refused: read it before turning refusal on. Change it with syteops_leads_settings_set: form_refuse_mode (on needs confirm:true), form_refuse_rules (the whole list; a new rule while the mode is on needs confirm:true) and form_refuse_message. Takes no parameters. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_forms_list`
+
+Read-only. Fluent Forms, Contact Form 7, WPForms and Gravity Forms forms with their field keys and stored field map (SyteOps leads.forms_list; SyteOps 1.7.223+): &#123;forms &#123;provider: [&#123;form_id, title, fields[] &#123;key, label, type}, map (null or &#123;enabled, map &#123;target: field key}, custom (a count)}), stale_fields [&#123;target, field}] (the lead map targets whose field the form no longer has; empty when the form cannot be read), contact_push (null, or for a Fluent form with the RingTonic contact push on &#123;checked, name (mapped, unmapped, stale or unknown), stale_fields [&#123;slot, field}], form_missing}; a newer SyteOps only)}]}, targets (contact_name, contact_email, contact_phone, contact_office_phone, form_message)}. SyteOps masks anything in a title or label that reads as an address, link or number, and this tool masks again; field keys stay exact (only one holding an address or a link reads ***), because syteops_leads_form_map_set needs them. provider and form_id narrow the list. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `provider` | string | no | Only this form plugin: fluent, gravity, wpforms or cf7 (anything else is 422 invalid_params). |
+| `form_id` | string | no | Only this form id (digits, as a string). |
+
+
+## `syteops_leads_get`
+
+Read-only. One lead with its attribution, event timeline and hash-chain status (SyteOps leads.get; SyteOps 1.4.000+). Returns &#123;id, ref, source, campaign, status, event_count, first_seen, rt_contact_id, attribution&#123;}, events[], chain&#123;ok, count, broken_at, reason}, event_details_included, event_details_missing (only when include_event_details is true and an event row exists)}: no name, email or phone field. From SyteOps 1.7.093 it also has status_reason (absent on older SyteOps): spam on an Unqualified lead marked spam (a reason on Unqualified, never a sixth status), else empty. By default each event leaves out payload, visitor_id and ip_hash, because SyteOps returns them unfiltered: payload holds client-supplied page-goal text (phone, label, href, selector, form_id) and a call event's ids; visitor_id is a browser id kept in a one-year cookie; ip_hash is a per-site hash of the visitor's IP address. All three are pseudonymous, and a web goal's payload text is not validated, so it can hold personal data. Send include_event_details:true only when you need them for this lead, and do not copy them into logs or tickets. A SyteOps that withholds them from connected tools (an API key, an Application Password or MCP) sends no payload and no ip_hash whatever include_event_details says, and returns every page and referrer address without its query string and fragment (the utm fields and click ids stay in their own fields): event_details_included is then false, or true with event_details_missing naming what no event row carries. The events always keep id, session_id, goal_type, page_url (its query keeps only utm and click-id parameters), referrer, the utm fields and click ids, device, created_at and the chain hashes; attribution utm values are free text from the link that was clicked. id is the lead id (a WordPress post id) from syteops_leads_list. 404 not_found; 409 module_unavailable when Lead Attribution is not loaded. syteops_dispatch with leads.get returns the events unfiltered by this plugin (SyteOps itself may leave fields out for a connected tool). 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `lean`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes | Lead id from syteops_leads_list. |
+| `include_event_details` | boolean | no | true adds each event's payload, visitor_id and ip_hash back if SyteOps returns them: a SyteOps that withholds them from connected tools sends no payload and no ip_hash whatever this says, and event_details_missing lists what the reply lacks. Default false (left out). Must be a JSON boolean. |
+
+
+## `syteops_leads_goal_create`
+
+Add a conversion goal, which makes leads from phone taps or form submits (SyteOps leads.goal_create; SyteOps 1.7.223+). trigger_type is tel_click, reveal_number or form_submit; form_provider auto (default), fluent, cf7, wpforms, gravity or generic; label (at most 100 characters), selector (CSS, at most 200; default a[href^="tel:"] for tel_click), id (at most 32, generated if left out), enabled and automation (default true). It never names a recipient: its leads go to whoever the settings already name. SyteOps answers 409 confirmation_required, writing nothing, when the goal is enabled and its leads would be mailed or sent out with the current settings (instant email, the CRM or automation webhook, a RingTonic contact push); send confirm:true only after the operator approved. A value the settings screen would change is 422 invalid_goal; 409 goal_exists, busy; 500 write_failed. Returns &#123;goal} as syteops_leads_goals_list shows it. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `trigger_type` | string | yes | tel_click, reveal_number or form_submit. |
+| `form_provider` | string | no | auto (default), fluent, cf7, wpforms, gravity or generic. |
+| `label` | string | no | Plain text, at most 100 characters (default Form submission or Phone call). |
+| `selector` | string | no | CSS selector, at most 200 characters (default a[href^="tel:"] for tel_click, else none). |
+| `id` | string | no | Goal id: lowercase letters, digits, _ and -, at most 32 (generated when left out). |
+| `enabled` | boolean | no | Record leads from this goal (default true). |
+| `automation` | boolean | no | Feed its leads to the automation webhook (default true). |
+| `confirm` | boolean | no | A JSON true, on the operator's go, when SyteOps says its leads would be mailed or sent out. Anything but a JSON boolean is refused here. |
+
+
+## `syteops_leads_goal_update`
+
+Enable, disable or relabel one goal (SyteOps leads.goal_update; SyteOps 1.7.223+): id (required, from syteops_leads_goals_list) and at least one of enabled, automation, label. It cannot change the trigger, provider, selector or any recipient. SyteOps answers 409 confirmation_required, writing nothing, when it disables the goal (its leads stop being recorded) or when it would start mail or a send (enabling the goal, or turning automation on, while its leads would be mailed or sent out); send confirm:true only after the operator approved. 404 goal_not_found; 422 invalid_goal, invalid_params; 409 busy; 500 write_failed. Returns &#123;goal} (changed false when nothing differs). 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | Goal id from syteops_leads_goals_list. |
+| `enabled` | boolean | no | true records leads from this goal; false stops it (needs confirm:true). |
+| `automation` | boolean | no | Feed its leads to the automation webhook. |
+| `label` | string | no | Plain text, at most 100 characters. |
+| `confirm` | boolean | no | A JSON true, on the operator's go, to disable the goal or when SyteOps says the change would start mail or a send. Anything but a JSON boolean is refused here. |
+
+
+## `syteops_leads_goals_list`
+
+Read-only. The conversion goals that make leads (SyteOps leads.goals_list; SyteOps 1.7.223+): goals[] &#123;id, label, enabled, trigger_type (tel_click, reveal_number or form_submit), form_provider, selector_set (whether a selector is stored; never the selector), automation (whether its leads feed the automation webhook)}. With none stored, SyteOps lists the defaults goal_telclick and goal_form. Labels are owner text: anything in one that reads as an address, link or phone number reads *** here, and only these fields pass. Takes no parameters. Change goals with syteops_leads_goal_create and syteops_leads_goal_update. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_held_delete`
+
+DESTRUCTIVE and permanent: deletes one held form entry from Fluent Forms through Fluent's own delete (SyteOps leads.held_delete; SyteOps 1.7.173+); it cannot be brought back. Answers the row (state deleted) and entry_deleted (false: Fluent did not finish; the entry stays held and is deleted again at day 30). SyteOps refuses with nothing changed: 404 not_found; 409 not_held, entry_missing, entry_moved, busy; 503 fluent_unavailable. Call it ONLY after syteops_leads_held_preview with do delete for this entry and the operator's go in chat, with that preview's confirm_token and confirm:true. The token works once, for this user, this entry and this action; never retry after an error: report it, and start again with a new preview on the operator's say-so.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `form_id` | integer | yes | The form id, as syteops_leads_held_list gives it. |
+| `entry_id` | integer | yes | The Fluent entry id, as syteops_leads_held_list gives it. |
+| `confirm_token` | string | yes | The confirm_token syteops_leads_held_preview returned for this entry and this action, unchanged. |
+| `confirm` | boolean | yes | Required (JSON true): the operator confirmed this in chat. |
+
+
+## `syteops_leads_held_list`
+
+Read-only. The held form entries: Fluent Forms submissions held instead of sent because reCAPTCHA v3 scored them below their form's bar or no score could be read (SyteOps leads.held_list; SyteOps 1.7.173+). Newest first, at most 500. Returns &#123;items[] &#123;form_id, form_title, entry_id, reason (low_score or unreadable), score, bar, held_at, deletes_at, state (held, queued, running, released or deleted), interrupted, by, changed_at, lead_id}, total, max, unreadable &#123;day: count}, form_hold (18 fields, 1.7.205+: bar, switches, counts and times, full, full_alert, reminders), history[] (at most 1000, newest first)}; never a field value, name, email, phone, message, IP or the held inbox, and only these keys pass here. A held entry's Fluent entry is deleted for good at deletes_at (30 days after it was held). To release or delete one: syteops_leads_held_preview, then syteops_leads_held_release or syteops_leads_held_delete on the operator's go. Takes no parameters. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_held_preview`
+
+Read-only. The first step of releasing or deleting ONE held form entry (SyteOps leads.held_list; SyteOps 1.7.173+): answers that entry's row (ids, form title, reason, score, bar, times, state, who acted, lead id; never a field value or contact detail) and, while its state is held, a confirm_token for that one action (do: release or delete) on that one entry, valid 10 minutes, once, for you only. Changes nothing. AFTER THIS CALL: show the operator the row and what the action does, and call syteops_leads_held_release or syteops_leads_held_delete only when the operator says so in chat. 404-like not_found when the entry is not among the newest 500 held entries.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `form_id` | integer | yes | The form id, as syteops_leads_held_list gives it. |
+| `entry_id` | integer | yes | The Fluent entry id, as syteops_leads_held_list gives it. |
+| `do` | string | yes | release or delete: the token works only for this action. |
+
+
+## `syteops_leads_held_release`
+
+DESTRUCTIVE (it sends contact details on): releases one held form entry (SyteOps leads.held_release; SyteOps 1.7.173+). A WP-Cron run within minutes sends it on once, as if it had just arrived: Fluent's email notifications (the visitor's auto-reply included), every form integration feed, the Leads capture and the RingTonic contact push. It cannot be unsent. Answers the queued row; read syteops_leads_held_list for the outcome. SyteOps refuses with nothing changed: 404 not_found; 409 not_held, entry_missing, entry_moved, entry_spam, entry_trashed, entry_awaiting, entry_declined, expired, busy; 503 fluent_unavailable; 500 schedule_failed. Call it ONLY after syteops_leads_held_preview with do release for this entry and the operator's go in chat, with that preview's confirm_token and confirm:true. The token works once, for this user, this entry and this action; never retry after an error: report it, and start again with a new preview on the operator's say-so.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `form_id` | integer | yes | The form id, as syteops_leads_held_list gives it. |
+| `entry_id` | integer | yes | The Fluent entry id, as syteops_leads_held_list gives it. |
+| `confirm_token` | string | yes | The confirm_token syteops_leads_held_preview returned for this entry and this action, unchanged. |
+| `confirm` | boolean | yes | Required (JSON true): the operator confirmed this in chat. |
+
+
+## `syteops_leads_internal_status`
+
+Read-only. What browsers marked internal do on this site (SyteOps leads.internal_status; SyteOps 1.7.223+): &#123;skip_marked, mark_configured, param_set, param_source, mark_days, mark_words, dropped, last_dropped_at, signal_cookie, hide_tap_only, test_mail_route_all, test_mail_dropped, test_mail_last_dropped_at, user_agent_rules [&#123;rule, matches, short}]}. param_set (a marking query parameter is saved; its name is never shown, and mark_words is written here without it), param_source (leads, review_settings or none), mark_days and mark_words (what a mark does) are newer. skip_marked, signal_cookie and hide_tap_only are the settings internal_skip_marked, internal_signal_cookie and open_leads_hide_tap_only (syteops_leads_settings_set changes them; skip_marked on needs confirm:true). dropped counts submissions that made no lead because of the mark: check it after turning the skip on (a real inquiry could be among them). test_mail_route_all is form_test_route_all_mail; test_mail_dropped counts form test emails not sent. user_agent_rules: each rule, the requests it matched, and short (under the 6 characters a new rule needs). Times are ISO 8601 UTC or empty. Any other field or shape reads null. Takes no parameters. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_list`
+
+Read-only. A page of captured leads, newest first (SyteOps leads.list; SyteOps 1.4.000+, and page needs 1.6.764+). Each item is &#123;id, ref, source, campaign, status, event_count, first_seen, rt_contact_id}: no name, email or phone. From SyteOps 1.7.093 an item also has status_reason (absent on older SyteOps): spam on an Unqualified lead marked spam, else empty. Spam is a reason on the Unqualified status, never a sixth status. rt_contact_id is RingTonic's contact id (empty when the lead has none; SyteOps 1.5.080+). Items also carry, absent on older SyteOps: score (a whole number, or null when the lead was never scored, never 0; 1.7.075+), tier (the tier slug, or null when unscored or without a tier; 1.7.075+), tier_manual (true only when the tier was set by hand with leads.set_tier, which a re-score keeps; 1.7.076+), test (true only on a test lead, so false unless include_test; 1.7.078+) and test_marked (&#123;at, by, via} on a lead marked a test later, else null; 1.7.156+). From 1.7.088 the reply has schema 2 and items add deal_value_cents (whole cents, or null when no deal value was set), deal_currency (null exactly when deal_value_cents is) and last_status_change_at (ISO 8601 UTC, or null). Returns &#123;schema, items[], total, page, per_page}. per_page is clamped to 1 to 200 (default 25); page is 1 to 10000 (above is 422 invalid_page). source matches a lead's source exactly. since is a date or datetime compared with the lead's creation time (UTC), inclusive. Test leads are left out of items and total unless include_test is JSON true. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `lean`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `per_page` | integer | no | Leads per page, 1 to 200 (default 25); outside that range is clamped. |
+| `page` | integer | no | Page number from 1 to 10000 (default 1); above is 422 invalid_page. |
+| `source` | string | no | Only leads with exactly this source word. |
+| `since` | string | no | Only leads created at or after this date or datetime (UTC unless it names a zone). |
+| `include_test` | boolean | no | JSON true also lists test leads, each row saying test true (default false: test leads are left out of items and total; any other value counts as false). Needs SyteOps 1.7.078 or newer; an older SyteOps has no test leads and ignores it. |
 
 
 ## `syteops_leads_people_issue_link`
@@ -252,9 +543,106 @@ Issue, or return, the people link of the person in a Users slot: the stable slug
 | `user_num` | string | yes | Users slot number, one to three digits as a string, for example "007" or "7". |
 
 
+## `syteops_leads_privacy_status`
+
+Read-only. Whether the Leads eraser and exporter are registered as WordPress privacy hooks (Tools > Erase / Export Personal Data), what they search by and how many leads are held (SyteOps leads.privacy_status, 1.7.230+; only on a SyteOps that has it): &#123;eraser_registered, exporter_registered, switchable (always false), search (email_only), pii_mode (full, masked or off), leads_held, leads_unmatchable, notice_shown}. They are WordPress privacy hooks, not switchable: a site must always be able to answer an erasure request, and nothing runs until an administrator starts a request in the WordPress tool; there is deliberately no write or on/off operation. They work on an email address only: leads_unmatchable counts leads whose contact details are masked or empty, which no email search finds, and while it is above 0 or pii_mode is not full every erase and export result carries a notice (notice_shown) that finding nothing does not prove nothing is held. leads_held counts every lead in any status. Counts, words and flags only: no name, address, number or lead reference, and only these fields pass here. 409 module_unavailable when Leads is not loaded. Takes no parameters. SyteOps' read-only key cannot call it.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_recipients_list`
+
+Read-only. Who a call or form setting can name (SyteOps leads.recipients_list; SyteOps 1.7.223+): &#123;users[] &#123;ref (u:001 to u:020), name (the first name, in clear), email (masked, like t***@example.com, or empty), usable}, mailboxes[] &#123;ref (m:&lt;id>), label, email (masked), tag}}. Name people in a setting by ref (call_email_admin, call_email_default, call_test_inbox and the like), never by address. A masked address is not the address: never send it back in a write. Here an email that is not masked reads ***, a ref of another shape reads null, and text in a label or tag that reads as an address, link or phone number reads ***. Takes no parameters. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_retention_preview`
+
+Read-only. What the "blank call words after N days" job would blank, as counts (SyteOps leads.retention_preview, 1.7.232+; only on a SyteOps that has it). Counts only: no word, number or name. Works while the job is off, so a number can be judged before it is saved. days (a whole number, 30 to 3650) defaults to the saved number; 422 invalid_params when none is saved. Returns &#123;enabled, days_saved, days_effective, minimum_days, suggested_days, preview_days, would_blank &#123;rows, fields, by_kind &#123;kind: count}}, in_flight, scanned, complete (false: the counts are a lower bound), last_run &#123;last_run_at and last_complete_at (Unix times, 0 never), days, runs, rows, fields, last &#123;scanned, rows, fields, busy, raced, complete}}: no other key passes}. The job is OFF on every site; once on, it blanks the words of old calls for good (staff notes are kept). It is set with syteops_leads_settings_set (retention_blank_words_enabled, retention_blank_words_days), which needs confirm:true to turn it on. 409 module_unavailable when Leads is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `days` | integer | no | Whole days, 30 to 3650: count what a run with this many days would blank. Omit to use the saved number. |
+
+
+## `syteops_leads_rt_contact_resend`
+
+Send again: put one lead's FAILED RingTonic contact pushes (the ones whose retries ran out) back in the queue with a fresh set of attempts (SyteOps leads.rt_contact_resend, 1.7.230+; only on a SyteOps that has it). This sends the lead's contact details to RingTonic again, so it needs confirm:true (a JSON true), sent only after the operator approved it; without one nothing is sent here. The push keeps its external id, so RingTonic reads a repeat as the same contact. Only failed pushes are touched, never sent, partial, skipped or queued ones; a test lead is refused (409 test_lead), as is a lead marked spam in SyteOps (409 spam_lead) and a lead with nothing failed (409 nothing_to_send); 404 not_found, 409 module_unavailable. How many failed pushes there are comes from syteops_ringtonic_status contact_push. Returns counts only, never a name, number or address: &#123;id, failed (the lead's failed pushes), reset (put back in the queue), busy (left alone: an attempt was running)}; changed is true when any push was reset.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes | Lead id from syteops_leads_list. |
+| `confirm` | boolean | yes | Required (true): this sends the lead's contact details to RingTonic again for each failed push. Send it only after the operator approved it. |
+
+
+## `syteops_leads_set_name`
+
+Rename a lead in the SyteOps New leads list (status New, not held, not a test lead): SyteOps leads.set_name, SyteOps 1.7.107+, refused on an older or unreadable version or when its manifest entry lacks dry_run or expect_name. SyteOps stores the name as one a person confirmed (a caller-ID or AI name never replaces it), updates RingTonic's contact shortly after when RingTonic is on, and sends contact_updated to the webhooks that already got the lead. PREVIEWS BY DEFAULT: SyteOps checks everything and answers would_save or unchanged, writing and sending nothing. A rename needs dry_run:false AND confirm:true (JSON booleans), only on the operator's go; otherwise it is refused and nothing is sent. A name typed into a repo session passes through the AI provider; when that matters, rename the lead on the SyteOps private page (New leads, Edit name). No read tool here returns a lead's name, so expect_name comes from the operator. Returns &#123;lead, result (would_save, saved or unchanged), dry_run, name}. Errors: 404 not_found; 409 not_in_new_leads, name_changed, busy, contact_details_not_full (pii_mode must be full), module_unavailable; 422 name_required, name_too_long, invalid_name, invalid_params.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `lead` | integer | yes | Lead id (a WordPress post id) from syteops_leads_list. |
+| `name` | string | yes | The new name: plain text, 1 to 200 characters, spaces collapsed, split at the first space into first and last name (each at most 100). A name cannot be cleared. |
+| `expect_name` | string | yes | Required: the name the lead holds now, as the operator reads it (an empty string when it has none). When the stored name is no longer that, nothing is written (409 name_changed). |
+| `confirm` | boolean | no | Must be JSON true, with dry_run:false, to rename. Sent to SyteOps only if its leads.set_name declares confirm. |
+
+
+## `syteops_leads_set_status`
+
+Set one lead's pipeline status: new, contacted, qualified, unqualified or customer (SyteOps leads.set_status; SyteOps 1.4.000+, reason 1.7.093+). Recorded as inbound, so it is not pushed to RingTonic. reason spam marks the lead spam (status unqualified or left out; another status is 422 invalid_reason_status) and reason "" removes the mark, leaving it Unqualified; spam is a reason on Unqualified, never a sixth status. Without reason, a move to another status removes a spam mark and unqualified keeps it. not_spam is accepted and changes nothing (with a reason it is 422 reason_conflict). value_cents (whole cents) and currency (ISO 4217, default the site's deal currency) also set the deal value. On an older site asking for spam is refused: site too old for Spam (needs SyteOps 1.7.093). Errors: 404 not_found; 409 test_lead (a test lead cannot be marked spam), busy, state_changed; 422 invalid_status, invalid_reason. Returns &#123;id, status, label, reason, deal_value_cents?, deal_currency?}. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes | Lead id from syteops_leads_list. |
+| `status` | string | no | The new status. Required unless reason is sent. |
+| `reason` | string | no | spam marks the lead spam; "" removes the mark. Leave it out to keep the old behavior. |
+| `not_spam` | boolean | no | Accepted; changes nothing. |
+| `value_cents` | integer | no | Deal value in whole cents (the smallest currency unit). |
+| `currency` | string | no | ISO 4217 code, for example USD (default: the site's deal currency). |
+
+
+## `syteops_leads_set_tier`
+
+Set one lead's tier by hand to one of the site's configured tiers (for example to park a vetted lead as Cold), or give it back to scoring with tier auto (SyteOps leads.set_tier; SyteOps 1.7.076+). A hand-set tier is kept: a re-score still updates the score but never the tier, and sends no tier change to the CRM or automation webhook. An unknown tier is 422 invalid_tier, which lists the valid slugs; 404 not_found. Returns &#123;id, tier, tier_label, tier_manual}; changed is false when the lead already held that tier by hand. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes | Lead id from syteops_leads_list. |
+| `tier` | string | yes | A configured tier slug exactly as the site defines it, or auto (clears the hand-set mark; an unscored lead ends with no tier). |
+
+
 ## `syteops_leads_settings_get`
 
-Read-only. The Leads settings as the code uses them (SyteOps leads.settings_get; SyteOps 1.6.776+): &#123;settings, keys: &#123;key: &#123;type, writable, masked, egress, confirm}}, notes}; egress and confirm are SyteOps 1.6.787+, and confirm true means syteops_leads_settings_set needs confirm:true to change that key (SyteOps 1.6.804+ also flags the off-site switches and ringtonic_store_call_summary; ringtonic_contact_internal only when set to push). Pass keys to read only some (an unknown key is 422 unknown_setting, a non-string entry 422 invalid_params). crm_webhook_url and automation_webhook_url read as an empty string or "[set]" and are never revealed. pii_mode is the mode in force; notes names a key stored in an older shape. Never returns a RingTonic secret. internal_cookie / _param / _header values, recipient_emails, email_reply_to and ringtonic_caller_id_number come back in clear: not credentials, but do not copy them elsewhere. 409 module_unavailable when the Leads settings are not loaded. Call this before syteops_leads_settings_set to learn the keys and which are writable.
+Read-only. The Leads settings as the code uses them (SyteOps leads.settings_get; SyteOps 1.6.776+): &#123;settings, keys: &#123;key: &#123;type, writable, masked, egress, confirm}}, notes}; egress and confirm are 1.6.787+. confirm true: syteops_leads_settings_set needs confirm:true to change that key, but only for the value that sends or loses something: turning on ringtonic_contact_fallback, form_email_reply_to, form_test_route_all_mail or internal_skip_marked, form_refuse_mode on, call_email_unlisted admin, ringtonic_contact_internal push, a new form_refuse_rules rule while the mode is on. Pass keys to read only some (422 unknown_setting, invalid_params). crm_webhook_url, automation_webhook_url and internal_drop_cookie_value read "" or "[set]", never the value; so do the write-only internal_param, internal_cookie, internal_header, internal_drop_cookie_name and the _value keys ("[set]" means unchanged). pii_mode is the mode in force. Never returns a RingTonic secret. These come back in clear, but do not copy them elsewhere: recipient_emails, email_reply_to, ringtonic_caller_id_number, and form_refuse_rules (its patterns can hold addresses or domains) and form_refuse_message. 409 module_unavailable when the Leads settings are not loaded. Read it before syteops_leads_settings_set.
 
 **Profiles:** `full`, `syteops`
 
@@ -267,7 +655,7 @@ Read-only. The Leads settings as the code uses them (SyteOps leads.settings_get;
 
 ## `syteops_leads_settings_set`
 
-Set one or more Leads settings in one write, all or nothing (leads.settings_set; SyteOps 1.6.776+). This changes live lead routing; read syteops_leads_settings_get first. 422, nothing written: unknown_setting; screen_only_setting (ringtonic_noabort); invalid_setting (a value the screen refuses; 1.6.804+: also a loopback, private or metadata webhook address, a sent-back "[set" placeholder, a bad recipient_emails entry); secret_setting (RingTonic secrets: `wp syteops systems-api set --stdin` or upload-plugin-release.sh set-secret); invalid_params (settings empty/list); 409 module_unavailable. 409 confirmation_required unless confirm is true when a call changes a key whose settings_get keys entry has confirm true (1.6.787+; check keys&#123;k}.confirm first). Fallback: pii_mode, ringtonic_store_call_summary, crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to, callbacks_summary_slots, callbacks_reminders_enabled, callbacks_reminder_slots, callbacks_weekly_slots, callbacks_deal_summary_enabled, and from 1.6.804 automation_webhook_enabled, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push. Resending the current value needs none. Returns &#123;changed_keys[], settings}.
+Set one or more Leads settings in one write, all or nothing (leads.settings_set; SyteOps 1.6.776+). Changes live lead routing; read syteops_leads_settings_get first. 422, nothing written: unknown_setting; screen_only_setting (ringtonic_noabort); invalid_setting (a value the screen refuses: a loopback, private or metadata webhook address, a sent-back "[set" placeholder, a bad recipient_emails entry); secret_setting (RingTonic secrets: `wp syteops systems-api set --stdin` or upload-plugin-release.sh set-secret; internal_drop_cookie_value: see settings); invalid_params (settings empty/list); 409 module_unavailable. 409 confirmation_required unless confirm is true for a key whose settings_get keys entry has confirm true (1.6.787+; see keys&#123;k}.confirm). Fallback: pii_mode, ringtonic_store_call_summary, crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to, callbacks_summary_slots, callbacks_reminders_enabled, callbacks_reminder_slots, callbacks_weekly_slots, callbacks_deal_summary_enabled, and from 1.6.804 automation_webhook_enabled, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push. Resending the same value needs none. Six internal_* keys are write-only.
 
 **Profiles:** `full`, `syteops`
 
@@ -275,8 +663,52 @@ Set one or more Leads settings in one write, all or nothing (leads.settings_set;
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `settings` | object | yes | A non-empty object of \{setting: value\}, all applied or none. Read syteops_leads_settings_get first for the keys, their types and which are writable. Lists and maps are JSON values. |
-| `confirm` | boolean | yes | true only when this call changes a key that syteops_leads_settings_get marks confirm (check keys\{k\}.confirm first): pii_mode, ringtonic_store_call_summary or a data-egress key (crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to; SyteOps 1.6.786+ also callbacks_summary_slots, callbacks_reminders_enabled, callbacks_reminder_slots, callbacks_weekly_slots; SyteOps 1.6.804+ also the off-site switches automation_webhook_enabled, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push; SyteOps 1.6.967+ also the AI deal summary switch callbacks_deal_summary_enabled) and the operator approved it; false otherwise. |
+| `settings` | object | yes | A non-empty object of \{setting: value\}, all applied or none. Read syteops_leads_settings_get first for the keys, their types and which are writable. Lists and maps are JSON values. Call email keys (SyteOps 1.7.147+: call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_admin, call_email_admin_copy, call_email_default, call_email_lines, call_test_inbox) name people by reference only, a Users slot (u:001) or a shared mailbox (m:\<id\>), never an address. call_email_lines replaces the whole list of line rows \{uuid, name, label, tell, to, lead, direct\} and one inexact row refuses it all: send rows exactly as syteops_leads_settings_get returns them, each with tell. call_test_numbers is screen only: use leads.test_callers_set. SyteOps 1.7.225 to 1.7.228 settings, checked here before anything is sent (a wrong JSON type is refused): US phone formatting on chosen form fields (form_phone_format_enabled, a JSON boolean; form_phone_format_fields, rows \{form_id, fields\}); six per-form rules, each a JSON boolean switch with its rows (form_allow_values_enabled / form_allow_values, form_pass_mark_enabled / form_pass_marks, form_autocomplete_enabled / form_autocomplete_fields, form_check_enabled / form_checks, form_privacy_enabled / form_privacy_lines, form_call_button_enabled / form_call_buttons); form_email_safe_mailto (a JSON boolean); SyteOps 1.7.235 (checked here, nothing sent when refused): form_email_safe_links (a JSON boolean, off by default: form notification tel: and address links are rebuilt from the submitted values) and published_phone_number (the site's one public phone number: a string SyteOps can dial: 10 digits not starting with 0 or 1, 11 digits starting with 1, or + and a country code with 8 to 15 digits not starting with 0 (+ with exactly 10 digits not starting with 1 is refused); at most 40 characters; "" clears it; no confirm; a refusal never repeats the number); SyteOps 1.7.237 (checked here, nothing sent when refused): three more JSON booleans, all off by default, no confirm, kept by an import: form_email_tidy_empty_message (drops the empty Message row from a form notification), form_call_buttons_use_published_number (a form_call_buttons row with no number takes published_phone_number) and form_markup_parity (the privacy line and call button markup of the hotelloans form layout). A form_call_buttons row is \{form_id, number, dial, text\}: number may be left out (3 to 30 characters of digits and + ( ) . - and spaces, at least 3 digits, when sent; null and "" are refused); dial needs a number (3 to 20 digits, a leading + allowed); text holds \{number\} once (at most 80 characters, no \< or \>); one row per form, at most 50 rows; a refusal never repeats a value. An older SyteOps answers unknown_setting for the three switches, and refuses the whole write for a row with no number (that needs SyteOps 1.7.237+). GA4-named events (ga4_events_enabled, a JSON boolean; ga4_event_form_start, ga4_event_form_submit, ga4_event_phone_tap, GA4 event names as text, "" clears one; ga4_events_transport gtag or datalayer; ga4_events_yield_to, a list of element ids). SyteOps asks confirm:true (409 confirmation_required) to turn on the phone format, the allow list, the checks or the GA4 events, to add a field or rule to them while on, and to move GA4 to datalayer while no consent signal is wired. None of them decides who receives an email. The consent fallback of 1.7.228 is not a setting. On a SyteOps that has it, call_email_lines_autobind (a JSON boolean, checked here; default off) gives each unbound call email line row the campaign id seen for its name, at the call that shows the id; it needs confirm:true for either value. Six internal_* keys are write-only: internal_param, internal_cookie, internal_cookie_value, internal_header, internal_header_value and internal_drop_cookie_name. A read shows each as "" (empty) or "[set]" (saved). "[set]" means unchanged (a sent "[set]" is taken out before the call). Send a new value to change one, or "" clears it. A value that is not a string is refused here, nothing sent. internal_drop_cookie_value is a secret SyteOps refuses (secret_setting); set it in the SyteOps Leads screen or with `wp syteops leads setting set internal_drop_cookie_value -`. The switches internal_skip_marked, internal_signal_cookie and internal_cookie_drops_form_lead are ordinary settings. internal_user_agents is printed in the consent config of every public page, so a private test-runner marker belongs in the drop cookie (masked), not in the user-agent list. Blank call words after N days (SyteOps 1.7.232; OFF on every site): retention_blank_words_enabled, a JSON boolean, and retention_blank_words_days, a JSON whole number (0 none, or 30 to 3650), checked here. Turning it on, or any number above 0, needs confirm:true (SyteOps asks its own too): once on, it blanks old call words for good. See syteops_leads_retention_preview. |
+| `confirm` | boolean | yes | A JSON true, on the operator's go, whenever settings carries a key that decides who receives: recipient_emails, email_reply_to, call_email_admin, call_email_default, call_email_lines, call_email_lines_autobind (either value), call_test_inbox, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, a copy switch (call_email_admin_copy, callbacks_reminder_copy_enabled), or a held form entries setting (form_hold_inbox, form_hold_enabled, form_hold_forms, SyteOps 1.7.172+; form_hold_bar, 1.7.205+: the mail of a held submission goes only to that inbox), or call_email_unlisted (SyteOps 1.7.200+: admin sends an unlisted line's team mail to the call admin alone; either value), or form_email_reply_to (SyteOps 1.7.223+: replies to a form's team emails go to the address in the field mapped as contact_email; either value) or form_test_route_all_mail (SyteOps 1.7.223+: every email of a signed test submission of a recognized form, Fluent Forms, Contact Form 7, WPForms, Gravity Forms or one the site's code names, goes to the test inbox alone; either value) (refused here otherwise, even unchanged, and nothing is sent). Also a JSON true for retention_blank_words_enabled true or retention_blank_words_days above 0 (SyteOps 1.7.232+: once on it blanks old call words for good); switching it off or days 0 needs none. Otherwise true only when this call changes a key that syteops_leads_settings_get marks confirm (check keys\{k\}.confirm first): pii_mode, ringtonic_store_call_summary or a data-egress key (crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to; SyteOps 1.6.786+ also callbacks_summary_slots, callbacks_reminders_enabled, callbacks_reminder_slots, callbacks_weekly_slots; SyteOps 1.6.804+ also the off-site switches automation_webhook_enabled, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push; SyteOps 1.6.967+ also the AI deal summary switch callbacks_deal_summary_enabled; SyteOps 1.7.147+ also the call_email_* keys and call_test_inbox) and the operator approved it; false otherwise. |
+
+
+## `syteops_leads_setup_apply`
+
+The standard lead setup (SyteOps leads.setup_apply; SyteOps 1.7.223+; works with the Leads module off). Without confirm:true, or with dry_run:true, it only LISTS what it would change and writes nothing: a normal answer, not an error. With confirm:true it may turn the Leads module on, add a form goal for each form plugin that has none, set internal_cookie and internal_param when given and none is saved, set internal_signal_cookie when never saved, allow form test links when a test inbox is set, turn on the spam-check visitor messages, and set the email_look keys given that are not saved yet (logo_url, footer_text and the like go out in every email). It never replaces a set value, never turns on a switch saved off, never changes who receives and never starts mail, sends, holds or refusals: those come back in needs_a_yes with the command to run. Returns &#123;applied, dry_run, changes[] &#123;step, what}, needs_a_yes[] &#123;what, command}, skipped[]}. Show the operator the listing before sending confirm:true. 422 invalid_params, invalid_setting; 409 busy; 500 write_failed.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `confirm` | boolean | no | A JSON true, on the operator's go after they saw the listing, applies; false or left out only lists. Anything but a JSON boolean is refused here. |
+| `internal_cookie` | string | no | Name of the cookie that marks an internal browser; set only when none is saved. |
+| `internal_param` | string | no | Name of the query parameter that marks an internal browser; set only when none is saved. |
+| `internal_signal_cookie` | boolean | no | true sets the syteops_no_count analytics cookie switch; skipped once a value was saved. |
+| `email_look` | object | no | Email look keys, the ones syteops_email_look_set takes (enabled, layout, logo_url, logo_width, primary, link, footer_text, footer_bar and the like, and from SyteOps 1.7.227 form_credit, form_credit_dark_css and form_mobile_fixes, JSON booleans that change only Fluent Forms emails); only those not saved yet are set. An unknown key or a value of the wrong type is refused here before anything is sent. They show in every email SyteOps sends. |
+
+
+## `syteops_leads_setup_status`
+
+Read-only. The whole lead setup as states, never a value (SyteOps leads.setup_status; SyteOps 1.7.223+; works with Leads off). Returns &#123;schema, module &#123;active}, features &#123;setting: on, off, a listed choice or other}, values &#123;setting: set or empty}, goals &#123;total, enabled, by_trigger, form_by_provider}, forms &#123;fluent|gravity|wpforms|cf7: &#123;available, forms[] &#123;form_id, has_goal, map (none, enabled or disabled), mapped &#123;name, email, phone}, recaptcha and owns (Fluent only)}}}, inboxes &#123;test_inbox, held_inbox, call_admin: set, unusable or empty}, cron &#123;alive}, mail_sender &#123;present, name, configured}, email_look, indexnow &#123;switch, ready, reason, auto_indexing, key}, consent (SyteOps 1.7.233+) &#123;tool_enabled, not_seen_samples, not_seen_last, no_signal_refusals, no_signal_last, window_hours, problem, front_end, front_end_checked_at (last two 1.7.236+)}, ringtonic_keys &#123;api_key, calls_api_key, webhook_secret: set or unset}, owns &#123;call_source, call_summary}, stale_fields &#123;checked, count}, missing[] (what is lacking), notes[] (worth knowing)}. Only these fields pass: a features, values, inboxes or ringtonic_keys entry that is not one short lowercase word reads null; text that reads as an address, link or phone number reads ***. Takes no parameters. Read it before syteops_leads_setup_apply.
+
+**Profiles:** `full`, `lean`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_leads_stats`
+
+Read-only. Counts of the published leads created in a date range, with no lead personal data: no email, name, phone, IP, visitor id, lead id or raw URL (SyteOps leads.stats; first shipped in SyteOps 1.7.073). Counts by source, campaign, tier, status, originating post (by_originating_post: the page that sent the visitor to the form) and first landing (by_first_landing), plus by_attributed_page, one page per lead (the originating post when it is a valid path, else the first landing), so only that list can be added up. from and to are strict YYYY-MM-DD dates in the site timezone, from not after to, at most 366 days; to defaults to today and from to 29 days before to. A lead counts on the day it was created. exclude_status is a comma list of new, contacted, qualified, unqualified and customer to leave out of every count; excluded says how many each removed. include_test is default false: test leads are in no count unless it is JSON true. include_test needs SyteOps 1.7.078 or newer; 1.7.073 to 1.7.077 refuse it (422 invalid_params), so leave it out there. Caps: each by_source, by_campaign, by_tier and by_status map names at most the 100 largest values and folds the rest into (other), which also holds values that are not short plain labels. Each page list has at most 200 &#123;path, count} rows (same-site paths, no query string except a plain-permalink /?p=N), and truncated&#123;originating_post, first_landing, attributed_page} says whether rows were dropped. Past 1,000 page lookups the rest count as (other) and path_lookups_capped is true. Returns &#123;schema, from, to, timezone, generated_at, exclude_status[], include_test, excluded&#123;}, total, by_source&#123;}, by_campaign&#123;}, by_tier&#123;}, by_status&#123;}, by_originating_post[], by_first_landing[], by_attributed_page[], truncated&#123;}, unattributed&#123;}, path_lookups_capped, coverage&#123;web_leads, attributed, ratio}}; include_test is echoed only from 1.7.078. From SyteOps 1.7.093 it also returns spam (the spam leads among those counted) and by_reason (that count by reason, &#123;spam: N}), both absent on older SyteOps; spam is a reason on the Unqualified status, so a spam lead is also counted under unqualified in by_status and exclude_status unqualified leaves spam out too. 400 invalid_from, invalid_to, range_inverted or range_too_long; 422 invalid_status or invalid_params; 500 query_failed (never zero counts for a failed read). 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `lean`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `from` | string | no | First day, YYYY-MM-DD, site timezone (default: 29 days before to). |
+| `to` | string | no | Last day, YYYY-MM-DD, site timezone (default: today). At most 366 days from from. |
+| `exclude_status` | string | no | Comma list of statuses to leave out of every count: new, contacted, qualified, unqualified, customer. |
+| `include_test` | boolean | no | JSON true also counts test leads (default false). Needs SyteOps 1.7.078 or newer. |
 
 
 ## `syteops_linkedin_groups_add`
@@ -470,7 +902,7 @@ DESTRUCTIVE: switches the Content Pipelines mode (SyteOps pipelines.mode_set; Sy
 
 ## `syteops_pipeline_run`
 
-Run a pipeline recipe against one post now, inline (SyteOps pipelines.run). dry_run:true previews without persisting; force:true bypasses skip-unchanged. A missing, trashed, auto-draft or non-viewable post (post_id 0 included) is refused with 404 post_not_found, and a signed-in caller without edit_post on the post gets 403 forbidden; a refused run writes no run-history row. An unknown recipe_id errors unknown_recipe. The call returns ok even when the run fails: read data.status (error, or skipped/unchanged) and data.stages[*].status. dry_run:false cannot override a recipe whose policy.dry_run is true. Returns &#123;status, post_id, recipe, stages, run_id, changed}. Returns 409 module_unavailable when Content Pipelines are disabled in SyteOps.
+Run a pipeline recipe against one post now, inline (SyteOps pipelines.run). dry_run:true previews without changing the post, but still writes a run-history row marked dry run and may call the paid AI provider, so it needs confirm:true (and sytewide_bulk refuses a dry run of this tool); force:true bypasses skip-unchanged. A missing, trashed, auto-draft or non-viewable post (post_id 0 included) is refused with 404 post_not_found, and a signed-in caller without edit_post on the post gets 403 forbidden; a refused run writes no run-history row. An unknown recipe_id errors unknown_recipe. The call returns ok even when the run fails: read data.status (error, or skipped/unchanged) and data.stages[*].status. dry_run:false cannot override a recipe whose policy.dry_run is true. Returns &#123;status, post_id, recipe, stages, run_id, changed}. Returns 409 module_unavailable when Content Pipelines are disabled in SyteOps.
 
 **Profiles:** `full`, `syteops`
 
@@ -481,6 +913,7 @@ Run a pipeline recipe against one post now, inline (SyteOps pipelines.run). dry_
 | `post_id` | integer | yes | Post ID. |
 | `recipe_id` | string | no | Recipe id (a slug). Defaults to 'default'. |
 | `force` | boolean | no | Bypass the skip-unchanged check. |
+| `confirm` | boolean | no | JSON true, required with dry_run, on the operator's go (the dry run writes a run-history row and may spend on the AI provider). Never sent to SyteOps; refused on a real run. |
 
 
 ## `syteops_pipeline_run_delete`
@@ -711,6 +1144,17 @@ Read-only. One post's review status (SyteOps review.get; SyteOps 1.6.750+): post
 | `post_id` | integer | yes | Post ID. |
 
 
+## `syteops_review_notify_status`
+
+Read-only. The Review Portal notification outbox, counts and times only (SyteOps review.notify_status; only on a SyteOps that has it): &#123;pending (queued, not yet tried), retrying (failed at least once, waiting for the next try), people (how many have rows), oldest_pending_age (seconds since the oldest queued notice was queued, 0 when none), last_success and last_success_age (the newest routine digest that reached anyone; a direct or Now live send does not move it; the age is null when none yet), given_up and last_given_up (notices given up for good, and when the last one was), truncated (the row cap was hit)}. No person, address, article or note text; sign-ins and magic links are not counted; only these fields pass here. SyteOps 1.7.230 lets its read-only key call it (counts and times only). Takes no parameters. Returns 409 module_unavailable when the Review Portal is not loaded.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
 ## `syteops_review_permissions_get`
 
 Read-only. The Review Portal's Portal Permissions as the settings screen reads them (SyteOps review.permissions_get; SyteOps 1.6.758+): who_can_publish (any or author_approver), the per-area matrix (default row, role rows by SyteOps role slug, person rows by user number; an absent cell inherits), every area with its allowed values and whether this site shows it, and the role and person rows that may be set. Works before the portal is in use. Read it before syteops_review_permissions_set.
@@ -839,7 +1283,7 @@ Remove a watcher from one post (SyteOps review.watchers_remove; SyteOps 1.6.758+
 
 ## `syteops_ringtonic_status`
 
-Read-only. RingTonic receiver health (SyteOps leads.ringtonic_status): module and integration state, receiver_ready, observe_mode, delivery stats, and fingerprints of the stored API key and webhook secret, never the values. Also the calls key (calls_api_key_present, calls_api_key_fingerprint, calls_api_key_id), calls_scopes &#123;checked_at, call_logs_read, tracking_numbers_read, calls_place}, each ok, missing_scope, invalid_key, rate_limited, error, not_checked, no_key or integration_off (calls_place is always not_probed: only a real call would test it), and caller_id &#123;number, state: unset, unknown, not_found, calls_disabled or ready} from the last tracking-number read. The calls_* and caller_id fields, and probe, need SyteOps 1.6.772+ and are absent on older SyteOps. Without probe it never contacts RingTonic.
+Read-only. RingTonic receiver health (SyteOps leads.ringtonic_status): module and integration state, receiver_ready, observe_mode, delivery stats, and fingerprints of the stored API key and webhook secret, never the values. Also calls_api_key_present, calls_api_key_fingerprint, calls_api_key_id, calls_scopes &#123;checked_at, call_logs_read, tracking_numbers_read, calls_place}, each ok, missing_scope, invalid_key, rate_limited, error, not_checked, no_key or integration_off (calls_place is always not_probed: only a real call would test it), and caller_id &#123;number, state}. Those and probe need SyteOps 1.6.772+. 1.7.147+ adds events_required, events_seen, test_list, lines_seen [&#123;uuid, name}] (runs of 7 or more digits in a name read [number]: bind by uuid, never write such a name back), call_email, call_menu. Through 1.7.210 adds last_call_event_at, last_error_at, watchdog_beat_at (Unix times), queue &#123;queued, overdue, oldest_age}, cron_alive, spam_withheld (counts and times, never a caller), call_source, alerts (last_alert_at), unlisted, callbacks_checklist (fixed strings and field ids), landing_path &#123;enabled, last_shown_at}, ai_summary (counts, times, a reason word); 1.7.229+ adds call_email.counts.closed_no_email, call_email.closed_no_email_last_at, alerts.receiver_key (any of the 3 keys unset) and alerts.receiver_key_slots (slot names only, empty unless call_alert_receiver_key is on), no secrets; on a SyteOps with the call line binding also calls_recorded_check &#123;recorded, transcript_last_seen_at, note (transcripts_while_off when a call was written down while Record calls is off)}, unlisted.lines_unbound [&#123;row, name, state (bindable, no_id_seen, several_ids, id_claimed or duplicate_name), ids, uuid}] and unlisted.lines_autobind (apply with syteops_leads_call_lines_bind); 1.7.230+ also unlisted.last_autobind &#123;row, at} and alerts.receiver_key_unsure_slots (lost slots known only from a record, never seen readable), contact_push &#123;failed, queued, without_contact_id} (failed pushes: syteops_leads_rt_contact_resend; a lead with no contact id yet is not a failed push), attention [&#123;key, text}] (what on the push side needs a person) and contact_forms &#123;checked, forms[] &#123;form_id, form_missing, stale[] &#123;slot, field}, name}} (counts, words and field keys); each absent on older SyteOps. Without probe it never contacts RingTonic.
 
 **Profiles:** `full`, `syteops`
 
@@ -879,6 +1323,31 @@ Write one post's SEO title, description or focus keywords through the active SEO
 | `keywords` | string | no | Focus keywords, comma-separated. Send an empty string to clear it. |
 | `confirm` | boolean | no | Required (true) for a real write. |
 | `allow_placeholders` | boolean | no | JSON true only. Allow placeholders the SEO plugin fills from site data (custom fields, options). Safe ones such as the post title need no opt-in. |
+
+
+## `syteops_site_author_archives_get`
+
+SyteOps 1.7.052+ (site.author_archives_get). Read-only. Which author archive pages (/author/&lt;name>/) the user enumeration defense lets through for visitors who are not logged in, and whether the defense is on. With it on, every other author page, ?author=N and the REST users routes stay blocked. Takes no params. Returns &#123;nicenames: string[], authors: [&#123;nicename, user_id, active, nicename_matches_login}], warnings: string[], hardening_enabled, note}. active is false when the listed user is gone or is no longer the person who was listed; nicename_matches_login true means the page address reveals that person's login. With hardening_enabled false the list has no effect. Read it before syteops_site_author_archives_set, which replaces the whole list.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+_No parameters._
+
+
+## `syteops_site_author_archives_set`
+
+SyteOps 1.7.052+ (site.author_archives_set). LOOSENS A SECURITY CONTROL: it lets the named authors' public archive page (/author/&lt;name>/, with its feed and later pages) load for logged-out visitors, while ?author=N, every other author and the REST users routes stay blocked. Needs confirm:true; without it SyteOps answers 409 confirmation_required and changes nothing. REPLACES the whole list, so send every author that should stay; an empty array clears it (read syteops_site_author_archives_get first). nicenames are exact lowercase user_nicename values (the /author/&lt;name>/ part of the address) of existing users, not display names or logins; at most 50. 422 invalid_nicenames, too_many_nicenames or unknown_author write nothing; 500 write_failed. Read data.warnings in the reply: a warning appears when a nicename equals or derives from the user's LOGIN, because the page address then reveals the login (change the nicename first). Returns &#123;nicenames, authors[], warnings[], hardening_enabled, note}; when the list actually changed and at least one author page address was affected, also data.cache_purge and data.cache_purge_urls (the pages and feeds the cache was asked to drop; an unchanged repeat call has neither key; a cache that cannot purge by address may keep the old answer until it expires).
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `nicenames` | array | yes | The COMPLETE list of author archives to allow (it replaces the saved list; [] clears it). Each entry is the exact lowercase user_nicename of an existing user, the /author/\<name\>/ part of the page address: not a display name and not a login. At most 50. |
+| `confirm` | boolean | no | Required (true): this loosens a security control: it opens the named authors' public archive pages to logged-out visitors. |
 
 
 ## `syteops_site_timezone_get`
@@ -938,7 +1407,7 @@ Queue one social send for one article to a configured destination (SyteOps socia
 
 ## `syteops_source_approve_mapping`
 
-Approve a field mapping for a content source, activating it for live ingest (SyteOps content_sources.approve_mapping). Returns &#123;id, status, mapping_status, mapping}. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.
+Approve a field mapping for a content source, activating it for live ingest (SyteOps content_sources.approve_mapping). Returns the source record. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.
 
 **Profiles:** `full`, `syteops`
 
@@ -952,7 +1421,7 @@ Approve a field mapping for a content source, activating it for live ingest (Syt
 
 ## `syteops_source_create`
 
-Create a content source (SyteOps content_sources.create); SyteOps generates its id and slug. Unless you pass a secret or auth_mode:'none', it generates a webhook secret and returns it as data.secret (only when secret_source is 'generated'), once. The plaintext secret is not redacted and is returned only once: do not log or store it. The slug comes from name and cannot be changed later. A supplied secret or forward_secret is write-only.
+Create a content source (SyteOps content_sources.create); SyteOps generates its id and slug. Unless you pass a secret or auth_mode:'none', it generates a webhook secret (secret_source 'generated'). A new webhook secret is withheld here (data.secret reads "[redacted by SyteWide MCP]" and data.secret_withheld says why): the operator gets one with Rotate secret on the source in the SyteOps admin (Admin > Content Pipelines > Content Sources), shown once there. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. The slug comes from name and cannot be changed later. A supplied secret or forward_secret is write-only.
 
 **Profiles:** `full`, `syteops`
 
@@ -968,9 +1437,9 @@ Create a content source (SyteOps content_sources.create); SyteOps generates its 
 | `target_post_type` | string | no | Post type the source creates. |
 | `new_cpt` | object | no | Source-owned custom post type definition. Create-time only; not editable afterwards. |
 | `meta_fields` | array | no | Native custom fields this source declares: a list of \{field_key, label, type\}. |
-| `fm_variables` | array | no | Per-source FlowMattic config vars: a list of \{key, value, source: 'payload' or 'static'\}. |
+| `fm_variables` | array | no | Per-source FlowMattic config vars: a list of \{key, value, source: 'payload' or 'static'\}. An update replaces the whole list, and a list read back with a masked value (the redaction marker) is refused: send every static credential value in full, or leave fm_variables out to keep the stored list. |
 | `forward_enabled` | boolean | no | Forward each ingest to a workflow URL. |
-| `forward_url` | string | no | Workflow URL to forward to. Must pass wp_http_validate_url: private hosts and unusual ports are rejected. |
+| `forward_url` | string | no | Workflow URL to forward to. Must pass wp_http_validate_url: private hosts and unusual ports are rejected. A URL read back with a masked token is refused: send the full URL, or leave forward_url out to keep it. |
 | `forward_auth_mode` | string | no | Auth mode for the forward call. |
 | `forward_secret` | string | no | Write-only forward secret; never returned on any read. |
 | `sig_header_mode` | string | no | Signature header mode. |
@@ -984,6 +1453,7 @@ Create a content source (SyteOps content_sources.create); SyteOps generates its 
 | `strip_inbody_toc` | boolean | no | Strip an in-body table of contents. |
 | `strip_inbody_faq` | boolean | no | Strip an in-body FAQ. |
 | `add_heading_anchors` | boolean | no | Add anchors to headings. |
+| `wrap_tables` | boolean | no | SyteOps 1.7.227+: wrap each table of an ingested body in a scrolling box so wide tables fit a phone. JSON true or false. |
 | `image_modify` | object | no | Portal image-modify mapping (tokens only). |
 
 
@@ -1003,7 +1473,7 @@ Permanently delete a content source (SyteOps content_sources.delete). Needs conf
 
 ## `syteops_source_export`
 
-Export one content source as a portable setup package (SyteOps content_sources.export). Read-only. The envelope &#123;format, schema_version, payload} never includes secret or forward_secret; feed it to syteops_source_import.
+Export one content source as a portable setup package (SyteOps content_sources.export). Read-only. The envelope &#123;format, schema_version, payload} never includes secret or forward_secret; feed it to syteops_source_import. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. When it holds a masked credential, syteops_source_import refuses it: put each real value back (or drop that fm_variable, the token in forward_url, or sample) first.
 
 **Profiles:** `full`, `syteops`
 
@@ -1016,7 +1486,7 @@ Export one content source as a portable setup package (SyteOps content_sources.e
 
 ## `syteops_source_get`
 
-Get one content source by id (SyteOps content_sources.get). Read-only. Secrets are never included.
+Get one content source by id (SyteOps content_sources.get). Read-only. Secrets are never included. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused.
 
 **Profiles:** `full`, `syteops`
 
@@ -1029,7 +1499,7 @@ Get one content source by id (SyteOps content_sources.get). Read-only. Secrets a
 
 ## `syteops_source_import`
 
-Import a content source setup package (SyteOps content_sources.import). When the slug is free it creates the source; when it exists it errors already_exists. To replace an existing source send overwrite:true AND confirm:true (overwrite alone errors confirmation_required); an overwrite clears the stored forward_secret and, for a verifying auth_mode, also invalidates the source's current webhook secret and returns the new one once, so live senders break until updated. This op is not marked destructive, so confirm only gates that overwrite. If a verifying secret is minted it is returned as data.secret (only when secret_source is 'generated'). The plaintext secret is not redacted and is returned only once: do not log or store it.
+Import a content source setup package (SyteOps content_sources.import). When the slug is free it creates the source; when it exists SyteOps answers 409 already_exists. overwrite (any value PHP reads as true) is refused here before anything is sent (0.50.0): replacing an existing source clears its forward_secret and, for a verifying auth_mode, invalidates its webhook secret at once (live senders break) for a new one that would be withheld here. Rotate (or import over the source) in the SyteOps admin instead: Admin > Content Pipelines > Content Sources, Rotate secret on the source; the new secret is shown once there, to copy into the sender. A minted secret (secret_source 'generated') on a new source is not answered. A new webhook secret is withheld here (data.secret reads "[redacted by SyteWide MCP]" and data.secret_withheld says why): the operator gets one with Rotate secret on the source in the SyteOps admin (Admin > Content Pipelines > Content Sources), shown once there.
 
 **Profiles:** `full`, `syteops`
 
@@ -1037,9 +1507,9 @@ Import a content source setup package (SyteOps content_sources.import). When the
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `envelope` | object | yes | A setup package from syteops_source_export. |
-| `overwrite` | boolean | no | Replace an existing source with the same slug. Also needs confirm:true. |
-| `confirm` | boolean | no | Required (true) together with overwrite to replace an existing source. |
+| `envelope` | object | yes | A setup package from syteops_source_export. One holding a masked credential (the redaction marker in forward_url, a static fm_variables value or sample) is refused before anything is sent: put each real value back, or drop that field, first. |
+| `overwrite` | boolean | no | Refused when PHP reads it as true (true, 1, "1", "yes", any other non-empty text): an overwrite rotates the webhook secret inside SyteOps. Leave it out. |
+| `confirm` | boolean | no | SyteOps reads it only with overwrite, which is refused here; leave it out. |
 
 
 ## `syteops_source_learn`
@@ -1058,7 +1528,7 @@ Ask the Ingest AI area to propose a field mapping from the source's captured sam
 
 ## `syteops_source_list`
 
-List all content sources, the inbound feeds that create posts for the pipelines (SyteOps content_sources.list). Read-only. Each has id, name, slug, enabled, status, auth_mode, target_post_type, mapping, mapping_status, defaults and forward settings. Secrets are never included.
+List all content sources, the inbound feeds that create posts for the pipelines (SyteOps content_sources.list). Read-only. Each has id, name, slug, enabled, status, auth_mode, target_post_type, mapping, mapping_status, defaults and forward settings. Secrets are never included. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused.
 
 **Profiles:** `full`, `lean`, `syteops`
 
@@ -1096,7 +1566,7 @@ Re-send the review email for a post to its own reviewers, never to a caller-supp
 
 ## `syteops_source_rotate_secret`
 
-Generate a new webhook secret for a content source and invalidate the old one at once (SyteOps content_sources.rotate_secret). Returns &#123;id, secret} with the new secret, once; it enters this conversation's transcript. The plaintext secret is not redacted and is returned only once: do not log or store it. Senders using the old secret fail until updated. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.
+Always refused here, before anything is sent to SyteOps (0.50.0). SyteOps content_sources.rotate_secret invalidates the source's current webhook secret at once, so every sender using it fails, and the new secret would be withheld from this conversation, so nobody would hold it. Rotate (or import over the source) in the SyteOps admin instead: Admin > Content Pipelines > Content Sources, Rotate secret on the source; the new secret is shown once there, to copy into the sender.
 
 **Profiles:** `full`, `syteops`
 
@@ -1124,7 +1594,7 @@ Read-only preview of a mapping against a sample payload; nothing is written (Syt
 
 ## `syteops_source_update`
 
-Update editable fields on a content source (SyteOps content_sources.update); only the fields you send change. The slug, new_cpt and the internal idempotency key are not editable. A non-empty secret or forward_secret overwrites the stored one (write-only, never returned); an empty value leaves it unchanged. Returns the source without secrets. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.
+Update editable fields on a content source (SyteOps content_sources.update); only the fields you send change. The slug, new_cpt and the internal idempotency key are not editable. A non-empty secret or forward_secret overwrites the stored one (write-only, never returned); an empty value leaves it unchanged. Returns the source without secrets. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.
 
 **Profiles:** `full`, `syteops`
 
@@ -1145,9 +1615,9 @@ Update editable fields on a content source (SyteOps content_sources.update); onl
 | `reingest_mode` | string | no | 'protect' (default; keeps a reviewer-published post) or 'overwrite'. |
 | `target_post_type` | string | no | Post type the source creates. |
 | `meta_fields` | array | no | Native custom fields this source declares: a list of \{field_key, label, type\}. |
-| `fm_variables` | array | no | Per-source FlowMattic config vars: a list of \{key, value, source: 'payload' or 'static'\}. |
+| `fm_variables` | array | no | Per-source FlowMattic config vars: a list of \{key, value, source: 'payload' or 'static'\}. An update replaces the whole list, and a list read back with a masked value (the redaction marker) is refused: send every static credential value in full, or leave fm_variables out to keep the stored list. |
 | `forward_enabled` | boolean | no | Forward each ingest to a workflow URL. |
-| `forward_url` | string | no | Workflow URL to forward to. Must pass wp_http_validate_url: private hosts and unusual ports are rejected. |
+| `forward_url` | string | no | Workflow URL to forward to. Must pass wp_http_validate_url: private hosts and unusual ports are rejected. A URL read back with a masked token is refused: send the full URL, or leave forward_url out to keep it. |
 | `forward_auth_mode` | string | no | Auth mode for the forward call. |
 | `forward_secret` | string | no | Write-only forward secret; never returned on any read. |
 | `sig_header_mode` | string | no | Signature header mode. |
@@ -1161,7 +1631,36 @@ Update editable fields on a content source (SyteOps content_sources.update); onl
 | `strip_inbody_toc` | boolean | no | Strip an in-body table of contents. |
 | `strip_inbody_faq` | boolean | no | Strip an in-body FAQ. |
 | `add_heading_anchors` | boolean | no | Add anchors to headings. |
+| `wrap_tables` | boolean | no | SyteOps 1.7.227+: wrap each table of an ingested body in a scrolling box so wide tables fit a phone. JSON true or false. |
 | `image_modify` | object | no | Portal image-modify mapping (tokens only). |
+
+
+## `syteops_switches_list`
+
+Read-only. The feature on/off switches (SyteOps switches.list, 1.7.231+; only on a SyteOps that has it). Review Portal: nine review_* ids (new draft, draft updated, published or scheduled, source held, auto-defer limit and reviewer notes, publishing reminder, scheduling, soft lock). Social Publishing: social_publish. Documents: documents, documents_notifications. Site Code: site_code_header, _body, _posts_top, _posts_bottom. Also rest_restriction, auth_hardening, debug_log_guard, rest_logging. Optional switch: one id. Each row: &#123;id, area, label, state (on, off or unknown: a state that could not be read is unknown, never off), enabled (the EFFECTIVE state: a Review Portal flag nobody saved reads on; null when unknown), stored (true, false, or null when nothing is stored), default, confirm (on, off, both or none: the direction SyteOps itself asks to confirm), off_refused_over_connected_tools (this plugin's rule: true for rest_restriction, auth_hardening, debug_log_guard: OFF refused over MCP, use the SyteOps dashboard), off_over_connected_tools (SyteOps' own flag as sent, opposite sense: true = OFF allowed over a connected tool; absent unless a boolean), effect, note (for example kept on by a filter)}. Never returns saved Site Code text. Only these fields pass.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `switch` | string | no | One switch id, spelled exactly. Omit for all 20. |
+
+
+## `syteops_switches_set`
+
+Switch one feature on or off (SyteOps switches.set, 1.7.231+; only where SyteOps has it). Review Portal: review_notify_on_receive, _update, _publish, _held, _defer, _image_feedback, review_reminder, review_allow_scheduling, review_soft_lock. social_publish. documents, documents_notifications. site_code_header, site_code_body, site_code_posts_top, site_code_posts_bottom (never reads or writes the code text). rest_restriction (on can break outside REST callers that do not sign in, such as FlowMattic's own MCP server; either way it clears Block All), auth_hardening, debug_log_guard, rest_logging (on also stores this tool's later calls: user, IP, sanitized body, 30 days). OFF is refused (dashboard_only) for rest_restriction, auth_hardening and debug_log_guard: the owner does that in the SyteOps dashboard; ON is allowed. enabled must be a JSON true or false. confirm:true (a JSON true) on every call, only after the operator approved; no dry run: read syteops_switches_list first. A state already stored (else the default) writes nothing, even when the effective state differs (changed false): read note. After a site_code_* or social_publish change run syteops_cache_purge. Returns &#123;switch: the row read back}. 409 module_unavailable, 422 unknown_switch or invalid_enabled, 500 write_failed.
+
+**Profiles:** `full`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `switch` | string | yes | The switch id, spelled exactly. |
+| `enabled` | boolean | yes | true switches it on, false switches it off. A real JSON boolean: "true", 1 and null are refused. |
+| `confirm` | boolean | yes | Required (true): this changes the live site (mail, outbound posts, front-end code, a security control). Send it only after the operator approved this change. |
 
 
 ## `syteops_tracked_link_add_alias`
@@ -1221,6 +1720,21 @@ Read-only. The tracked links (root links with their aliases) in the Tracked link
 | `with_clicks` | boolean | no | true to add each link all-time click count (default false). |
 | `per_page` | integer | no | Links per page, 1 to 200 (default 50); outside that range is clamped. |
 | `cursor` | string | no | The next_cursor of the previous page, unchanged. |
+
+
+## `syteops_tracked_link_metrics`
+
+Read-only. Tracked-link clicks, unique clicks and attributed leads per person and link kind, with no lead personal data (SyteOps leads.tracked_link_metrics; SyteOps 1.6.647+). from and to are strict YYYY-MM-DD dates in the site timezone, from not after to, at most 366 days; defaults are the last 30 days. group is person, kind or person,kind (default). Returns &#123;schema, from, to, timezone, group[], generated_at, people[], company, ownerless, totals, kinds?}. 400 invalid_from, invalid_to, range_inverted, range_too_long or invalid_group; the answer is never zero counts for a failed read. 409 module_unavailable when Lead Attribution is not loaded.
+
+**Profiles:** `full`, `lean`, `syteops`
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `from` | string | no | First day, YYYY-MM-DD, site timezone (default: 29 days before to). |
+| `to` | string | no | Last day, YYYY-MM-DD, site timezone (default: today). At most 366 days from from. |
+| `group` | string | no | person, kind or person,kind (default person,kind). |
 
 
 ## `syteops_tracked_link_rename`

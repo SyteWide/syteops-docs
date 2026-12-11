@@ -21,6 +21,7 @@ The Fluent Forms integration pairs SyteOps with the Fluent Forms plugin to route
 2. Navigate to **SyteOps → Integrations**.
 3. Find **Fluent Forms** in the **Forms & Automation** category.
 4. Toggle it **ON** and click **Save Changes**.
+5. With the Leads module on, the tile shows an **Open form settings in Leads** button. It leads to the form cards on the Leads settings screen: form test links, held entries, the call back link and the sent-to line.
 
 If Fluent Forms isn't installed, SyteOps disables the toggle and shows "Not Installed" until you install the plugin.
 

@@ -35,6 +35,8 @@ Path rules:
 - Wildcards allowed as suffix: `/wp-json/myplugin/v1/*`
 - Non-REST paths supported: `/wc-auth/v1/*`
 - Paths already covered by a built-in rule are rejected with a message — you don't need (and can't add) duplicates of the read-only list above.
+- An entry that would allow every path, such as `/*` or `/wp-json/*`, is refused, because it would switch the restriction off. This applies wherever the list is saved, including from the management server. If such an entry was saved by an earlier version, it is ignored.
+- Paths with accented letters (for example `Å`) are kept whole.
 
 ## Built-In Allowlist
 
@@ -77,6 +79,19 @@ When Block All is enabled:
 WordPress can also be asked for REST data with a `rest_route` value in the address (`/?rest_route=/wp/v2/posts`) or in a submitted form. Sites with plain permalinks use that form for their own REST address, always on the home page or its `index.php`. A request that carries `rest_route` anywhere else (for example `/robots.txt?rest_route=/wp/v2/users`) is refused with HTTP 403 before WordPress routes it, whatever spelling it uses, and the refusal is marked so that no cache keeps it. Normal `/wp-json/...` addresses, admin pages, scheduled tasks and command-line tools are not affected.
 
 There is nothing to switch on. If a tool of yours must call the REST API with the query form on a page other than the home page, change it to the `/wp-json/` address, or ask your developer for the site-level exception.
+
+## Re-routed Requests and Method Overrides
+
+WordPress lets a submitted form name a different REST route than the address it was sent to, and lets a header or a `_method` value change the request method. A firewall rule that lets a webhook address through cannot see either, so SyteOps answers these requests with HTTP 400 before any route runs:
+
+- A request to a `/wp-json/...` address whose form or query names a different route. Spellings such as `/wp%2Djson/` or `/WP-JSON/` count as the `/wp-json/` address.
+- A form that names a route on any address other than `/wp-json/...`, the home page or its `index.php`.
+- On the home page or its `index.php`, a form that names one of SyteOps' webhook addresses (with no `rest_route` in the address itself).
+- A method override on one of SyteOps' webhook addresses (RingTonic events, content source ingest, Kitchen events, lead ingest and the licensing addresses).
+
+Normal `/wp-json/...` requests, the plain-permalink form `/?rest_route=...` (webhooks included), forms on the home page that name another plugin's or WordPress's own route, and method overrides on every other route are not affected. The refusal message is the same every time and repeats nothing from the request; with debug logging on, each refusal is written to the debug log with its code only.
+
+There is nothing to switch on. To stand this check down on one site, your developer can add `define( 'SYTEOPS_REST_REROUTE_GUARD_OFF', true );` to `wp-config.php`.
 
 ## Signed In, Not Just a Header
 

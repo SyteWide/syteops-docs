@@ -849,7 +849,7 @@ Remove one or more subscribers from a FluentCRM email sequence.
 
 ## `fcrm_request`
 
-Call any FluentCRM REST route (scoped to /fluent-crm/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use fcrm_list_routes to discover available paths.
+Call any FluentCRM REST route (scoped to /fluent-crm/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use fcrm_list_routes to discover available paths. Replies have credentials masked (credential-named values, and tokens or passwords inside URLs); sending a masked value back in a write is refused. What was sent to one contact is never answered: on the email preview and the contact, campaign and all-emails lists, bodies, preview hashes and raw headers are withheld (body_withheld: true) and one-time codes in subjects read as "[code withheld]"; a subject search on those lists is refused. Campaign and template design stays readable.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles

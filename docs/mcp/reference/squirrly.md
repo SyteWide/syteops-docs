@@ -40,7 +40,7 @@ Best-effort read of Squirrly's SEO audit/score. Squirrly computes the score clou
 
 ## `sqseo_get_settings`
 
-Read Squirrly's global SEO settings (the sq_options JSON: title/description patterns, separators, social defaults, knowledge-graph identity, per-post-type templates).
+Read Squirrly's global SEO settings (the sq_options JSON: title/description patterns, separators, social defaults, knowledge-graph identity, per-post-type templates). API keys, tokens and any setting not known to be safe read as "[redacted by SyteWide MCP]".
 
 **Profiles:** `full`, `seo`
 
@@ -121,7 +121,7 @@ _No parameters._
 
 ## `sqseo_update_settings`
 
-Merge a subset into Squirrly's global settings (sq_options), preserving untouched keys. Pass the nested keys you want to change under "settings". Destructive; supports dry_run.
+Merge a subset into Squirrly's global settings (sq_options), preserving untouched keys. Pass the nested keys you want to change under "settings". The answer is redacted like sqseo_get_settings, a value holding the redaction marker is refused (dry run included), and so is a list sent over a stored list that holds redacted items (lists merge by position). Destructive; supports dry_run.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `seo`

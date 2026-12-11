@@ -25,10 +25,10 @@ Tools are grouped by provider. Each provider registers only when its plugin is d
 | [Fluent Forms](./fluent-forms) | `fluent-forms` | 18 |
 | [FluentCart](./fluent-cart) | `fluent-cart` | 63 |
 | [Fluent Affiliate](./fluent-affiliate) | `fluent-affiliate` | 55 |
-| [FlowMattic](./flowmattic) | `flowmattic` | 21 |
+| [FlowMattic](./flowmattic) | `flowmattic` | 22 |
 | [FluentBooking](./fluent-booking) | `fluent-booking` | 21 |
 | [Fluent Support](./fluent-support) | `fluent-support` | 26 |
 | [FluentSMTP](./fluent-smtp) | `fluent-smtp` | 3 |
 | [Squirrly SEO](./squirrly) | `squirrly` | 8 |
 | [WooCommerce](./woocommerce) | `woocommerce` | 12 |
-| [SyteOps](./syteops) | `syteops` | 86 |
+| [SyteOps](./syteops) | `syteops` | 122 |

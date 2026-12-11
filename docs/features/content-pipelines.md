@@ -239,7 +239,7 @@ You can tailor how each source proves and processes its content, and every optio
 - **Categories AI must not use** — category slugs, separated by commas, that the AI never files this source's drafts under — for example an old catch-all such as `blog`. "Uncategorized" is always left out.
 ### How the article is displayed
 
-These four options change **only how the article is shown on your site**. Your stored article is
+These options change **only how the article is shown on your site**. Your stored article is
 never modified, so you can switch any of them on or off at any time and nothing is left behind —
 turn one off and the page goes straight back to how it looked before.
 
@@ -275,6 +275,14 @@ turn one off and the page goes straight back to how it looked before.
 
   The FAQ block SyteOps adds to an article always carries its own stable name, whether or not this
   option is on.
+
+- **Scroll wide tables** — puts each table in a box that scrolls sideways, so a wide comparison table
+  stays inside the article column instead of running under a sidebar.
+
+  A table nested inside another table is left in its parent's box. A table that already sits in a box
+  that scrolls sideways (your theme's or your site's own) is left alone, so scroll boxes never nest.
+  The box carries the class `syteops-table-scroll` and works with no stylesheet; style it in your theme
+  if you want shadows or striping.
 
 ### Register a content source
 

@@ -15,6 +15,8 @@ When enabled, SyteOps can generate one-time confirmation URLs that:
 - reject unsafe targets (private/reserved IPs, Cloudflare edge ranges, protected CIDRs, and self-block attempts);
 - return per-layer outcomes for Wordfence and Cloudflare integrations.
 
+With the integration on and the Leads module active, the tile shows an **Open Blocked IPs in Leads** button. It leads to the **Blocked IPs** card on the Leads settings screen, which points on to the block list in Systems / API.
+
 ## Status
 
 This integration is primarily a safety and operator-confirmation surface. It is intended for lead-review flows and is inert while the integration toggle is off.
@@ -24,6 +26,8 @@ This integration is primarily a safety and operator-confirmation surface. It is 
 Only the blocking layers that are set up are used. Wordfence counts as configured when it is active. Cloudflare counts as configured when a bearer token and a zone resolve. When neither is configured, the lead email footer smartcode `{syteops.block_ip_footer}` shows a "Configure Blocking" link instead of a block link. The link opens a SyteOps admin page, behind login, that says what is missing. The existing `{syteops.block_ip_url}` smartcode is unchanged.
 
 After a block, the result page links to the block in Cloudflare and Wordfence for each layer that applied it.
+
+**Also mark this lead as spam.** When the link comes from a form entry or a lead email, the confirmation page has an "Also mark this lead as spam" box. Ticked, it marks the lead of that entry spam, but only when SyteOps can name that one lead with certainty: a link from a lead email names its lead, and any other link needs exactly one lead holding the entry whose first form submission came from that form plugin (and that form). The first submission is the one the entry number belongs to, so a later submission through another plugin does not count. If it cannot, nothing is marked and the result page says so, so you can mark the lead on the Leads screen yourself. Unticked, the lead is left alone.
 
 ## Using the link in WPForms emails
 

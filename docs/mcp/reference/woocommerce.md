@@ -26,7 +26,7 @@ List the WooCommerce Analytics REST routes registered under /wc-analytics and th
 
 ## `wc_analytics_request`
 
-Call any WooCommerce Analytics REST route (scoped to /wc-analytics). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use wc_analytics_list_routes to discover available paths.
+Call any WooCommerce Analytics REST route (scoped to /wc-analytics). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_analytics_list_routes to discover available paths.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles
@@ -111,7 +111,7 @@ List WooCommerce shipping zones with each zone's locations and shipping methods 
 
 ## `wc_request`
 
-Call any WooCommerce REST route (scoped to /wc/v3). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use wc_list_routes to discover available paths.
+Call any WooCommerce REST route (scoped to /wc/v3). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_list_routes to discover available paths. It never changes a customer's email (a customer is a WordPress user), dry run included: use update_user with confirm: true.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles

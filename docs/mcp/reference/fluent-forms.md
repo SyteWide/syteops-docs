@@ -138,7 +138,7 @@ Get the general settings for a Fluent Form (confirmation, restrictions, layout) 
 
 ## `fform_get_form_stats`
 
-Get Fluent Forms submission stats for a date range (submission counts, optionally scoped to one form). Defaults to the last 30 days when dates are omitted. For the entries/payments/views "metric" breakdown across forms, use the top-performing-forms report via fform_request.
+Get Fluent Forms submission stats (Fluent's /report/form-stats), optionally for one form. Window: submissions whose created_at (the site's local time) falls between start_date and end_date, both included; a bare end date counts that whole day; with no dates, the last 30 days on the site's clock (today and the 30 days before it). Pass both dates or neither, the start not after the end. total_submissions counts every status still stored, trashed and spam included (deleted entries are gone and not counted); unread, read and spam are counted separately, and read_submission_rate is read over that total. fform_list_entries leaves trashed entries out, so the two can differ by the trashed count. With form_id, Fluent scopes every figure to that form (active_forms is then 1 only if this form is published and was CREATED in the window) except active_integrations, which is ALWAYS the site-wide count of enabled Fluent integrations. The answer's scope names the window, the figures it counted (form_scoped with form_id, all_forms without; the payment four, total_payments, pending_payments, total_refunds and total_revenue, only when Fluent's payment module is on) and the site-wide one. A form_id that is not a positive whole number of at most 18 digits is refused (it used to answer the all-forms figures). For the entries/payments/views "metric" breakdown across forms, use the top-performing-forms report via fform_request.
 
 **Profiles:** `full`, `forms`
 
@@ -146,14 +146,14 @@ Get Fluent Forms submission stats for a date range (submission counts, optionall
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `start_date` | string | no | Report start date (Y-m-d). Defaults to 30 days ago. |
-| `end_date` | string | no | Report end date (Y-m-d). Defaults to today. |
-| `form_id` | integer | no | Limit stats to a specific form ID. |
+| `start_date` | string | no | First day (Y-m-d, or Y-m-d H:i:s), site local time. Send with end_date, or neither for the last 30 days. |
+| `end_date` | string | no | Last day, included (Y-m-d counts that whole day; or Y-m-d H:i:s), site local time. |
+| `form_id` | integer | no | Scope the figures to this form ID (a positive whole number); active_integrations stays site-wide. |
 
 
 ## `fform_list_entries`
 
-List Fluent Forms entries (submissions). Pass form_id to scope to one form.
+List Fluent Forms entries (submissions). Pass form_id to scope to one form (a positive whole number; anything else is refused, since Fluent would read it as all forms). status picks which entries, sent to Fluent as entry_type: all (the default: every entry except trashed, spam included), read, unread, favorites, trashed or spam; any other word is refused.
 
 **Profiles:** `full`, `lean`, `forms`
 
@@ -161,9 +161,9 @@ List Fluent Forms entries (submissions). Pass form_id to scope to one form.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `form_id` | integer | no | Limit to a specific form ID. |
+| `form_id` | integer | no | Limit to this form ID (a positive whole number). |
 | `search` | string | no | Search term. |
-| `status` | string | no | Filter by entry status (e.g. read, unread, trashed). |
+| `status` | string | no | Which entries (sent as Fluent's entry_type): all (default, every entry except trashed), read, unread, favorites, trashed or spam. |
 | `parse_entry` | boolean | no | Return human-readable field labels/values. |
 | `per_page` | integer | no | Items per page. |
 | `page` | integer | no | Page number. |
@@ -215,7 +215,7 @@ List the Fluent Forms REST routes registered under /fluentform/v1 and their HTTP
 
 ## `fform_request`
 
-Call any Fluent Forms REST route (scoped to /fluentform/v1). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use fform_list_routes to discover available paths.
+Call any Fluent Forms REST route (scoped to /fluentform/v1). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use fform_list_routes to discover available paths. Replies have credentials masked (credential-named values, and tokens or passwords inside URLs); sending a masked value back in a write is refused.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles

@@ -26,7 +26,7 @@ List the WordPress REST REST routes registered under /wp/v2 and their HTTP metho
 
 ## `wp_request`
 
-Call any WordPress REST REST route (scoped to /wp/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use wp_list_routes to discover available paths.
+Call any WordPress REST REST route (scoped to /wp/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wp_list_routes to discover available paths. It never changes an existing user's email, dry run included: use update_user with confirm: true. It never changes the site admin email (/wp/v2/settings email) or creates an application password, dry run included: the operator does those in WordPress. Replies never carry a post password (it reads as the redaction marker; sending that back is refused).
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles

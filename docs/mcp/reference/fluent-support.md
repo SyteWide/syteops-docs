@@ -336,7 +336,7 @@ Post a reply (response) to a Fluent Support ticket as the current agent. Sends t
 
 ## `fsupport_request`
 
-Call any Fluent Support REST route (scoped to /fluent-support/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true, or pass "dry_run": true to preview the request. Use fsupport_list_routes to discover available paths.
+Call any Fluent Support REST route (scoped to /fluent-support/v2). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use fsupport_list_routes to discover available paths. Replies have credentials masked (credential-named values, and tokens or passwords inside URLs); sending a masked value back in a write is refused.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles
