@@ -30,7 +30,7 @@ The first administrator to complete setup becomes the **SyteOps Admin**.
 The "Licensing Setup" card handles both FlowMattic and SyteOps licensing.
 
 **Server mode:**
-- Fill in: FM Auth User, FM Auth Token, FlowMattic License, FlowMattic Email, SyteOps License, and GitHub Update Token
+- Fill in: FM Auth User, FM Auth Token, FlowMattic License, FlowMattic Email, and SyteOps License
 - Click **Save & Activate**
 
 **Endpoint mode:**
@@ -47,13 +47,12 @@ Follow the on-screen prompts to connect FlowMattic. A valid license is required.
 
 - Configure modules in the Admin tab
 - Import ACF, Fluent Forms, or FlowMattic data if migrating from another site
-- (Optional) Save a GitHub Update Token for plugin updates from private repositories
 
 ## Installing Modules
 
 SyteOps modules are distributed as ZIP packages and must be uploaded before they can be enabled.
 
-1. Navigate to **SyteOps Admin > Admin tab > SyteOps Modules**
+1. Navigate to **SyteOps > Admin > Modules**
 2. Click **Upload Module Package (.zip)**
 3. Select the module ZIP file
 4. The module will appear in the modules list once uploaded
@@ -61,11 +60,8 @@ SyteOps modules are distributed as ZIP packages and must be uploaded before they
 
 ## Plugin Updates
 
-Plugin updates are delivered via GitHub releases. After saving a GitHub Update Token in the Licensing Setup (server-mode) or Admin tab, WordPress will check for updates automatically.
-
-You can choose between:
-- **Official Releases** (default) — stable production releases
-- **GitHub Repo** — beta/development releases
+SyteOps updates from the official release channel. WordPress checks for updates automatically; there is nothing to
+configure.
 
 ## Next Steps
 

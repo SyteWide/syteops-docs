@@ -36,7 +36,7 @@ Disallow: /*&wordfence_lh=
 1. Install and activate the **Wordfence** plugin from WordPress → Plugins.
 2. Navigate to **SyteOps → Integrations**.
 3. Find **Wordfence** in the **Security** category.
-4. Toggle it **ON** and click **Save Changes**.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 If Wordfence isn't installed, SyteOps disables the toggle and shows "Not Installed".
 

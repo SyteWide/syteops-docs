@@ -81,7 +81,7 @@ Get details for one installed plugin by its file path (e.g. "akismet/akismet").
 
 ## `list_plugins`
 
-List installed plugins and their active/inactive status.
+List installed plugins and their active/inactive status. Each row is only plugin, name, version, status, network_only, requires_wp, requires_php and textdomain (no URL); an error answers its HTTP status and code only.
 
 **Profiles:** `full`, `lean`, `wp`
 
@@ -95,7 +95,7 @@ List installed plugins and their active/inactive status.
 
 ## `update_plugin`
 
-Update an installed plugin to its latest version via the WordPress upgrader (there is no core REST route for plugin updates). Pass the plugin file path including .php, e.g. akismet/akismet.php.
+Update an installed plugin to its latest version via the WordPress upgrader (there is no core REST route for plugin updates). Pass the plugin file path including .php, e.g. akismet/akismet.php. The reply is only plugin, status (updated, up_to_date, failed, not_found), updated, old_version, new_version and, on a failure, a fixed error code: never the upgrader messages, a package URL or a download link.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `wp`

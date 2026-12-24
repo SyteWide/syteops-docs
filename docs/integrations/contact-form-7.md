@@ -21,7 +21,7 @@ The Contact Form 7 integration in SyteOps exists so the plugin's public feedback
 1. Install and activate the Contact Form 7 plugin if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
 3. Find **Contact Form 7** in the **Forms & Automation** category.
-4. Toggle it **ON** and click **Save Changes**.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 When SyteOps REST API restriction is off, the allowlist entry has no practical effect — Contact Form 7 submissions are reachable either way. The integration matters when restriction is on.
 

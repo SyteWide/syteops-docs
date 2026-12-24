@@ -42,21 +42,21 @@ Platform options are only available when their corresponding integrations are en
 
 ## CRM Variables
 
-The CRM Variables section at the bottom of the tab uses the **RSVS (Related Static Variable Set)** pattern to create FlowMattic variables for each CRM system.
+The CRM Variables set is on the **Variables** tab. It uses the **RSVS (Related Static Variable Set)** pattern to create FlowMattic variables for each CRM system.
 
 ### How It Works
 
 - CRM Variables automatically sync with your CRM Count — adding a CRM creates a matching variable set entry
 - Each set's label is pre-populated from the CRM Name
-- The **Set Code** (editable in the CRM Variables section) becomes the read-only **CRM Code** in the CRM fields above
+- The **Set Code** (editable in the CRM Variables section) becomes the read-only **CRM Code** on the CRM tab
 - Variables sync to FlowMattic on save for use in workflows
 
 ### Editing Set Codes
 
 To change a CRM's code:
-1. Edit the code in the CRM Variables section
+1. On **Variables**, edit the code in the CRM Variables section
 2. Click **Save Set Code**
-3. The CRM Code field in the CRM fields above updates automatically
+3. The CRM Code field on the CRM tab shows the new code
 
 ## Backup and Restore
 

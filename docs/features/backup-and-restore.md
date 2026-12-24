@@ -13,7 +13,7 @@ The Backup tab is the canonical surface for all backup, restore, and data protec
 ### Manual Backup
 
 1. Navigate to the **Backup** tab
-2. Click **Create backup now**
+2. Click **Create Backup Now**
 3. A full manifest-based ZIP restore point is created
 4. The backup appears in the Saved Backups list
 
@@ -32,13 +32,13 @@ Storage targets:
 - **Local storage** — Backups are always saved in the default backup folder on your site. Each package has an unguessable file name, and the folder carries files that block direct web access on Apache and LiteSpeed servers; on servers that ignore them, such as nginx, the unguessable name is the protection. On a network, every site (the main site too) has its own folder, so a site's administrators only ever see that site's packages. Backups made before this change cannot be matched to a site, so they are kept in the network's main backup folder and only a network administrator sees them, in an Earlier network backups section where they can be downloaded or deleted; they are never pruned automatically. To give one to a site, download it and restore it on that site with Restore from file. Other site administrators see only a note that earlier backups exist. If you had chosen a different folder in an earlier version, the packages already there are left alone, the Backups screen names the folder once, and you should move or delete them by hand because they contain saved settings including keys
 - **pCloud** — Cloud storage (coming soon)
 
-Click **Run automatic backup now** to trigger the pipeline immediately using current settings.
+Click **Run Automatic Backup Now** to trigger the pipeline immediately using current settings.
 
 ## Restoring from a Backup
 
 ### From a File
 
-1. Click **Restore from file**
+1. Click **Restore from File**
 2. Select a local ZIP backup file
 3. Review the **Preview** — shows what the backup contains with counts and scope summary
 4. Check the confirmation checkbox
@@ -70,7 +70,7 @@ In addition to full backups, you can export and import specific sections:
 | Scope | What's included | Typical use |
 |---|---|---|
 | **Master export** | All settings, all tabs, all modules, all user data, all roles | Full-site transfer or full-fidelity snapshot |
-| **Scoped export** | A single tab's data (General, Users, Integrations, System / API, etc.) | Migrate just the CRM setup, or just the integration toggles |
+| **Scoped export** | A single tab's data (Site, Users, Integrations, Systems/API, etc.) | Migrate just the CRM setup, or just the integration toggles |
 | **Per-module export** | One module's data only | Move Notes or Estimates data between sites without dragging the rest |
 | **Single user export** | One user card with all fields, role assignments, per-user notes and estimates | Onboard a single user onto another site; clone a template user |
 
@@ -78,7 +78,7 @@ Scoped imports remap data to the target site automatically and only touch the sc
 
 ### Export the settings of one area
 
-The **Backup Actions** card has **Export the settings of one area** while a module that offers it is on. Today that is **Leads settings**: choose it and click **Export settings**. The file is saved under **Saved Backups** like any backup, and restoring it replaces only that area's settings while every other setting stays as it is; a setting the file does not hold keeps the site's value. API keys and secrets are never in the file, so the site you restore on keeps its own; webhook addresses are included, so keep the file private. A Leads settings file can only be restored while the Leads module is on. **Leads → Settings** links straight here with Leads already chosen.
+The **Backup Actions** card has **Export the settings of one area** while a module that offers it is on. Today that is **Leads settings**: choose it and click **Export Settings**. The file is saved under **Saved Backups** like any backup, and restoring it replaces only that area's settings while every other setting stays as it is; a setting the file does not hold keeps the site's value. API keys and secrets are never in the file, so the site you restore on keeps its own; webhook addresses are included, so keep the file private. A Leads settings file can only be restored while the Leads module is on. **Leads → Settings** links straight here with Leads already chosen.
 
 ## Related
 
@@ -99,7 +99,7 @@ When restoring a backup from a different site:
 
 - Confirm the destination site has a valid SyteOps license (cross-site restore does not move the license — see "Post-Restore License Re-Check" below).
 - If your automations fire on user or CRM changes, consider pausing the relevant FlowMattic workflows during restore so the mass of change events doesn't trigger downstream side effects.
-- Take a safety backup of the destination site first (Backup → Create backup now) so you have a known rollback point.
+- Take a safety backup of the destination site first (Backup → Create Backup Now) so you have a known rollback point.
 
 ## Post-Restore License Re-Check
 

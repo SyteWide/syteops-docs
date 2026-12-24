@@ -20,7 +20,9 @@ Your **Product License** is the SyteWide license key that proves you purchased S
 4. Activation limits apply based on your plan (1, 5, 15, 50, or unlimited sites)
 5. Until a SyteOps Admin exists, any WordPress administrator can activate a license and run first-time setup. Once one exists, only a SyteOps Admin can run license setup, change the licensing settings or reopen the activation screen. One exception: a FlowMattic license key and email can be saved by any administrator through the FlowMattic install and activate actions.
 6. License checks run when a signed-in user opens an admin screen, not for a visitor who is not signed in. A locked site with no administrator visiting re-checks the next time someone signs in.
-7. The **Go to Reactivation** button and the **Return to activation screen** link are for a SyteOps Admin. Reopening the activation screen asks you to confirm first, because it takes the SyteOps Admin role away from everyone until a license is activated again.
+7. The **Go to Reactivation** button and the **Return to Activation Screen** link are for a SyteOps Admin. Reopening the activation screen asks you to confirm first, because it takes the SyteOps Admin role away from everyone until a license is activated again.
+
+Once a license key is saved, no screen shows it in full: the Product License card shows only its last four characters, and the key fields on the setup screen and in **Validate Licensing** start blank. Leave a key field blank to activate with the saved key, or type a new one. **Unregister License** removes it.
 
 ### License States
 
@@ -88,6 +90,8 @@ The **Management Connection** is a separate system for server-to-endpoint contro
 
 Your site sends its connection ID and Management Server Secret only to the Management Server they were entered for. The **Bound server** shown on the Management Server Connection card is that server: it is recorded when you enter the Management Server Secret (or a connection ID) in the dashboard, for the address saved at that moment. A secret that a server pushes to your site never changes it. A site that was already connected before this update is bound to its current Management Server automatically.
 
+The card has one **Save Connection** button that saves the address, the user and the secret together. The stored secret is never shown or written into the page: the field starts blank with a note that a secret is saved, and **Show** reveals only what you type. Leave the field blank to keep the stored secret. The **Connection ID** shows only its last four characters. On the Server tab, the Management Server Secret and the FlowMattic license work the same way, as does the GitHub token under Plugin Updates: the field starts blank, a note or mask says one is saved, a blank field keeps it, and **Clear on save** removes it. **Show Issuer Settings** / **Hide Issuer Settings** is remembered: the card opens the way it was last saved.
+
 If you change the Management Server address, nothing is sent to the new address until you enter the Management Server Secret again. You can do it in the same save as the new address, or save the address first and the secret afterwards. Typing the secret moves the binding to the new address and removes any other stored secret you did not type (for example the connection ID): use **Request connection** afterwards to get a new connection ID from the new server. If the card says the record of the bound server is missing, type the Management Server Secret again with the address unchanged (any other stored secret, such as the connection ID, is removed at that point; use **Request connection** to get a new one). The address must be a plain `https://` address on a public host name (no user name, port, query string or IP address).
 
 To limit which servers a site may use, set a list of permitted servers in `wp-config.php` (the `SYTEOPS_MANAGEMENT_SERVER_HOSTS` constant), as host names separated by commas (a host also allows its subdomains). When the list is set, an address that is not on it is refused when saved and when used. A list that is set but empty or malformed refuses every address until it is corrected.
@@ -104,11 +108,6 @@ The key is refreshed automatically during daily license validation. If you encou
 
 See [Encrypted Packages](modules/packages) for details on the `.sytepkg` format.
 
-## GitHub Update Token
+## Plugin Updates
 
-For receiving plugin updates from private GitHub repositories:
-1. Enter the token in Licensing Setup (server-mode) or Admin tab
-2. Choose between:
-   - **Official Releases** (default) — Stable production builds
-   - **GitHub Repo** — Beta/development builds
-3. WordPress checks for updates automatically once configured
+SyteOps updates from the official release channel. There is nothing to configure and no token to enter.

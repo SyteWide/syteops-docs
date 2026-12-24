@@ -24,7 +24,7 @@ Your product license and management connection are **read-only** here and can ne
 
 ## Generating your API key
 
-1. Go to **SyteOps → Admin → Other Options**.
+1. Go to **SyteOps → Admin → Advanced**.
 2. Find the **Manage API Key** card.
 3. In the **Full key** row, click **Generate / Rotate Key**.
 4. Copy the key shown — **it is displayed only once.** Store it somewhere safe, such as a password manager.

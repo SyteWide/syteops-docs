@@ -209,7 +209,7 @@ Create a FluentCommunity topic (provisional body keys; verified at deploy).
 
 ## `fc_create_webhook`
 
-Create a FluentCommunity webhook (provisional body keys; verified at deploy).
+Create a FluentCommunity webhook (provisional body keys; verified at deploy). A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `community`
 

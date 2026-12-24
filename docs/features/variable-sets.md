@@ -10,6 +10,10 @@ Variable Sets are your own labeled groups of values that SyteOps keeps in one pl
 
 You decide what each tab is called, what goes in it, and which kind of value each entry is. The result is a single place to update a value that might otherwise be duplicated across many workflows, emails, or client sites.
 
+## Where they are
+
+Open **Variables** in the settings tabs. It holds the **Tabs and Variable Sets** list (moved from the Admin tab), the **Custom System Variables** set (moved from Systems/API) and the **CRM Variables** set (moved from the CRM tab). Your own tabs are the buttons at the top of that screen. Your values and variable names did not change.
+
 ## When to use each type
 
 SyteOps offers three styles of Variable Set. Pick the one that matches what you're storing.
@@ -24,7 +28,7 @@ These three types are also called SVS, DVS, and RSVS in older docs and in the ad
 
 ## Create a Variable Set tab
 
-1. In the SyteOps admin navigation, click **+ Add a New Tab**.
+1. On **Variables**, under **Tabs and Variable Sets**, click **Create New Tab**.
 2. Fill in:
    - **Full Name** — a descriptive label for the tab (e.g., "Service Packages").
    - **Tab Name** — the short label that appears in your admin navigation.
@@ -33,7 +37,7 @@ These three types are also called SVS, DVS, and RSVS in older docs and in the ad
    - **Set Count** (Related Static only) — how many parallel sets you need, 1–20.
 3. Click **Submit**.
 
-The tab appears in your admin navigation immediately.
+The tab gets a button at the top of **Variables**.
 
 ## Add values to a tab
 

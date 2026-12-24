@@ -21,7 +21,7 @@ The Secure Passkeys integration in SyteOps exists so the plugin's authentication
 1. Install and activate the Secure Passkeys plugin if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
 3. Find **Secure Passkeys** in the **Security** category.
-4. Toggle it **ON** and click **Save Changes**.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 When SyteOps REST API restriction is off, the allowlist entry has no practical effect — Secure Passkeys endpoints are reachable either way. The integration matters when restriction is on.
 

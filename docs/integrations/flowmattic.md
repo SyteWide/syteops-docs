@@ -59,7 +59,7 @@ SyteOps keeps copies of its settings, including saved API keys, as FlowMattic va
 - **Keep FlowMattic variables** (the default) — the variables stay in FlowMattic as they are, including saved keys. When a settings snapshot could be saved, a reinstall offers to restore it (see below).
 - **Remove variables SyteOps manages** — every FlowMattic variable whose name starts with `syteops_` is deleted when the plugin is deleted. Variables that do not start with `syteops_` (yours, or another plugin's) are never touched, and FlowMattic's own tables, workflows and license settings stay as they are.
 
-**Where you choose.** Click **Deactivate** on the Plugins screen (WordPress shows Delete only for a plugin that is already deactivated, so Deactivate is the moment SyteOps can still ask). A dialog says that deactivating deletes nothing, then asks: if this plugin is later deleted, what should happen to its FlowMattic variables? The answers are pre-set from your saved choice. Continue saves your answer and then deactivates; Cancel does nothing. Tick **Don't ask again on this site** to stop the question; the same choice, and a checkbox to turn the question back on, are on the Admin tab in the Reset All Settings card, under **When the plugin is deleted: FlowMattic variables**. A bulk Deactivate from the Plugins list asks the same question. On a network, a Network Deactivate saves your answer for every site in the network.
+**Where you choose.** Click **Deactivate** on the Plugins screen (WordPress shows Delete only for a plugin that is already deactivated, so Deactivate is the moment SyteOps can still ask). A dialog says that deactivating deletes nothing, then asks: if this plugin is later deleted, what should happen to its FlowMattic variables? The answers are pre-set from your saved choice. Continue saves your answer and then deactivates; Cancel does nothing. Tick **Don't ask again on this site** to stop the question; the same choice, and a checkbox to turn the question back on, are on the Admin tab in the **Uninstall** card, under **When the Plugin Is Deleted: FlowMattic Variables**. A bulk Deactivate from the Plugins list asks the same question. On a network, a Network Deactivate saves your answer for every site in the network.
 
 **Deleting never asks.** Deleting the plugin from the Plugins screen, a bulk delete, a delete without JavaScript, the command line and a remote uninstall all use the choice saved on the Admin tab. Reset All Settings returns the choice to Keep and turns the question back on.
 
@@ -73,7 +73,7 @@ The Deactivate dialog has a third choice, **Wipe all FlowMattic data**. It is de
 
 How it works:
 
-- **It is armed, not saved.** Choosing it in the Deactivate dialog arms it for **60 minutes**. It is carried out only if the **same person** who confirmed it deletes the plugin from the Plugins screen within that time. The Admin tab shows an armed wipe with the time it expires and a **Cancel the wipe** button, and choosing Keep or Remove cancels it.
+- **It is armed, not saved.** Choosing it in the Deactivate dialog arms it for **60 minutes**. It is carried out only if the **same person** who confirmed it deletes the plugin from the Plugins screen within that time. The Admin tab shows an armed wipe with the time it expires and a **Cancel the Wipe** button, and choosing Keep or Remove cancels it.
 - **You type the site address.** The dialog shows what will be removed and keeps **Continue** disabled until you have typed the site address. The address is checked again on the server. The choice cannot be combined with **Don't ask again**, and only a user who can delete plugins can choose it.
 - **What happens when it is not carried out.** If the hour passes, the earlier choice applies again (Keep or Remove, whichever you had before arming it). If the plugin is deleted by someone else, by a remote uninstall, the command line or a scheduled task, the wipe is refused and the variables the plugin manages are removed instead; the uninstall log says why. A damaged or unreadable arming is treated as Keep.
 - **On a network** it can only be chosen from the network Plugins screen by a super admin, and it applies to every site. It runs only if every site of the network is armed by the same confirmation; if a site is not (for example one created later, or one whose admin chose Keep) nothing is wiped on any site.
@@ -92,17 +92,17 @@ If you delete the plugin a second time before answering the reinstall notice, th
 
 When the plugin is installed again on that site it pauses **all** syncing to FlowMattic, whether it finds the snapshot or only the marker. No variable is added, changed or deleted by the plugin, and nothing is checked or migrated in FlowMattic's variables table. A notice on the plugin's screens, the Plugins screen and the Dashboard tells you what was found and offers the choices that can work:
 
-- **Restore settings** — puts the saved settings, switches and tabs back, deletes the snapshot and the marker, and resumes syncing on the next admin page load, after the plugin's own upgrade steps have run over the restored settings. Settings you entered in the meantime are replaced; the confirmation says so. If the snapshot was saved at a different address (a moved or copied site), the notice says where and you must tick an extra box. Restore is refused, and nothing is changed, if the snapshot was saved by another site, is in an unknown format, is damaged, holds no settings, or was saved by a newer version of the plugin. If the site's security keys changed, you are told, and the FlowMattic variables that those saved keys feed are left exactly as they are until you enter the keys again.
-- **Start fresh** — deletes the snapshot and the marker and resumes syncing on the next admin page load. Every FlowMattic variable whose setting is empty on this site is then deleted, so you must tick a box to confirm. With a marker and no snapshot you can enter your settings first: Start fresh then syncs what is filled in and deletes only the variables whose settings are still empty.
+- **Restore Settings** — puts the saved settings, switches and tabs back, deletes the snapshot and the marker, and resumes syncing on the next admin page load, after the plugin's own upgrade steps have run over the restored settings. Settings you entered in the meantime are replaced; the confirmation says so. If the snapshot was saved at a different address (a moved or copied site), the notice says where and you must tick an extra box. Restore is refused, and nothing is changed, if the snapshot was saved by another site, is in an unknown format, is damaged, holds no settings, or was saved by a newer version of the plugin. If the site's security keys changed, you are told, and the FlowMattic variables that those saved keys feed are left exactly as they are until you enter the keys again.
+- **Start Fresh** — deletes the snapshot and the marker and resumes syncing on the next admin page load. Every FlowMattic variable whose setting is empty on this site is then deleted, so you must tick a box to confirm. With a marker and no snapshot you can enter your settings first: Start fresh then syncs what is filled in and deletes only the variables whose settings are still empty.
 
 The snapshot is signed with a key derived from this site's own security keys, so a file someone else puts in the folder cannot be restored: a snapshot that fails its integrity check is refused and the notice says so. If the security keys changed since the plugin was deleted, the snapshot cannot be verified: syncing stays paused and only Start fresh is offered. If a snapshot cannot be read because of file permissions, the notice names the folder: fixing the permissions makes Restore possible. If a folder cannot be checked at all, syncing stays paused and the notice says what could not be read. Both choices need the same permission as deactivating the plugin and act on the current site only.
 
 ## Manual Resync
 
-If FlowMattic variables get out of sync (rare — typically after an import or restore), use the **Resync All Variables** button to re-synchronize all variable types:
+If FlowMattic variables get out of sync (rare — typically after an import or restore), use **Resync Now** to re-synchronize all variable types:
 
-1. Navigate to the **System/API tab** or **Debug Tool**
-2. Click **Resync All Variables**
+1. Go to the **Admin** tab and find **Resync (Options ↔ FlowMattic)**
+2. Click **Resync Now**
 3. All variable types are re-pushed from SyteOps options to FlowMattic
 
 ## Find & Replace in Workflow Definitions
@@ -168,7 +168,7 @@ Text a visitor types into a form can name one of your FlowMattic Variables, and 
 
 When it is on, every opening curly brace and every backslash in the text an incoming webhook carries (in the text and in the field names) becomes a look-alike full-width character before a workflow runs: the brace becomes `｛` and the backslash becomes `＼`. **A lead's text shows those characters where a brace or backslash was typed.** The text is kept, the lead is kept, nothing is dropped and none of your workflows is edited. If the body is JSON, FlowMattic still gets valid JSON: the JSON text is read first and only the text inside it is changed. A JSON body that holds no brace or backslash keeps its exact bytes (so a signature over it still matches); one that does is rewritten, so its spacing and escapes may change. All other text is unchanged. Every brace is replaced, not only pairs, because FlowMattic changes captured text after this step (it joins fields, removes line breaks and backslashes and decodes JSON), which can rebuild a variable name from pieces that looked harmless.
 
-- **Where:** Admin → Other Options → **Protect FlowMattic from typed variable names**.
+- **Where:** Admin → Advanced → **Protect FlowMattic from typed variable names**.
 - **Signed webhooks keep working.** The raw request body, when you have switched its capture on in FlowMattic, is left exactly as it came, so a step that checks a signature still passes. A JSON body with no brace or backslash is also kept byte for byte; one with a brace or backslash in it is not, so a signature over that body would not match. With that capture off, a field named `fm_raw_body` is just another field a visitor could send, so it is scrubbed. A step that uses the raw body as text stays exposed.
 - **Safe next to the site template's own scrub.** Doing it twice changes nothing.
 - **It never stops a lead.** If anything goes wrong inside it, the webhook is passed on as it came.
@@ -180,7 +180,7 @@ When it is on, every opening curly brace and every backslash in the text an inco
 
 **FlowMattic variables not updating:**
 1. Verify FlowMattic is activated and licensed
-2. Try the **Resync All Variables** button
+2. Try **Resync Now** (**Admin** tab, **Resync (Options ↔ FlowMattic)**)
 3. Look for a FlowMattic readiness warning in the SyteOps admin — if one is visible, FlowMattic can't be reached and the warning explains why
 
 **FlowMattic not installing during setup:**

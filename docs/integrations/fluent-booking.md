@@ -21,7 +21,7 @@ The Fluent Booking integration in SyteOps is a **toggle** — enabling it signal
 1. Install and activate the Fluent Booking plugin if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
 3. Find **Fluent Booking** in the **Booking** category.
-4. Toggle it **ON** and click **Save Changes**.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 Because Fluent Booking is plugin-based, SyteOps verifies the plugin is active before allowing the toggle to flip.
 

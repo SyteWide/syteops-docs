@@ -247,7 +247,7 @@ Update the status of a Fluent Forms entry (e.g. read, unread, trashed).
 
 ## `fform_update_form`
 
-Update an existing Fluent Form. title is required by the API. form_fields must be a JSON-encoded STRING (e.g. '&#123;"fields":[],"submitButton":&#123;}}') — passing an array breaks the server's json_decode. To update only the title, omit form_fields.
+Update an existing Fluent Form. title is required by the API. form_fields must be a JSON-encoded STRING (e.g. '&#123;"fields":[],"submitButton":&#123;}}') — passing an array breaks the server's json_decode. To update only the title, omit form_fields. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave form_fields out, which keeps the stored fields.
 
 **Profiles:** `full`, `forms`
 
@@ -263,7 +263,7 @@ Update an existing Fluent Form. title is required by the API. form_fields must b
 
 ## `fform_update_form_settings`
 
-Update the general settings for a Fluent Form. Both form_settings and advanced_validation_settings must be JSON-encoded STRINGS. form_settings is required and must contain a valid "confirmation" object or the API returns 422. advanced_validation_settings is optional.
+Update the general settings for a Fluent Form. Both form_settings and advanced_validation_settings must be JSON-encoded STRINGS. form_settings is required and must contain a valid "confirmation" object or the API returns 422. advanced_validation_settings is optional. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `forms`
 

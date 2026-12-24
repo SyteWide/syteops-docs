@@ -20,11 +20,11 @@ Coverage is for SyteOps administrators only. It is deliberately **not** part of 
 
 ## Which articles are listed
 
-Coverage lists exactly the content your answer engines describe — the same content types you picked under **Content Pipelines → Answer Engine → Answer-engine publishing → Content types**. Change that setting and Coverage follows it, so the two can never disagree about what is in scope. (See [Choosing which content types are covered](llms-txt.md#choosing-which-content-types-are-covered).)
+Coverage lists exactly the content your answer engines describe — the same content types you picked under **Content Pipelines → Answer Engine → Answer-Engine Publishing → Content Types**. Change that setting and Coverage follows it, so the two can never disagree about what is in scope. (See [Choosing which content types are covered](llms-txt.md#choosing-which-content-types-are-covered).)
 
 Beyond that:
 
-- **Published, scheduled, draft and pending articles** are all listed and included in bulk runs by default, so work started on a draft is not repeated in the Review Portal. Switch **Include drafts & scheduled** off to limit the list and every bulk run to published articles (**Clear filters** switches it back on).
+- **Published, scheduled, draft and pending articles** are all listed and included in bulk runs by default, so work started on a draft is not repeated in the Review Portal. Switch **Include drafts & scheduled** off to limit the list and every bulk run to published articles (**Clear Filters** switches it back on).
 - **Password-protected articles are never listed.** They are not public, so nothing SyteOps publishes describes them.
 
 ## What each column tells you
@@ -32,17 +32,17 @@ Beyond that:
 | Column | What it shows |
 | --- | --- |
 | **Article** | The article title, linked straight to its editor so you can open it without hunting for it. |
-| **GEO analysis** | Which of the four states the analysis is in — see [The four GEO states](#the-four-geo-states) below. |
+| **GEO Analysis** | Which of the four states the analysis is in — see [The four GEO states](#the-four-geo-states) below. |
 | **Readiness** | The readiness score from the last analysis: how well the article is structured to be picked up and cited by AI answer engines. |
 | **Answers** | How many of the article's recorded questions have an answer written for them. A question with no answer is not much use to an answer engine. |
 | **Reviewed** | Whether someone has ticked **I have reviewed these answers** for this article. Until they have, its answers are held back from every answer-engine surface. |
 | **Awaiting review** | How many of the article's answers are currently being held back, waiting for that confirmation. |
-| **Meta description** | Whether the article has one. This is taken from the article's excerpt. |
-| **SEO title** | Whether a search-result headline has been set. |
-| **Focus keyword** | Whether a focus keyword has been set. |
+| **Meta Description** | Whether the article has one. This is taken from the article's excerpt. |
+| **SEO Title** | Whether a search-result headline has been set. |
+| **Focus Keyword** | Whether a focus keyword has been set. |
 | **Pillar** | Whether the article is marked as a pillar (cornerstone) article — see [Pillar articles](llms-txt.md#pillar-articles). |
 
-The **SEO title** and **Focus keyword** columns appear only when you have an SEO tool integration switched on. With no SEO plugin connected there is nowhere for those values to live, so the columns stay out of the way.
+The **SEO Title** and **Focus Keyword** columns appear only when you have an SEO tool integration switched on. With no SEO plugin connected there is nowhere for those values to live, so the columns stay out of the way.
 
 ## The four GEO states
 
@@ -65,11 +65,11 @@ Three sets of filters sit above the table, and they combine:
 - **By gap** — **Answers awaiting review**, **No meta description**, **No focus keyword** or **No SEO title**. Each one narrows the table to articles missing that single thing, so you can clear one kind of gap across the whole library in one sitting. The keyword and SEO title filters appear only when an SEO tool integration is switched on.
 - **Include drafts & scheduled** — on by default. Turn it off to narrow the list, and the bulk runs, to published articles only.
 
-**Clear filters** puts you back to the full list.
+**Clear Filters** puts you back to the full list.
 
 ## Analyzing several articles at once
 
-Tick the articles you want — there is a **Select all on this page** box if you want the visible page — and click **Analyze N selected**.
+Tick the articles you want — there is a **Select All on This Page** box if you want the visible page — and click **Analyze N selected**.
 
 Before anything runs, a confirmation dialog tells you exactly what you are about to spend:
 
@@ -87,7 +87,7 @@ That is the review gate working exactly as designed, not a fault. Work through t
 
 ## Accepting stored answers as reviewed
 
-Use **Accept answers as reviewed** when articles already have stored question-and-answer pairs and you only need to confirm them for publication. It uses the same row selection and **Select all on this page** control as bulk analysis.
+Use **Accept Answers as Reviewed** when articles already have stored question-and-answer pairs and you only need to confirm them for publication. It uses the same row selection and **Select All on This Page** control as bulk analysis.
 
 Before the run starts, a confirmation dialog explains that this **publishes answers that were held back for review** onto your answer-engine surfaces. It does **not** run AI and does **not** spend against your AI account.
 
@@ -98,6 +98,8 @@ When the run finishes you get a summary of what was accepted, what failed and wh
 ## What a bulk run will and will not do
 
 Both **Analyze** and **Accept** share the same run mechanics — one article at a time, a **Stop** control on the button you started, and at most one bulk Coverage run at a time across the site. If someone else is already running one, you are told to wait.
+
+Your browser drives the run, so keep the page open. You can look at another view while it works; the result still shows as a message. If you try to close or reload the page mid-run, your browser asks first.
 
 The limits below apply to **both** run types unless a bullet says otherwise:
 
@@ -120,7 +122,7 @@ When an accept run finishes you get a summary of what was accepted, what failed 
 
 ## Filling in SEO fields in bulk
 
-Switch **Mode** to **SEO** and the table changes to four columns — **SEO title**, **Meta description**, **Focus keyword** and **Structure** — showing what each article holds today, with a **Missing** badge where there is nothing. The row picker, **Select all on this page**, the gap filters and the **Include drafts & scheduled** toggle all work exactly as they do in GEO mode. The **Structure** column is a read-only report on the article body itself — nothing here proposes or writes anything — giving a one-line summary of its headings, images and links (hover it for the full list of anything worth a second look), with four filter pills that narrow the table to a specific problem: **Multiple H1** (more than one top-level heading), **Heading order** (a heading level skipped, such as jumping from an H2 straight to an H4), **Images without alt** (a picture in the body with no alt text; a picture deliberately marked decorative, with an empty alt plus `role="presentation"`, `role="none"` or `aria-hidden="true"`, is not counted), and **No internal links** (nothing in the body linking to another page on your own site); because it reads the article's content directly, it works even with no SEO tool integration switched on. **Images without alt** reads the article and skips a picture marked decorative, while the **Pictures needing alt text** pill reads the Media Library and still counts a decorative picture whose library entry is blank; a decorative marker on a wrapping figure or link is not recognized, so that picture still counts.
+Switch **Mode** to **SEO** and the table changes to four columns — **SEO Title**, **Meta Description**, **Focus Keyword** and **Structure** — showing what each article holds today, with a **Missing** badge where there is nothing. The row picker, **Select All on This Page**, the gap filters and the **Include drafts & scheduled** toggle all work exactly as they do in GEO mode. The **Structure** column is a read-only report on the article body itself — nothing here proposes or writes anything — giving a one-line summary of its headings, images and links (hover it for the full list of anything worth a second look), with four filter pills that narrow the table to a specific problem: **Multiple H1** (more than one top-level heading), **Heading order** (a heading level skipped, such as jumping from an H2 straight to an H4), **Images without alt** (a picture in the body with no alt text; a picture deliberately marked decorative, with an empty alt plus `role="presentation"`, `role="none"` or `aria-hidden="true"`, is not counted), and **No internal links** (nothing in the body linking to another page on your own site); because it reads the article's content directly, it works even with no SEO tool integration switched on. **Images without alt** reads the article and skips a picture marked decorative, while the **Pictures needing alt text** pill reads the Media Library and still counts a decorative picture whose library entry is blank; a decorative marker on a wrapping figure or link is not recognized, so that picture still counts.
 
 This is a **two-step** workflow, and the split is deliberate: unlike answers, an SEO title appears in a search result the moment it is stored, so nothing is written until you say so.
 
@@ -130,9 +132,9 @@ Tick the articles you want and click **Propose for N selected**. A confirmation 
 
 The run works one article at a time, with a **Stop** control, and produces a suggestion for each field that is empty:
 
-- **Focus keyword** — one short phrase drawn from the article body.
-- **SEO title** — a search-result headline, kept under 60 characters, and written around the focus keyword when the article has one (or the one just suggested for it).
-- **Meta description** — the same writer the Review Portal's **Generate with AI** button uses.
+- **Focus Keyword** — one short phrase drawn from the article body.
+- **SEO Title** — a search-result headline, kept under 60 characters, and written around the focus keyword when the article has one (or the one just suggested for it).
+- **Meta Description** — the same writer the Review Portal's **Generate with AI** button uses.
 
 Two optional tick boxes sit beside the buttons and change what the run is allowed to touch:
 
@@ -148,7 +150,7 @@ Articles are skipped, with the reason reported, when somebody currently has them
 Each suggestion appears under the current value in its own cell, with a tick box. Everything a run proposed starts ticked.
 
 - Untick anything you do not want — that is **Skip** for that field.
-- **Accept all fields** and **Skip all fields** tick or untick everything on the page at once.
+- **Accept All Fields** and **Skip All Fields** tick or untick everything on the page at once.
 - Click **Accept N selected** to write the ticked fields.
 
 The accept run does **not** run AI and does **not** spend against your AI account. Its confirmation dialog tells you how many fields will be written and reminds you that they appear in search results as soon as they are stored.
@@ -169,7 +171,7 @@ Both SEO runs share the same limits as the GEO ones: **at most 25 articles per r
 
 ## Describing your pictures
 
-The same SEO table has two more columns — **Pictures** and **File name** — and its own pair of buttons below the SEO ones.
+The same SEO table has two more columns — **Pictures** and **File Name** — and its own pair of buttons below the SEO ones.
 
 **Pictures** lists every image the article shows that also lives in your media library: its featured image and every picture in the body. A badge says how many still need work, meaning the picture has no alt text, has alt text that is really just the file's name, or has no title on its media record. If some of the article's images are hotlinked from another site, a note says so — there is no media record for those, so nothing SyteOps writes can reach them.
 
@@ -177,7 +179,7 @@ Like the SEO fields, this is a **two-step** workflow.
 
 ### Step 1 — Describe
 
-Tick the articles you want and click **Describe pictures**. The confirmation dialog tells you how many **pictures** will be described, because that is what you are billed for — one AI call per picture, not per article. It also names the provider, the model and the token ceiling, and says plainly that nothing is written yet.
+Tick the articles you want and click **Describe Pictures**. The confirmation dialog tells you how many **pictures** will be described, because that is what you are billed for — one AI call per picture, not per article. It also names the provider, the model and the token ceiling, and says plainly that nothing is written yet.
 
 The AI looks at the picture itself and, using the article around it for context, suggests three things: **alt text** (one plain sentence for someone who cannot see the image), a **caption**, and a **title** for the media record.
 
@@ -191,7 +193,7 @@ One optional tick box changes what a run is allowed to touch:
 
 ### Step 2 — Review and accept
 
-Each suggestion appears in the Pictures cell under the picture's file name, with a tick box, already ticked. **Accept all picture fields** and **Skip all picture fields** tick or untick everything on the page. Click **Accept picture text** to write what is left ticked. That step runs no AI and spends nothing.
+Each suggestion appears in the Pictures cell under the picture's file name, with a tick box, already ticked. **Accept All Picture Fields** and **Skip All Picture Fields** tick or untick everything on the page. Click **Accept Picture Text** to write what is left ticked. That step runs no AI and spends nothing.
 
 :::warning Alt text belongs to the picture, not to the article
 If the same picture appears on three articles, changing its alt text changes how all three describe it. SyteOps will **not** replace alt text on a picture another article is showing unless you tick **Overwrite shared pictures** — and the confirmation dialog says so before the run starts.
@@ -215,8 +217,8 @@ The most recently commented items come first. For each one the table shows its t
 
 To delete comments:
 
-1. Tick the pages and posts you want, or click **Select all on this page**.
-2. Click **Delete comments on selected**.
+1. Tick the pages and posts you want, or click **Select All on This Page**.
+2. Click **Delete Comments on Selected**.
 3. Read the confirmation. It tells you how many pages and posts and how many comments in total will be removed. It removes **everyone's comments, including replies**, and **it cannot be undone**.
 4. Confirm. The deleted rows leave the table. If any page or post could not be cleared, a message names it and the rest are still deleted.
 

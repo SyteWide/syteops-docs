@@ -10,13 +10,13 @@ Content Pipelines is a built-in SyteOps feature that automatically runs a sequen
 
 ## Getting Started
 
-Content Pipelines is built in to SyteOps — there's nothing to upload or activate. It's available out of the box, and you'll find it in its own **Content Pipelines** tab in the SyteOps admin.
+Content Pipelines is built in to SyteOps — there's nothing to upload or activate. It's available out of the box, and you'll find it on its own **Content Pipelines** screen in the SyteOps admin.
 
 ## The Content Pipelines Tab
 
-Open Content Pipelines from the **Content Pipelines** link in the SyteOps admin sidebar (or the Content Pipelines tab in SyteOps settings). The tab has several views, accessible from the quick-nav pills at the top.
+Open Content Pipelines from the **Content Pipelines** link in the SyteOps admin sidebar (or the Content Pipelines link in the SyteOps settings tab bar). It opens as a page of its own, without the settings tab bar or a page-wide Save button. Its views are reached from the pills at the top; a saved link to one view still opens that view.
 
-The pills are in three labeled groups. **Activity** holds **Log**, **Calendar**, **Coverage** and **Removed pictures**; **Content** holds **Recipes**, **Content Sources** and **Page Bundles**; **Settings** holds **Review Portal**, **Social Publishing**, **AI Models**, **Images** and **Answer Engine**. The five under **Settings** are settings views: each is a stack of cards you can open and close, with an **On this page** bar that jumps to a card (see [Review Portal settings](review-and-publish-your-post.md#review-portal-settings-for-site-owners)). **Log** and **Content Sources** carry the same bar, with a pill for each part of the view; there a pill only takes you to that part, and nothing opens or closes. On Content Sources each source has its own pill, or one **Your sources** pill once you have more than six. A pill appears only for a part that is on the page, and a view with a single part shows no bar. On the Log, the link on a content source's card (**Edit settings** or **Finish setup**) opens Content Sources at that source. **Page Bundles** is where you group several pages or posts under one review link; how a bundle is sent and reviewed is covered in [Review and publish your post](review-and-publish-your-post.md).
+The pills are in four labeled groups. **Activity** holds **Log**, **Calendar** and **Coverage**; **Content** holds **Recipes**, **Content Sources** and **Page Bundles**; **Media** holds **Removed Pictures** and **AI Image Cleanup**; **Settings** holds **Review Portal**, **Social Publishing**, **AI Models**, **Images** and **Answer Engine**. The five under **Settings** are settings views: each is a stack of cards you can open and close, with an **On This Page** bar that jumps to a card (see [Review Portal settings](review-and-publish-your-post.md#review-portal-settings-for-site-owners)). **Log** and **Content Sources** carry the same bar, with a pill for each part of the view; there a pill only takes you to that part, and nothing opens or closes. On Content Sources each source has its own pill, or one **Your sources** pill once you have more than six. A pill appears only for a part that is on the page, and a view with a single part shows no bar. On the Log, the link on a content source's card (**Edit Settings** or **Finish Setup**) opens Content Sources at that source. **Page Bundles** is where you group several pages or posts under one review link; how a bundle is sent and reviewed is covered in [Review and publish your post](review-and-publish-your-post.md).
 
 ### Log
 
@@ -26,39 +26,39 @@ The first card covers the automated half — one entry each time a pipeline proc
 
 - **Stat cards** show total runs, runs in the last 7 days, posts that were changed, and error counts.
 - **Filter pills** let you filter by recipe, status (OK, Errors, Held), or source (**Direct** — post-processing runs you trigger or that fire on publish — or each content source you've registered). Recipe and Source narrow the runs list only. **Status** narrows both cards, so picking one also filters the Editorial activity below.
-- **Run now** lets you trigger a pipeline manually for any post — choose a recipe, enter a Post ID, and optionally enable dry-run mode to preview changes without writing them.
-- **Recent runs** lists each execution with the source (**Direct** for post-processing runs, or a content source), the recipe used, post, status, which stages ran, whether the post was changed, and the trigger type. A delivery that couldn't be mapped shows an amber **Held** status rather than a misleading "OK," and a **Reprocess** button appears on held rows once you've fixed and re-approved the source's mapping — see [Reprocess last payload](#reprocess-last-payload) below. An amber **Held** can also appear against an individual stage inside the drawer, which means something different: that stage is waiting on a setting only you can fix, and re-running will not clear it. The stage's message says what to fix. Held stages have no **Reprocess** button, because there is nothing to reprocess until the setting is corrected.
-- Each processed row keeps its actions in a stacked list on the right: **Resend email**, **Re-run**, **Open in portal** (when the portal can open that article), and **Delete**. The labels line up on the left so the rest of the row has room. **Delete** asks you to confirm, then removes just that entry and updates the counts on the page. Use it to clear a test delivery or a failure you've already dealt with without losing the rest of the record — **Clear all history**, at the top of the view, still empties the run record and the editorial activity recorded alongside it at once. The entries that say a recipe or a run was deleted, or that history was cleared, are kept; they show in the log under their own labels.
-- Click the expand arrow beside the actions to open the **stage drawer**, which shows the result of each stage with its message and duration. Its **View full log** button reopens this view narrowed to that one article, so you get its whole history — the runs and the editorial activity together. A run that never produced an article has nothing to narrow by, so the button is switched off on those rows.
+- **Run Now** lets you trigger a pipeline manually for any post — choose a recipe, enter a Post ID, and optionally enable dry-run mode to preview changes without writing them.
+- **Recent Runs** lists each execution with the source (**Direct** for post-processing runs, or a content source), the recipe used, post, status, which stages ran, whether the post was changed, and the trigger type. A delivery that couldn't be mapped shows an amber **Held** status rather than a misleading "OK," and a **Reprocess** button appears on held rows once you've fixed and re-approved the source's mapping — see [Reprocess last payload](#reprocess-last-payload) below. An amber **Held** can also appear against an individual stage inside the drawer, which means something different: that stage is waiting on a setting only you can fix, and re-running will not clear it. The stage's message says what to fix. Held stages have no **Reprocess** button, because there is nothing to reprocess until the setting is corrected.
+- Each processed row keeps its actions in a stacked list on the right: **Resend Email**, **Re-run**, **Open in Portal** (when the portal can open that article), and **Delete**. The labels line up on the left so the rest of the row has room. **Resend Email** and **Re-run** ask you to confirm first. **Delete** asks you to confirm, then removes just that entry and updates the counts on the page. Use it to clear a test delivery or a failure you've already dealt with without losing the rest of the record — **Clear All History**, at the top of the view, still empties the run record and the editorial activity recorded alongside it at once. The entries that say a recipe or a run was deleted, or that history was cleared, are kept; they show in the log under their own labels.
+- Click the expand arrow beside the actions to open the **stage drawer**, which shows the result of each stage with its message and duration. Its **View Full Log** button reopens this view narrowed to that one article, so you get its whole history — the runs and the editorial activity together. A run that never produced an article has nothing to narrow by, so the button is switched off on those rows.
 
 #### Editorial activity
 
-Underneath the runs, the **Editorial activity** card lists what people did to your articles, newest first: **When** it happened, **Who** did it, which **Article** it was, **What happened**, and any **Details** recorded alongside it.
+Underneath the runs, the **Editorial Activity** card lists what people did to your articles, newest first: **When** it happened, **Who** did it, which **Article** it was, **What Happened**, and any **Details** recorded alongside it.
 
 It covers publishing decisions — published, reverted to draft, changes requested, sent to a colleague — along with notes raised, resolved and reopened, schedule changes, image work, and the refusals in between: a publish declined because the article wasn't ready, or because the person who pressed the button wasn't allowed to. Every entry keeps the name the person had at the time, so renaming or removing an account later never rewrites the record.
 
-Two things on a row filter the list: the person's name, and what happened. Clicking either narrows the **Editorial activity** card to that person or that kind of event — the runs list above it is left as it was — and the choice stays with you as you page through. Whenever anything is filtered, a summary line near the top of the view names every filter that is on — including the ones set from a row rather than from a pill — and lets you drop them one at a time or clear the lot. To pull the whole view down to one article instead, use **View full log** in a run's stage drawer, which scopes the runs and the activity together.
+Two things on a row filter the list: the person's name, and what happened. Clicking either narrows the **Editorial Activity** card to that person or that kind of event — the runs list above it is left as it was — and the choice stays with you as you page through. Whenever anything is filtered, a summary line near the top of the view names every filter that is on — including the ones set from a row rather than from a pill — and lets you drop them one at a time or clear the lot. To pull the whole view down to one article instead, use **View Full Log** in a run's stage drawer, which scopes the runs and the activity together.
 
-Not every row offers both. Work that ran on a schedule rather than by hand has nobody behind it, so its **Who** column reads **System** as plain text — that is the record being accurate, not a name that failed to load. An event SyteOps has no name of its own for is shown as plain text too. Rows whose article the portal can open also carry an **Open in portal** button, which opens that article in a new tab rather than filtering anything.
+Not every row offers both. Work that ran on a schedule rather than by hand has nobody behind it, so its **Who** column reads **System** as plain text — that is the record being accurate, not a name that failed to load. An event SyteOps has no name of its own for is shown as plain text too. Rows whose article the portal can open also carry an **Open in Portal** button, which opens that article in a new tab rather than filtering anything.
 
 The first time somebody opens an article's Review Portal is listed here too, so you can tell whether a review email was ever acted on. Only that first open is listed — later visits by the same person deliberately add nothing, so one reviewer working through an article over a week is a single entry rather than a row for every reload.
 
 The two cards page independently — moving to page 2 of the activity leaves the runs above it where they were — and each keeps its own limit: the most recent 500 runs, and the most recent 2,000 activity entries. When the activity list is full, routine autosaves are dropped first, so the records of what was actually decided are the last to go.
 
-**While you're in Setup mode, this reads oddly on purpose.** Setup records no new pipeline runs, but it does record editorial activity — so **Recent runs** stands still, or sits empty on a site that has never left Setup, directly above a filling activity list. Nothing already recorded is removed. The card says so on screen for as long as Setup is on. It's expected, not a fault.
+**While you're in Setup mode, this reads oddly on purpose.** Setup records no new pipeline runs, but it does record editorial activity — so **Recent Runs** stands still, or sits empty on a site that has never left Setup, directly above a filling activity list. Nothing already recorded is removed. The card says so on screen for as long as Setup is on. It's expected, not a fault.
 
 ### Provider status cards
 
 At the very top of the Log, above the stat cards, a row of cards shows whether each pipeline provider is wired up:
 
-- **Content sources** — one card for each content source you've registered, shown by its name, indicating whether it's connected and receiving content.
+- **Content Sources** — one card for each content source you've registered, shown by its name, indicating whether it's connected and receiving content.
 - **Link Engines**, **SEO**, and **GEO** — the processing stages.
 
 Each card shows a status — **Ready**, **Off**, **Needs setup**, or **Not installed** — and a
 link that takes you straight to that provider's settings to finish wiring it up. Use it as a
 quick checklist: every card should read **Ready** before you rely on a recipe that uses that stage.
 
-The **GEO** card adds a one-click **Turn on** / **Turn off** button that enables or disables AI Search Discovery right from the card — no need to leave the page. When the LLMS Amplifier plugin is installed, the card also shows a button to switch which engine generates your `llms.txt` — see [Choosing a GEO engine](#choosing-a-geo-engine) below.
+The **GEO** card adds a one-click **Turn On** / **Turn Off** button that enables or disables AI Search Discovery right from the card — no need to leave the page. When the LLMS Amplifier plugin is installed, the card also shows a button to switch which engine generates your `llms.txt` — see [Choosing a GEO engine](#choosing-a-geo-engine) below.
 
 ### Recipes
 
@@ -66,7 +66,7 @@ Recipes define how your pipeline behaves:
 
 - The **default recipe** runs all available stages in sequence. It cannot be deleted.
 - **Custom recipes** let you configure stage order, enable or disable individual stages, adjust LinkCentral dial-in settings, set trigger conditions (post types, tags), and define policies (skip unchanged posts, stop or continue on error, dry-run mode).
-- Use the **Add recipe** button to open the recipe builder.
+- Use the **Add Recipe** button to open the recipe builder.
 
 ## Recipe Builder
 
@@ -116,7 +116,7 @@ The **Calendar** view gives you a month-at-a-glance look at your content: recent
 
 Open it from the quick-nav pills at the top of the Content Pipelines tab, alongside Log, Recipes, Review Portal, Page Bundles, and Content Sources.
 
-Reviewers reach the same calendar from two places of their own: the **Calendar** button inside an article's [Review Portal](review-and-publish-your-post.md#step-6-use-the-content-calendar), and a matching button on the [review queue](review-and-publish-your-post.md#your-review-queue) page — the page the **Open my review queue** button on **Log** opens, and the one every reviewer email links to. That queue button shows only for accounts allowed to use the calendar, and what a reviewer can move there follows the same permissions as anywhere else.
+Reviewers reach the same calendar from two places of their own: the **Calendar** button inside an article's [Review Portal](review-and-publish-your-post.md#step-6-use-the-content-calendar), and a matching button on the [review queue](review-and-publish-your-post.md#your-review-queue) page — the page the **Open My Review Queue** button on **Log** opens, and the one every reviewer email links to. That queue button shows only for accounts allowed to use the calendar, and what a reviewer can move there follows the same permissions as anywhere else.
 
 Each post appears as a chip with a colored bar on the left showing where it is in its life. A **color key** is shown on the calendar itself, above the grid, in the same order:
 
@@ -130,7 +130,7 @@ Each post appears as a chip with a colored bar on the left showing where it is i
 
 The **Slot held** row appears in the key only when [Reserve publishing slots](#reserving-slots-for-new-articles) is switched on — with it off, there is nothing on the calendar that color could describe.
 
-Drafts that don't have a publish date yet appear in the **Unscheduled drafts** list beside the grid, instead of on a specific day. On a narrower screen that list moves below the grid. An article holding a reserved publishing slot is the exception: it is drawn on the grid on the day it is holding, not in that list, because an article holding a date is not unscheduled.
+Drafts that don't have a publish date yet appear in the **Unscheduled Drafts** list beside the grid, instead of on a specific day. On a narrower screen that list moves below the grid. An article holding a reserved publishing slot is the exception: it is drawn on the grid on the day it is holding, not in that list, because an article holding a date is not unscheduled.
 
 ### Reviewing from the calendar
 
@@ -140,7 +140,7 @@ Select any post and its card opens with **Review Content** and **Review Appearan
 
 - **Pick a date and time** — select any post to open a picker and choose exactly when it goes live. This works on every device, including phones and tablets.
 - **Move a scheduled post** — drag its chip from one day to another. Dragging needs a mouse or trackpad; on a touchscreen, select the post instead.
-- **Schedule a draft** — drag a post from the **Unscheduled drafts** list onto a day to give it a publish date.
+- **Schedule a draft** — drag a post from the **Unscheduled Drafts** list onto a day to give it a publish date.
 - **Turn a held slot into a schedule** — drag an article that is holding a publishing slot onto a day. It keeps the time the slot reserved, so only the day moves. Selecting one instead opens its card with the held date filled in, labeled **Slot held**; there is no **Unschedule** button, because there is no schedule to cancel yet.
 
 ### On a phone or tablet
@@ -156,7 +156,7 @@ A few rules apply:
 - Published posts are read-only on the calendar — they can't be dragged or rescheduled.
 - A past date publishes immediately and keeps that date as the post's publish date. A time less than a minute away publishes now. Cadence warnings apply only to times at least a minute in the future.
 - Turning a held slot into a real schedule needs that same publish permission, and raises the same cadence warning as any other date you pick.
-- A slot whose moment has already gone by is never drawn on the grid — nothing will publish the article at that time any more, so it waits in **Unscheduled drafts** instead.
+- A slot whose moment has already gone by is never drawn on the grid — nothing will publish the article at that time any more, so it waits in **Unscheduled Drafts** instead.
 
 ### Showing all content
 
@@ -164,7 +164,7 @@ By default, the calendar shows only content your pipeline has touched — posts 
 
 ## Publishing cadence
 
-Describe how often your site publishes, and the [content calendar](review-and-publish-your-post.md#cadence-warnings) will warn anyone who schedules an article that breaks the rhythm. The settings live on the **Content Pipelines** tab, in the **Review Portal** settings view, in the **Publishing cadence** card. If you type a value outside the range a setting accepts, it is ignored and the previous value is kept.
+Describe how often your site publishes, and the [content calendar](review-and-publish-your-post.md#cadence-warnings) will warn anyone who schedules an article that breaks the rhythm. The settings live on the **Content Pipelines** tab, in the **Review Portal** settings view, in the **Publishing Cadence** card. If you type a value outside the range a setting accepts, it is ignored and the previous value is kept.
 
 | Setting | What it does |
 | --- | --- |
@@ -187,9 +187,9 @@ The cadence settings above only warn you when *you* pick a date. Turn on **Reser
 
 So if you publish Monday, Wednesday and Friday at 10:00 and five articles arrive on a Tuesday morning, they are handed five different dates rather than piling up on one afternoon.
 
-**What you will see as a reviewer.** The email letting you know an article is ready shows its **Publishing slot**, marked *held until you approve* — because nothing publishes on its own; the date is simply waiting for you. Open the article and the **Schedule** box is already ticked with that date filled in. Approve it and it goes out then.
+**What you will see as a reviewer.** The email letting you know an article is ready shows its **Publishing Slot**, marked *held until you approve* — because nothing publishes on its own; the date is simply waiting for you. Open the article and the **Schedule** box is already ticked with that date filled in. Approve it and it goes out then.
 
-**And you will see it on the calendar.** The article sits on the day it is holding, in violet with a dashed left edge — dashed because the date is provisional until somebody approves it — rather than in the **Unscheduled drafts** list. Select it to open its card with the held date already filled in, or drag it to a different day to turn the hold into a real schedule, keeping the time the slot reserved. A slot whose moment has already passed is not drawn at all; that article waits in **Unscheduled drafts**, and approving it publishes right away. A slot further ahead than the month you are looking at simply isn't on screen that month, exactly like a post scheduled for next month.
+**And you will see it on the calendar.** The article sits on the day it is holding, in violet with a dashed left edge — dashed because the date is provisional until somebody approves it — rather than in the **Unscheduled Drafts** list. Select it to open its card with the held date already filled in, or drag it to a different day to turn the hold into a real schedule, keeping the time the slot reserved. A slot whose moment has already passed is not drawn at all; that article waits in **Unscheduled Drafts**, and approving it publishes right away. A slot further ahead than the month you are looking at simply isn't on screen that month, exactly like a post scheduled for next month.
 
 You are never locked into it:
 
@@ -207,17 +207,17 @@ If your rhythm is so tight that no free moment can be found in the months ahead,
 
 ### Rescheduling a slot nobody reviewed in time
 
-A reserved slot can pass with the article still unreviewed. Nothing publishes late on its own — but left alone, the article would simply keep pointing at a moment that has already gone by. Turn on **Auto-defer stale drafts**, in the same **Publishing cadence** card, and SyteOps rolls a missed reservation forward for you: on an hourly check, any reservation whose moment has passed is moved to the next open slot that still fits your rhythm, so the article keeps a place on the calendar without anyone having to notice it slipped. This only does anything once **Reserve publishing slots** is also on — there is nothing to roll forward without a reservation to begin with.
+A reserved slot can pass with the article still unreviewed. Nothing publishes late on its own — but left alone, the article would simply keep pointing at a moment that has already gone by. Turn on **Auto-defer stale drafts**, in the same **Publishing Cadence** card, and SyteOps rolls a missed reservation forward for you: on an hourly check, any reservation whose moment has passed is moved to the next open slot that still fits your rhythm, so the article keeps a place on the calendar without anyone having to notice it slipped. This only does anything once **Reserve publishing slots** is also on — there is nothing to roll forward without a reservation to begin with.
 
 A few things worth knowing:
 
 - **It only ever moves reservations, never approves or publishes anything.** An article you or a colleague has already scheduled, or given your own publishing time (see [Setting a time without publishing yet](review-and-publish-your-post.md#setting-a-time-without-publishing-yet)), is left alone — auto-defer never overrides a time a person chose.
 - **Maximum automatic deferrals** (1–20, default 3) caps how many times a single article can be rolled forward this way. Once it hits that limit, SyteOps stops trying: the reservation is released, and the article goes back to being an ordinary draft with no publishing date — waiting for someone to give it a new one.
-- **Draft auto-rescheduled emails aren't sent on every roll-forward** — only when an article reaches that limit and is handed back to a person. Turn this on or off under **Email notifications** in the Review Portal settings (it's labeled **Auto-defer limit reached**, and is on by default); when it fires, the author and reviewers get an email explaining that the article missed its slot too many times and needs to be scheduled again by hand.
+- **Draft auto-rescheduled emails aren't sent on every roll-forward** — only when an article reaches that limit and is handed back to a person. Turn this on or off under **Email Notifications** in the Review Portal settings (it's labeled **Auto-defer limit reached**, and is on by default); when it fires, the author and reviewers get an email explaining that the article missed its slot too many times and needs to be scheduled again by hand.
 
 ## Remix presets
 
-Choose which [instruction chips](review-and-publish-your-post.md#formatting-and-links) the **Remix with AI** dialog offers a reviewer, in the **Content Pipelines** tab, in the **Review Portal** settings view, in the **Remix presets** card; a reviewer can always type a free-form instruction instead, and clearing every box hides the chip row entirely.
+Choose which [instruction chips](review-and-publish-your-post.md#formatting-and-links) the **Remix with AI** dialog offers a reviewer, in the **Content Pipelines** tab, in the **Review Portal** settings view, in the **Remix Presets** card; a reviewer can always type a free-form instruction instead, and clearing every box hides the chip row entirely.
 
 ## Content Sources
 
@@ -293,11 +293,11 @@ turn one off and the page goes straight back to how it looked before.
    - **HMAC or bearer** — accept either.
    - **None (no verification)** — accept requests with no signature, token, or secret at all. Choose this only for a sender that can't sign; the unguessable Ingest URL becomes the only thing protecting the source, so treat that URL like a password.
 3. *(Optional)* If the sending app supplies its own signing secret, expand the verification fields and paste it into **Verification secret** — leave it blank to have SyteOps generate one for you. You can also set a **custom signature header** here if the app signs with its own header name (for example, `X-Contentpen-Signature`). These fields are hidden when Auth mode is **None**.
-4. Click **Add source**.
+4. Click **Add Source**.
 
 What SyteOps shows next depends on how the secret was set:
 
-- **SyteOps generated the secret** — a highlighted box labeled **Save this secret now — it is shown only once** displays the **Ingest URL** and the **Webhook secret**. Copy the secret and store it somewhere safe (a password manager, or the sending app's settings). If you ever lose it, use **Rotate secret** on the source to generate a new one — the old secret stops working immediately.
+- **SyteOps generated the secret** — a highlighted box labeled **Save this secret now — it is shown only once** displays the **Ingest URL** and the **Webhook secret**. Copy the secret and store it somewhere safe (a password manager, or the sending app's settings). If you ever lose it, use **Rotate Secret** on the source to generate a new one — the old secret stops working immediately.
 - **You pasted your own secret, or chose None** — there's no secret to reveal (you already have it, or there isn't one), so the box shows just the **Ingest URL** and a **Done** button.
 
 ### Export and import a content source
@@ -332,9 +332,9 @@ You can copy the URL again at any time with **Copy URL** on the source card.
 Before content flows automatically, SyteOps needs to learn how the app's JSON maps onto editor fields (title, body, excerpt, and so on).
 
 1. Have the app send one article to the Ingest URL. SyteOps captures it and holds the source in a **pending** state — no draft is created yet. (You can also paste an example into the **Sample payload (JSON)** box on the source card.)
-2. Click **Learn from sample**. SyteOps proposes a **Field mapping**, filling each row's **Path** (a location inside the payload), an optional **Transform**, and a **Confidence** score. You can hand-write or adjust any row yourself.
-3. Click **Test with sample** to preview what each field would receive.
-4. When the mapping looks right, click **Approve mapping**.
+2. Click **Learn from Sample**. SyteOps proposes a **Field Mapping**, filling each row's **Path** (a location inside the payload), an optional **Transform**, and a **Confidence** score. You can hand-write or adjust any row yourself.
+3. Click **Test with Sample** to preview what each field would receive.
+4. When the mapping looks right, click **Approve Mapping**.
 
 If a source doesn't send a summary, you don't have to map one. When an article arrives without an
 excerpt, SyteOps writes a short summary of it and stores that as both the excerpt and the meta
@@ -360,8 +360,8 @@ The **Author** mapping row also has a **Default author** picker (the same list a
 
 If a source's field mapping stops matching what the sending app is actually delivering — for example, the app changes its JSON structure — SyteOps holds further deliveries rather than creating incomplete drafts from them, and (if the "Source held" email is switched on) alerts the site admin. Once you've fixed and re-approved the mapping, you don't have to wait for the app to send another article to confirm it worked:
 
-- **From the source card** — a **Reprocess last payload** button appears whenever SyteOps has a remembered payload for that source (see [Visual payload mapper](#visual-payload-mapper) below) and it isn't too large to replay. Click it to run that payload through the corrected mapping and create the draft right away.
-- **Right after approving a mapping** — clicking **Approve mapping** offers to reprocess the last captured payload immediately, so you can confirm the fix worked without leaving the page.
+- **From the source card** — a **Reprocess Last Payload** button appears whenever SyteOps has a remembered payload for that source (see [Visual payload mapper](#visual-payload-mapper) below) and it isn't too large to replay. Click it to run that payload through the corrected mapping and create the draft right away.
+- **Right after approving a mapping** — clicking **Approve Mapping** offers to reprocess the last captured payload immediately, so you can confirm the fix worked without leaving the page.
 - **From the Log** — a held row's **Reprocess** button (see [Log](#log) above) does the same thing from the run history.
 
 Each reprocessed draft is recorded in the run history as a **manual** trigger, separate from the automatic deliveries the source normally receives.
@@ -385,23 +385,23 @@ Every source has a sticky **Payload** panel on its card that shows a real payloa
 
 To map a field visually, use whichever is quicker:
 
-- **Dropdown (fastest):** click into the **Path** box for the field you want to map (in **Field mapping** or a **FlowMattic config variable** — see below). A dropdown of every path in the current payload appears right there — start typing to filter it, then click a row (or use the arrow keys and Enter) to fill it in.
+- **Dropdown (fastest):** click into the **Path** box for the field you want to map (in **Field Mapping** or a **FlowMattic config variable** — see below). A dropdown of every path in the current payload appears right there — start typing to filter it, then click a row (or use the arrow keys and Enter) to fill it in.
 - **Tree:** click into the **Path** box, then in the sticky **Payload** panel click through the tree to find the value you want and click it.
 
 Either way, SyteOps fills in the *location* of the value you picked, not the value itself. That means the mapping keeps working correctly on every future payload, even though the specific text you saw was only ever from one example — nothing is frozen to that one sample.
 
-**Clearing remembered payloads.** Each source's Payload panel has a **Clear** button that forgets just that source's last payload. To forget them all at once, use **Delete all captured payloads** at the top of the Content Sources page (it appears once at least one source has a remembered payload).
+**Clearing remembered payloads.** Each source's Payload panel has a **Clear** button that forgets just that source's last payload. To forget them all at once, use **Delete All Captured Payloads** at the top of the Content Sources page (it appears once at least one source has a remembered payload).
 
 ### Saving a source
 
-Each source card has one **Save source** button. It stays pinned to the bottom of the window while you scroll through the card, and one click saves everything on the card together: **Settings**, **Custom fields**, **FlowMattic config variables**, **Forward to workflow** and, where it is shown, **Modify images with AI**.
+Each source card has one **Save source** button. It stays pinned to the bottom of the window while you scroll through the card, and one click saves everything on the card together: **Settings**, **Custom Fields**, **FlowMattic Config Variables**, **Forward to Workflow** and, where it is shown, **Modify Images with AI**.
 
 The line next to the button tells you where you stand: **Unsaved changes** as soon as you edit anything, **Saving…** while the request is out, then **Saved**.
 
-- **Field mapping is separate.** Editing a path or a transform is not an unsaved change; **Approve mapping** applies it.
+- **Field mapping is separate.** Editing a path or a transform is not an unsaved change; **Approve Mapping** applies it.
 - **Nothing is half saved.** If the save is refused — for example, you switch **Auth mode** away from **None** without a verification secret — nothing on the card is stored. The line says why, and the fields to fix are outlined.
 - **Rows that cannot be saved are pointed out.** A custom field or variable whose key is not valid, or repeats another row, is not stored. Everything else is, the line says so, and those rows are outlined until you fix or remove them and save again.
-- **Leaving asks first.** With unsaved changes on any card, SyteOps asks before you close the page, and before a button that reloads it (**Enable**/**Disable**, **Delete**, **Approve mapping**, **Reprocess last payload**, **Clear**, and **I have saved it** after a new secret).
+- **Leaving asks first.** With unsaved changes on any card, SyteOps asks before you close the page, and before a button that reloads it (**Enable**/**Disable**, **Delete**, **Approve Mapping**, **Reprocess Last Payload**, **Clear**, and **I Have Saved It** after a new secret).
 - After a save that changes custom fields or stores a secret, the page reloads so the mapping table and the secret's status are current. The line still reads **Saved** when it comes back.
 
 ### Per-source settings
@@ -417,7 +417,7 @@ Expand **Settings** on a source card to control:
 | **Verification secret** | Paste a new secret to replace the current one (for example, when the sending app rotates its own key). Leave it blank to keep the existing secret — for security it's never shown here, only a **(configured)** or **(not set)** indicator. Ignored when Auth mode is **None**. |
 | **Inbound signature header** | Whether the sender signs with the standard `X-SyteOps-Signature` header or a custom header name of your choosing. |
 
-Use **Rotate secret** to have SyteOps generate a brand-new secret (and reveal it once), **Verification secret** to paste one the sender gave you, **Disable** to pause a source without deleting it, and **Delete** to remove it permanently.
+Use **Rotate Secret** to have SyteOps generate a brand-new secret (and reveal it once), **Verification secret** to paste one the sender gave you, **Disable** to pause a source without deleting it, and **Delete** to remove it permanently.
 
 ### Choose where drafts land
 
@@ -436,7 +436,7 @@ SyteOps creates the content type for you, and every draft from this source lands
 
 ### Add custom fields
 
-If a source's articles carry information beyond the standard title, body, and excerpt — a SKU, a price, a source URL — expand **Custom fields (post meta)** on its card and add one row per field:
+If a source's articles carry information beyond the standard title, body, and excerpt — a SKU, a price, a source URL — expand **Custom Fields (Post Meta)** on its card and add one row per field:
 
 | Column | What it does |
 |---|---|
@@ -444,15 +444,15 @@ If a source's articles carry information beyond the standard title, body, and ex
 | **Label** | The friendly name shown in the mapping table. |
 | **Type** | How the value is handled: Text, Text area, Number, Yes/No, URL, or Date. |
 
-Click **Add field** for each one you need, then **Save source**. Every field you define shows up as its own row in **Field mapping**, so you can point it at the right location in the incoming payload just like the built-in fields. Once mapped, the values are saved as custom fields (post meta) on the draft.
+Click **Add Field** for each one you need, then **Save source**. Every field you define shows up as its own row in **Field Mapping**, so you can point it at the right location in the incoming payload just like the built-in fields. Once mapped, the values are saved as custom fields (post meta) on the draft.
 
 ### FlowMattic config variables
 
-Expand **FlowMattic config variables** on a source's card to define named values that automations can read for that specific source — a brand name, a campaign id, a routing tag, or anything else your workflows need.
+Expand **FlowMattic Config Variables** on a source's card to define named values that automations can read for that specific source — a brand name, a campaign id, a routing tag, or anything else your workflows need.
 
 1. Enter a **Key** (lowercase letters, numbers, and underscores) and a **Value**.
 2. SyteOps shows the resulting **FlowMattic variable** name next to each entry — copy that exact name to reference it in your FlowMattic workflows.
-3. Click **Add variable** for each one you need, then **Save source**.
+3. Click **Add Variable** for each one you need, then **Save source**.
 
 Because each source's variables are named after that source, two sources can use the same key (for example, both defining a `brand` value) without colliding.
 
@@ -463,11 +463,11 @@ Each FlowMattic config variable row has a **Source** setting, so its value can e
 - **Static** — a value you type once, same as above. Good for things that never change, like a brand name or a routing tag.
 - **From payload** — instead of typing a value, use the payload picker (the same clickable tree described in [Visual payload mapper](#visual-payload-mapper)) to choose where in each incoming article the value should come from. SyteOps resolves it fresh for every article as it arrives, so something like a campaign id or a source URL that's different on every article stays accurate automatically — no manual updates needed.
 
-**From payload** variables are only useful once they're actually sent somewhere, so they travel along with each mapped article to your **Forward to workflow** webhook (see below) — one resolved value per article, per variable. Because of that, **From payload** requires **Forward to workflow** to be turned on for the source. A **Static** variable doesn't have that requirement — it works whether or not forwarding is enabled.
+**From payload** variables are only useful once they're actually sent somewhere, so they travel along with each mapped article to your **Forward to Workflow** webhook (see below) — one resolved value per article, per variable. Because of that, **From payload** requires **Forward to Workflow** to be turned on for the source. A **Static** variable doesn't have that requirement — it works whether or not forwarding is enabled.
 
 ### Forward to a workflow
 
-Expand **Forward to workflow** on a source's card to also send each mapped article to a FlowMattic workflow webhook, in addition to creating the Review Portal draft.
+Expand **Forward to Workflow** on a source's card to also send each mapped article to a FlowMattic workflow webhook, in addition to creating the Review Portal draft.
 
 1. Turn on **Enable forwarding**.
 2. Enter the **Workflow webhook URL** from FlowMattic.
@@ -480,7 +480,7 @@ Forwarding is optional and never gets in the way: SyteOps always creates the Rev
 
 Blog and archive cards force pictures into a fixed shape and still download the full-size file. **Listing image** crops a card-sized copy so those cards do not stretch or clip the original. Article pages keep the original.
 
-You will find it on the **Content Pipelines** tab, under **Images → Article images → Listing image**. The model that repairs a watermark is chosen under **AI Models → Image generation**.
+You will find it on the **Content Pipelines** tab, under **Images → Article Images → Listing image**. The model that repairs a watermark is chosen under **AI Models → Image Generation**.
 
 ### Setting it up
 
@@ -500,11 +500,11 @@ shows. Pictures inside the article body never appear on a card, so cropping them
 with the watermark repair on it costs a picture request each. Turn this off if you also choose the
 listing size by hand for images inside articles.
 
-It applies wherever SyteOps works out a post's pictures for you: **Reprocess images** in the review
-portal, **Rebuild selected posts**, and **Rebuild listing copies**. It does not override a file you
+It applies wherever SyteOps works out a post's pictures for you: **Reprocess Images** in the review
+portal, **Rebuild Copies for Chosen Posts**, and **Rebuild Listing Copies**. It does not override a file you
 pick by name in the media library — that is you asking for that exact picture.
 
-Deleting is never narrowed. **Delete listing copies** and **Delete selected posts** still reach every
+Deleting is never narrowed. **Delete Listing Copies** and **Delete Copies for Chosen Posts** still reach every
 copy a post has, including ones made before you switched this on. Otherwise those files would have
 nothing left that could remove them.
 
@@ -528,14 +528,14 @@ correct:
 
 Swapping a picture **inside the article body** is the one case that waits. The replacement is
 cropped to the card size by WordPress straight away, but its watermark is only removed the next time
-that picture is rebuilt — with **Rebuild selected posts**, or with this setting switched off. Body
+that picture is rebuilt — with **Rebuild Copies for Chosen Posts**, or with this setting switched off. Body
 pictures are not what a card shows, so there is usually nothing to do.
 
 The trade is that changing the card size, the crop, or the repair settings no longer fixes existing
 pictures by itself. SyteOps tells you when that has happened: save a change that affects how copies
 are cropped or repaired, and a note appears under the buttons saying how many copies were made with
-your previous settings, with **Rebuild listing copies** beside it. You can also rebuild a handful of
-articles instead with **Rebuild selected posts**.
+your previous settings, with **Rebuild Listing Copies** beside it. You can also rebuild a handful of
+articles instead with **Rebuild Copies for Chosen Posts**.
 
 The note only appears when a change actually reached the pictures. Saving the panel after editing
 something else — including the two settings on this page, which decide *which* pictures get a copy
@@ -561,12 +561,12 @@ missing.
 2. Choose **Where the watermark sits** — which corner of the picture carries it.
 3. Set the **Area to repair**. Leave a little room around the watermark — the default allows for
    this, and a box sized tightly to the logo tends to leave its top edge behind.
-4. If more than one image API is connected in SyteHero, choose **Image API** under **Image generation**. With only one connected,
+4. If more than one image API is connected in SyteHero, choose **Image API** under **Image Generation**. With only one connected,
    that row stays hidden. API keys stay in SyteHero either way — SyteOps does not store them.
-5. Choose a **Repair model** under **Image generation**. The list is only the models that repaint a marked area and leave every
+5. Choose a **Repair model** under **Image Generation**. The list is only the models that repaint a marked area and leave every
    pixel outside it untouched. Models that redraw the whole picture are not offered. A cost line
    under the list names the per-picture estimate when SyteHero can provide one.
-6. **Seed** appears only when the chosen model supports it under **Image generation**. `0` lets the model pick at random; any
+6. **Seed** appears only when the chosen model supports it under **Image Generation**. `0` lets the model pick at random; any
    other number makes the same repair repeatable.
 7. Save, then look at a few cards.
 
@@ -588,8 +588,8 @@ Media Library has a **Listing copy** column showing the same thing after you clo
   picture in a format that cannot be repaired. The message says which.
 
 **Repair anyway.** When the safety check was what stopped it — and only then — a **Repair anyway**
-link appears beside that picture in the Media Library. It runs the repair once more and uses whatever
-comes back without checking it. That is another image request, and the check exists because a bad
+link appears beside that picture in the Media Library. It asks you to confirm, then runs the repair once
+more and uses whatever comes back without checking it. That is another image request, and the check exists because a bad
 result reaches every visitor, so look at the card afterwards. The permission is spent on that one
 repair: the check is back on for the next.
 
@@ -677,7 +677,7 @@ means it will not try again on its own.
 
 **Reprocess** is how you ask it to. It forgets the previous failed attempt and starts over, keeping the current cropped copy on cards until the new one is ready.
 
-- **In the Review Portal**, the **Reprocess images** button beside the publish bar does this for the article's featured image — and, if you switched **Featured images only** off, every picture it imported as well.
+- **In the Review Portal**, the **Reprocess Images** button beside the publish bar does this for the article's featured image — and, if you switched **Featured images only** off, every picture it imported as well.
 - **In your media library**, each picture has a **Reprocess listing image** link in its row, and you can select several and use **Reprocess listing image** from the bulk actions menu.
 
 A progress window shows a spinner and one picture at a time while that image rebuilds. Reload the listing page when it finishes so cached copies update. If you close the window before every picture is done, remaining work continues in the background. With **Only rebuild existing pictures when I ask** turned off, unattended archive visits also prepare listing copies in the background the first time a page asks for them.
@@ -703,7 +703,7 @@ written into your theme's own files.
 
 ### Renaming the picture
 
-Under each picture the report says it can handle, there is an **Execute rename** button with a tick
+Under each picture the report says it can handle, there is an **Execute Rename** button with a tick
 box beside it. Nothing happens until you tick the box: the button on its own does nothing, and so
 does a link anyone sends you.
 
@@ -725,10 +725,10 @@ You can rename up to ten pictures in one go, and only administrators can do it.
 ### Existing pictures
 
 With **Only rebuild existing pictures when I ask** on — the default — pictures already in your media
-library are left alone until you ask for them, with **Rebuild listing copies** or **Rebuild selected
+library are left alone until you ask for them, with **Rebuild Listing Copies** or **Rebuild selected
 posts**. Cards that have no copy yet show your theme's usual image in the meantime.
 
-**Rebuild listing copies** covers pictures that have no copy yet as well as ones that do, so it is
+**Rebuild Listing Copies** covers pictures that have no copy yet as well as ones that do, so it is
 how you get started on a library that predates the feature — and how you get copies back after
 deleting them.
 
@@ -751,20 +751,20 @@ With **Remove a watermark** on, the cropped copy is prepared in the background t
 
 On **Content Pipelines → Images**, the listing-image block has two site-wide actions (SyteOps administrators only):
 
-- **Delete listing copies** removes every listing-size file. Cards go back to the original photo (logo included). Article pages are unchanged — they never used this copy.
-- **Rebuild listing copies** makes new card-sized files from the original using the settings currently on that card. If **Remove a watermark** is still on, confirm first: this bills the image-AI repair again for each picture. If it is off, you get a plain crop and the logo is kept.
+- **Delete Listing Copies** removes every listing-size file. Cards go back to the original photo (logo included). Article pages are unchanged — they never used this copy.
+- **Rebuild Listing Copies** makes new card-sized files from the original using the settings currently on that card. If **Remove a watermark** is still on, confirm first: this bills the image-AI repair again for each picture. If it is off, you get a plain crop and the logo is kept.
 
 A progress window shows one picture at a time, the same way **Reprocess** does in the media library. After either action, reload the listing to see the new copies. Each rebuild is saved under its own filename, so browsers and CDNs pick it up on their own — there is nothing to purge.
 
-If you turn **Remove a watermark** off and save while listing copies still exist, the card offers **Delete listing copies** with the count so you do not have to hunt for the buttons. Saving never deletes files on its own.
+If you turn **Remove a watermark** off and save while listing copies still exist, the card offers **Delete Listing Copies** with the count so you do not have to hunt for the buttons. Saving never deletes files on its own.
 
 ### Delete or rebuild only the posts you pick
 
-Most of the time only one or two cards look wrong, and acting on the whole library to fix them is heavy-handed — and, for a rebuild with **Remove a watermark** on, expensive. **Delete selected posts** and **Rebuild selected posts** on the same card each open a list of your posts so you can choose.
+Most of the time only one or two cards look wrong, and acting on the whole library to fix them is heavy-handed — and, for a rebuild with **Remove a watermark** on, expensive. **Delete Copies for Chosen Posts** and **Rebuild Copies for Chosen Posts** on the same card each open a list of your posts so you can choose.
 
 Each row shows the date, the title, and how many card pictures that post has alongside how many already have a rebuilt copy. Drafts and scheduled posts are listed too, so you can fix a card before the article goes out.
 
-- Type in the search box to narrow the list by title, and use **Load more** to go further back.
+- Type in the search box to narrow the list by title, and use **Load More** to go further back.
 - Ticks are remembered while you search, so you can gather posts from several searches before starting.
 - The line above the buttons keeps a running count of what you have selected.
 - Each button confirms with the exact number before anything happens.
@@ -777,9 +777,9 @@ Because the two act on different pictures, the list itself differs: a post whose
 inside the article body has nothing to rebuild, so it is offered when you are deleting and not when
 you are rebuilding.
 
-**Rebuild selected posts** remakes those pictures from the original using the settings on the card, then shows the same progress window as the site-wide rebuild. A post marked **no copy yet** has none — often because an earlier rebuild failed — and picking it is how you get SyteOps to try again. There is a limit of 50 pictures per rebuild; past that, **Rebuild selected** switches off until you deselect some posts.
+**Rebuild Copies for Chosen Posts** remakes those pictures from the original using the settings on the card, then shows the same progress window as the site-wide rebuild. A post marked **no copy yet** has none — often because an earlier rebuild failed — and picking it is how you get SyteOps to try again. There is a limit of 50 pictures per rebuild; past that, **Rebuild Selected** switches off until you deselect some posts.
 
-**Delete selected posts** removes those posts' listing copies so their cards go back to the original photo, logo included. It is quick and there is no 50-picture limit — so putting a season of articles back the way they were does not mean deleting every copy on the site. Here a post marked **no copy yet** has nothing to remove, so its row is grayed out and cannot be ticked, and the running count is of copies to delete rather than pictures. The count in the confirmation is the number of copies that will actually go.
+**Delete Copies for Chosen Posts** removes those posts' listing copies so their cards go back to the original photo, logo included. It is quick and there is no 50-picture limit — so putting a season of articles back the way they were does not mean deleting every copy on the site. Here a post marked **no copy yet** has nothing to remove, so its row is grayed out and cannot be ticked, and the running count is of copies to delete rather than pictures. The count in the confirmation is the number of copies that will actually go.
 
 With **Only rebuild existing pictures when I ask** on — the default — deleting is free and it sticks: no visit to your blog or archive pages remakes those copies. (Setting an article's featured image again still prepares that one picture, as it always does for new articles.) If you have turned that setting off, SyteOps prepares a fresh copy the next time someone views those cards, and while **Remove a watermark** is also on, preparing each of those copies is a paid call. The confirmation tells you which of the three situations you are in before anything is deleted, so read it if you are not sure.
 
@@ -787,8 +787,8 @@ With **Only rebuild existing pictures when I ask** on — the default — deleti
 
 Switching **Crop a copy for listings** off stops SyteOps preparing any more copies, but it does not remove the ones already made — and your theme may still be set to ask for that size. WordPress will keep handing cards the copy it already has, while pictures added from then on have none and fall back to a larger file. The result is a mix of sizes across your cards.
 
-**Delete listing copies** is the immediate revert: cards request the original (or your theme's other size) as soon as those files are gone. Then change your theme's blog card back to whichever image size it used before if you do not want it asking for the listing size again.
+**Delete Listing Copies** is the immediate revert: cards request the original (or your theme's other size) as soon as those files are gone. Then change your theme's blog card back to whichever image size it used before if you do not want it asking for the listing size again.
 
-Order matters. Deleting copies while **Crop a copy for listings** is still on is temporary — SyteOps prepares a fresh copy the next time a visitor loads a page asking for that size, and with **Remove a watermark** on that fresh copy is a paid call. Switch the setting off first, then delete, and the copies stay gone at no cost. The same applies to **Delete selected posts**.
+Order matters. Deleting copies while **Crop a copy for listings** is still on is temporary — SyteOps prepares a fresh copy the next time a visitor loads a page asking for that size, and with **Remove a watermark** on that fresh copy is a paid call. Switch the setting off first, then delete, and the copies stay gone at no cost. The same applies to **Delete Copies for Chosen Posts**.
 
 Turning off **Use the listing size on blog and archive cards** only stops automatic substitution. If the theme itself is saved as the listing size, cards still request the remixed file until you delete those copies or change the theme setting.

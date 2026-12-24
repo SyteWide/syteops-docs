@@ -54,8 +54,8 @@ Turning the toggle **off** does **not** re-block the four public endpoints, so t
 
 1. Install and activate SyteHero.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **SyteHero** in the **Analytics & SEO** category.
-4. Toggle it **ON** and click **Save Changes**.
+3. Find **SyteHero** in the **SEO & Analytics** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 ## Verify it works
 

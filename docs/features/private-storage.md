@@ -55,7 +55,7 @@ deletes the file again straight away. The result is one of:
 | **Unknown** | The check could not complete — for example the request failed, or the server answered in a way SyteOps cannot interpret. |
 
 The check runs once a day, whenever you open the card and the last answer has gone stale, and
-whenever you press **Check now**. If the answer is *Reachable from the web*, SyteOps also shows a
+whenever you press **Check Now**. If the answer is *Reachable from the web*, SyteOps also shows a
 dismissible warning across the admin until you deal with it.
 
 ### If the check says "Reachable from the web"
@@ -108,8 +108,8 @@ sharing the original's folder, as it did before.
 
 | Choice | What it does |
 | --- | --- |
-| **This is this site's folder** | After you confirm, the folder is treated as yours from now on. SyteOps writes your installation's marker into it. No files move. Another site that uses the same folder is warned, and uninstalling this site (or deleting it from a network) may remove the folder. It is refused for a link or a protected location, and when the folder is not the one the site is using. |
-| **Stop using it** | After you confirm, your site gets a new, empty private storage folder of its own, with the protective files and your marker. It is created beside the old one, or next to the WordPress folder, but only in a place outside the web root; if there is none, nothing is created and nothing changes. **Nothing is copied or moved**: files already in the old folder stay there, and links to them stop working until an administrator moves them by hand. If anything fails, nothing changes. |
+| **This Is This Site's Folder** | After you confirm, the folder is treated as yours from now on. SyteOps writes your installation's marker into it. No files move. Another site that uses the same folder is warned, and uninstalling this site (or deleting it from a network) may remove the folder. It is refused for a link or a protected location, and when the folder is not the one the site is using. |
+| **Stop Using It** | After you confirm, your site gets a new, empty private storage folder of its own, with the protective files and your marker. It is created beside the old one, or next to the WordPress folder, but only in a place outside the web root; if there is none, nothing is created and nothing changes. **Nothing is copied or moved**: files already in the old folder stay there, and links to them stop working until an administrator moves them by hand. If anything fails, nothing changes. |
 
 On a network, the standard `wp-content` folder is shared by every site, while a relocated folder belongs to one site. Both choices are
 available only to a network administrator, and a site administrator sees no notice. A folder that belongs to another site of the same
@@ -132,7 +132,7 @@ folder — a cookie banner that keeps a daily proof-of-consent record, an export
 output behind, a form plugin that stores what people attached. Those folders are public, and the
 files sit there until somebody notices.
 
-**Protected upload folders** is a list of folders under `wp-content/uploads` that SyteOps empties into
+**Protected Upload Folders** is a list of folders under `wp-content/uploads` that SyteOps empties into
 private storage for you, on a schedule. For each folder on the list, every sweep:
 
 1. Writes the two protective files into the source folder, so anything that lands there next is
@@ -150,10 +150,10 @@ followed, and the protective files, hidden files and symbolic links are skipped.
 
 ### Setting it up
 
-On **SyteOps → Systems / API → Private Storage**, add one folder per row, written as a path relative
+On **SyteOps → Site Health → Private Storage**, add one folder per row, written as a path relative
 to the uploads folder — `wpfp/consents`, for example. Paths are lowercase, up to four levels deep, and
 you can list up to twenty. Choose how often the sweep runs (every 1, 5 or 15 minutes) and save the
-tab. **Sweep now** runs it immediately, and the line above the button reports the last run:
+tab. **Sweep Now** runs it immediately, and the line above the button reports the last run:
 how long ago it was, how many files moved, how many duplicates were removed and how many errors
 there were.
 
@@ -181,7 +181,7 @@ sweep somewhere else on the server.
 
 ## Finding the card
 
-Go to **SyteOps → Systems / API** and look for **Private Storage**. It shows the folder's path, which
+Go to **SyteOps → Site Health** and look for **Private Storage**. It shows the folder's path, which
 mode it is in, the last web-check result and when it ran, and — where it applies — the reason the
 folder could not move.
 

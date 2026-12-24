@@ -8,6 +8,432 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.0.000
+
+- Version 2.0: SyteOps now updates only from the official release channel. The GitHub update source is removed.
+
+## v1.8.065
+
+- Added: the Manage API can list, edit and delete Review Portal page bundles; edits and deletes need confirmation and send no email.
+
+## v1.8.064
+
+- Fixed: the visitor check no longer reports missing Elementor styles, or emails about it, on pages where LiteSpeed combines the CSS.
+
+## v1.8.063
+
+- Added: the visitor check now emails the site admin when it confirms a problem (on by default).
+- Fixed: the Variable Sets table shows the true item count, pages past 10 tabs, and its links no longer look like boxes.
+- Added: a lead now lists the summary of every call on it, newest first, with the date and whether it was incoming or outgoing. Needs contact details in **Full** and RingTonic's call summary switched on.
+- Changed: Site Health says when the private storage folder has no web address.
+- Changed: a call that has a RingTonic summary now goes to the AI deal summary as that summary alone, without its transcript and without being condensed again.
+- Changed: the Tags filter on Tabs and Variable Sets is now a small dropdown beside Status, and Delete Selected Tags shows only when a tag is picked.
+
+## v1.8.062
+
+- Added: Blocked IPs now show who sent the form and what they typed, following your contact details setting. Notes you type are kept when an address is blocked again.
+- Changed: menus, tabs, headings, buttons and column headers in wp-admin, the Review Portal and My Portal are now in title case, for example Site Health.
+
+## v1.8.061
+
+- Changed: Keys and tokens on Leads Settings is now a card like the others, above Save settings.
+- Fixed: the white box behind pinned Save buttons is gone. Only the button and any unsaved-changes note stay over the page.
+- Changed: every other colored card header is now a lighter shade of your brand color.
+- Fixed: the corners of collapsed and open card headers are clean.
+
+## v1.8.060
+
+### Where things moved
+
+- Changed: the Users settings tab is gone and its old address opens Roles & Users. People, Export, Import and Swap Users are managed there, each person's card has a new User IDs tab, and the Admin tab's User Limits card is now Max users there.
+- Changed: the General tab is now Site, in five cards: Business profile, Branding, Email sending, Links and Environment. The email look settings are under Branding in Advanced email look, and a closed Overrides list shows the logo, colors and Reply-To each surface uses.
+- Changed: a new Site health tab holds page cache, private storage and protected folders, storage paths, integration compatibility alerts and blocked IPs, all moved from Systems/API. Old links open the new tab, and older backups still restore these settings.
+- Changed: a new Variables tab holds every variable set: the Tabs and Variable Sets list (was on Admin), the System set (was on Systems/API), the CRM set (was on CRM) and your own sets, which are now buttons there instead of tabs. Stored values did not change.
+- Changed: the Admin tab is now seven cards: Access, Licensing & Updates, Modules, Features, Advanced, Uninstall and Danger Zone. The Server Mode switch is in Advanced. The White Label tile on Integrations shows both names and links to Admin > Access to edit them.
+- Changed: Content Pipelines is a screen of its own, without the settings tab bar or a page-wide Save button. Its address did not change.
+- Changed: choosing the Headless page builder now takes two saves: turn on This is a headless install on Systems/API and save, then pick the builder on Site health.
+- Changed: daily screens come first. Clicking SyteOps in the admin menu opens Leads, or without Leads the first screen you can open. The sidebar and tab bar read Leads, Content Pipelines, Site, Integrations, Systems/API, Variables, CRM, Site health, Admin, Backup.
+
+### Administrators who are not SyteOps Admins
+
+These matter only while Roles & Users is shown to other administrators.
+
+- Changed: on Roles & Users, an administrator who is not a SyteOps Admin can no longer change a locked person's roles, or delete a custom role that a locked person holds.
+- Changed: a custom role such an administrator creates starts with every aggregator off.
+- Changed: Lock/Unlock, Delete, Export, Import, Swap Users, Max users, User IDs and role aggregators show grayed to them, and the site refuses these changes even if the request is sent by hand.
+
+### Contact details and saved keys
+
+- Changed: the admin lead lists now follow the current contact details setting, as the lead page does: Dashboard, New leads, Suggested spam, Same person, Deleted leads and Add lead's duplicates. A lead saved under Full shows masked under Masked and hidden under Off.
+- Changed: under Masked or Off, wp-admin no longer shows the AI call summary. The lead page's RingTonic card shows only what the team portal shows, and landing and referrer addresses lose everything after the question mark except campaign tags and ad-click ids.
+- Changed: saved data and CSV exports are not masked by this, and lead search still matches the full saved values.
+- Changed: the saved GitHub token, management server secret and FlowMattic license are no longer shown, copied or written into admin pages. Each field starts blank, Show reveals only what you type, and leaving it blank keeps the saved value.
+- Changed: the product license key and the management server Connection ID show only their last four characters. A blank license key field activates with the saved key.
+
+### New settings and information
+
+- Added: a Default Reply-To Address under Site > Email sending, used by any email whose feature has no Reply-To of its own. Blank, the default, keeps replies going to the sending address.
+- Added: the store license products table shows the result of the last daily health check and when it ran.
+- Changed: the AI provider list in Leads Settings starts with Use site default and names the provider it uses today.
+- Changed: while Leads is active, the editorial links parameter is edited in Leads Settings only, and Content Pipelines shows it read-only.
+
+### Fixes
+
+- Fixed: saving the Site tab no longer stores a default color in a color you left empty, which recolored emails. If an earlier save stored one, press Clear beside that color and save.
+- Fixed: a person's card can now turn off a role that was saved under a short user number, and no longer adds that person to the role twice.
+- Fixed: on phones, a person's name and Lock button stay inside the card header.
+- Fixed: the management server issuer fields follow your saved choice to hide them.
+
+## v1.8.059
+
+### Leads
+
+- Changed: a lead's page starts with the name, reference and date, then contact details, Status and Deal value controls. The integrity check, event timeline and proof link sit in a closed Proof section.
+- Changed: the Dashboard shows the lead list first. Add lead is folded, each row has one Actions menu, the date sits beside the name, and both CSV exports are under one Export CSV menu. The list fits a 1440px screen without sideways scrolling.
+- Changed: the four Dashboard stat tiles are now one line (leads in 30 days and leads waiting at New). Total, Last 7 days and Events are gone.
+- Added: phone numbers and email addresses are call and email links on the lead page, the lead list and New leads while contact details are stored in Full.
+- Changed: the lead page follows the contact details setting. Masked shows masked values with no links, and Off shows none.
+- Changed: Status and Deal value show Saved, or why not, beside the field instead of a pop-up. New leads says how each lead came in, goal names are easier to read, and Send to webhook shows only when a webhook address is set.
+- Changed: making a new proof link, a new ingest token or sending a lead to the webhook now asks first. The token and secret buttons are under Keys and tokens, and Send test email is in Email reports.
+- Changed: Leads Settings cards fold, and your browser remembers which are open. Save stays at the bottom of the window, unsaved changes are marked, and the page asks before you leave with them.
+- Changed: every on/off setting in Leads Settings is a switch, help text is shorter, Jump to lists every card by topic, the test settings share one Testing card, and the Blocked IPs card is now a link.
+
+### Settings and navigation
+
+- Added: the settings screens ask before unsaved changes are lost, and the Save button names the tab it saves.
+- Changed: the sidebar and tab bar list the same screens in the same order under the same names. An On this page row lists each tab's cards, and second-level tabs look like pills.
+- Changed: empty add-on tabs, the Banners tab (the Banners menu stays) and cards that only pointed somewhere else are gone. Quick actions show only on Systems/API.
+- Changed: Integrations lists installed ones first, in six categories, with a Settings link on each card.
+- Changed: the management server card has one Save Connection button. A blank secret keeps the stored one.
+- Changed: Server Mode is in a closed Advanced section under Licensing, the uninstall choice has its own card, Unregister hides while nothing is registered, and Resync is on the Admin tab only.
+- Changed: a deactivated site sees the reactivation form first, and the deactivate dialog says where to undo Don't ask again.
+- Added: a confirmation before Block All REST API turns on, before an allowed REST entry is removed, and before license gateways are disabled or their passwords cleared. Deleting a variable tab now says its FlowMattic variables are deleted too.
+
+### Content Pipelines
+
+- Changed: the view pills are in four groups (Activity, Content, Media, Settings). Social sharing and indexing requests are in a Share menu card, and the My Portal options are in a My Portal card. Stored settings did not change.
+- Changed: the listing image buttons now read Delete copies for chosen posts and Rebuild copies for chosen posts. The branding override switch says it also applies to emails.
+- Changed: with no site default AI provider, AI models shows one line asking you to set it instead of a row for every feature.
+- Added: Re-run, Resend review email and Delete bundle ask first, and so does canceling a scheduled social post.
+- Fixed: Repair anyway in the Media Library now runs the repair and accepts the result, after asking. Before, it behaved like Reprocess.
+- Fixed: a failed social send or schedule says why. A coverage run reports its result even from another view, and the page warns before you leave mid-run.
+
+### Portals
+
+- Fixed: the callbacks card and the review side cards no longer jump into place as a page loads. LiteSpeed page optimization is off on portal addresses.
+- Changed: cards on My Portal and the review pages share the same corners, side accent and spacing. Title colors did not change.
+
+### Fixes
+
+- Fixed: the proof pages no longer say Integrity verified when there are no events, their times are in site time, and the proof link has a Copy button. With contact details not stored in Full, the public page keeps only campaign tags and ad-click ids in page addresses.
+- Fixed: the callback expiry switch shows as off and disabled while nobody gets the weekly list. The Kitchen card says when to save before testing and when the rest of the page is not saved.
+- Fixed: the IP blocking setup page counts one set-up layer as ready, and administrators who cannot change it see whom to ask instead of an error.
+- Fixed: the license offer shows again on a new install, store license products can no longer be duplicated by editing them, and several screens now use your white-label plugin name.
+
+## v1.8.058
+
+- Changed: the admin screens now share the look of the Users tab: colored title bars on cards, field labels beside fields (above them on narrow screens), and matching tabs and tables. Saved settings did not change.
+- Fixed: "+ Add Variable" on variable sets no longer reports a blank suffix when one was typed.
+
+## v1.8.057
+
+- Added: a switch, Skip weekends for the no-calls alert (`call_alert_quiet_weekends`, off by default). When it is on, Saturday and Sunday do not count toward the hours without a call, the alert is not emailed on a weekend, and its email counts weekdays. Leads, Settings, Call emails card.
+
+## v1.8.056
+
+- Changed: the New leads card is easier to read. The landing page shows without its long tracking tail (the whole address on hover), the message label has its own line, and How received shows only when it adds something.
+
+## v1.8.055
+
+- Fixed: a privacy export or erase typed as a masked address (such as j***@example.com) no longer reaches the leads stored with that mask. When an erase removes only a lead's messages, the result says the lead was kept and how to check and delete it by hand.
+
+## v1.8.054
+
+- Added: Leads show a "New message" badge; the latest message shows on the New leads tab, in the team portal's New Leads and Callbacks lead view, and in new-lead emails. The CSV export has a new last column, messages.
+
+## v1.8.053
+
+- Added: Leads keep every form comment, voicemail transcript and Add-lead note on the lead, shown in a Messages card on the lead, when contact details are stored in Full. New switch `lead_messages_enabled` (on by default). Privacy export, erase and retention cover the messages.
+
+## v1.8.052
+
+- Fixed: RingTonic's website script starts for an EU, EEA, UK or unplaced visitor only after they accept analytics consent, not on a default or an information-only banner.
+
+## v1.8.051
+
+- Added: Leads can load RingTonic's website script (number swap and form capture) after your consent rules allow it, off by default, from the RingTonic card or a connected tool.
+- Added: the RingTonic contact push can send the Google Analytics client and session ids, once you name a RingTonic field for each.
+
+## v1.8.050
+
+- Added: the Fill form fields from first touch card warns when a hidden field has a `{get.*}` campaign default, which a page cache can leave empty or fill with another visitor's tags. Its help text no longer suggests keeping one.
+
+## v1.8.049
+
+- Fixed: the Review Several words are sent only to a page that offers the button, not to people who see masked details.
+
+## v1.8.048
+
+- Added: a caller marked spam shows again under Likely Spam when they choose a menu option or leave a message, with Not Spam and Keep as Spam.
+- Fixed: a held-back spam caller's voicemail that arrived without a number could still make a lead.
+
+## v1.8.047
+
+- Added: Review Several on the Callbacks Likely Spam group, to mark many callers spam or not spam at once.
+- Fixed: a claimed caller no longer drops out of Likely Spam.
+
+## v1.8.046
+
+- Changed: every phone number field on the Leads settings screen reads 1 (AAA) EEE-NNNN once saved, and the card title is now "RingTonic: Callbacks". Stored numbers do not change. Changed: Suggested spam shows each lead's name (when known) and number.
+
+## v1.8.045
+
+- Added: "Catch Never-Rang Calls" can be set to On. A hang-up in the phone menu is then kept out of lead counts, lead emails, Kitchen and webhooks until something shows it is real. The people in Who Sees Never-Rang Calls still see it, and nothing is deleted. Off by default. Phone-menu lines only.
+- Added: held calls show a "Held" chip in Suggested spam, and lead statistics and the daily spam note count them
+
+## v1.8.044
+
+- Changed: the Call emails settings say "Who Sees Never-Rang Calls" and "Send No Email About Never-Rang Calls"; no setting or behavior changes
+- Changed: the callback number given to leads is saved as 1 (AAA) EEE-NNNN
+- Changed: the call-back number in the public form's message now also shows as 1 (AAA) EEE-NNNN
+
+## v1.8.043
+
+- Added: the Suggested spam tab now shows a count of the suggestions waiting, like the New leads tab
+- Added: a "Tell No One About Never-Rang Calls" option sends no email about a call that never rang anyone. Who can see those callers does not change. Off by default
+- Added: a "Catch Never-Rang Calls" setting with a Shadow mode records which never-rang calls a later catch stage would hold back, and reports the counts in the daily note. Nothing is held or hidden. Off by default
+
+## v1.8.042
+
+- Fixed: the Website source of calls picker now shows the name of a phone line you saved on Call emails, even before a call has come in on it
+- Fixed: on the Manual leads lists, the None row now lines up with the rows below it
+
+## v1.8.041
+
+- Changed: a lead hidden from you by the never-rang rule is now also left out of the Leads screen, its counts and CSV, the generic lead screens, Kitchen cards and the API's change, spam and stats reads; its lead emails go only to people on the never-rang list, including while its call has not yet said whether it rang.
+- Changed: the generic WordPress lead screens now need the manage_options capability, and Tools > Export no longer includes leads.
+- Added: a notice on the Leads screen when some calls are shown only to the people on the never-rang list.
+- Changed: while the never-rang list is set, a call lead's email now waits until its call email is done, about 10 to 30 minutes after the call.
+- Changed: a lead hidden from you can no longer be trashed, deleted or quick-edited from the generic lead list, and marking a lead spam or a test leaves a callback hidden from you as it is; a lead summary due late in the day is sent at once instead of waiting for an undecided call, and a summary still waiting at midnight is sent by the next run; Empty Trash on the generic lead list skips a lead hidden from you.
+
+## v1.8.040
+
+- Added: a 'No-choice menu tag' setting on the Suggested spam card (blank by default): calls carrying that phone menu tag count as no choice for Likely Spam.
+- Changed: a call with that tag, or one that left the phone menu with no choice and no menu tag, now shows 'Phone Menu: Main Menu' in its call email.
+
+## v1.8.039
+
+- Changed: when someone who is not an administrator takes the Spam mark off a lead, the reply now says an administrator must remove the phone number block that stays in RingTonic.
+- Changed: saving the Call emails card from a page opened before the last update no longer locks the never-rang switch; it keeps following the Missed call switch unless you change it.
+- Changed: importing another site's file no longer changes the staff form choice or the 16-week callback expiry without your confirmation.
+- Changed: the Likely Spam help now says everyone sees it when call emails are off, and the expiry help says an emailed call link stops after 16 weeks either way.
+
+## v1.8.038
+
+- Changed: a lead whose callbacks are all hidden from you (never-rang or Likely Spam) is now also left out of the API's lead list, lead details and export, and of the New leads list and tab.
+
+## v1.8.037
+
+- Changed: the never-rang call email switch keeps following the Missed call switch until you change it directly; saving the card no longer freezes it.
+- Changed: turning on any lead-dropping switch through the API now needs confirmation.
+- Added: a switch, 'Expire callbacks after 16 weeks' (on by default, as before).
+- Changed: Callbacks and New leads settings now sit on their own cards instead of the RingTonic calls and Manual leads cards.
+
+## v1.8.036
+
+- Changed: changing a lead's status from the Leads list or the API now checks the status you were looking at and tells you if it changed meanwhile; status changes made through the API are now sent to RingTonic like those made in the admin.
+- Changed: test leads can no longer have their status changed by the plain status setter.
+- Changed: the New leads tab in the admin now shows the same leads and count as the portal, with a note about how many are held, tap-only or suggested spam.
+- Fixed: Kitchen now treats every spam reason as spam.
+
+## v1.8.035
+
+- Changed: AI reads of call transcripts now have their own switch, 'Let AI read call transcripts'. Sites that already used AI reads keep them on; new sites start with it off.
+- Changed: callers hidden from some people (the never-rang list) are now also hidden in the API and in reminder and summary emails, and the hiding applies only while call emails are not Off.
+- Changed: a site import no longer changes the receiving site's contact-details mode.
+- Changed: only an administrator can remove a RingTonic number block; reopening a spam callback as someone else keeps the block.
+
+## v1.8.034
+
+- Changed: internal clean-up of Leads code (one shared reader for the contact-details mode, the new-leads list and Callbacks number limits); no change to how Leads works.
+- Removed: unused internal code and styles.
+- Changed: the Site key now also accepts a key set only as a constant.
+
+## v1.8.033
+
+- Added: Callbacks has a Likely Spam group with Mark as spam and Not spam buttons, and a switch to show it to everyone with Callbacks access. Calls that reach no menu choice or leave a short voicemail with no words are flagged there, and the suggest rule is now on by default; nothing is marked spam until a person presses Mark as spam.
+
+## v1.8.032
+
+- Changed: marking a lead as spam also closes that caller's open callback, when you can act on callbacks, and marks their other open leads, except a Qualified or Customer lead. A business number on the site's own list is left alone, and the note that the number is not marked is gone.
+- Changed: calls that never rang anyone are worded that way, go only to the people chosen for those calls, and stay out of the callback list and shared callback emails for everyone else while the row is still open and has no form.
+
+## v1.8.031
+
+- Changed: the spam cleanup screen uses clearer spacing, a full-width heading line, and a compact empty state.
+- Changed: the cleanup history, the ledger download, and Delete ledger are easier to scan.
+
+## v1.8.030
+
+- Added: leads marked as spam are left out of lead counts and reports; a call now takes the source of the same caller's earlier lead, and a new retained-profit figure is available.
+- Added: suggested spam rules to review, and a bulk spam cleanup that writes every deleted lead to a downloadable file before deleting it.
+- Added: when a lead is permanently deleted and Kitchen is on, that lead's own Kitchen card is removed too, and the cleanup file records its card.
+
+## v1.8.029
+
+- Added: a separate switch and people list for call emails about calls that never rang anyone.
+- Calls that rang but went unanswered stay under the Missed call switch.
+
+## v1.8.028
+
+- Added: Sendy sign-up counts for reports. Off by default; when on, SyteOps reads counts of new, unsubscribed, bounced and complained addresses (no addresses or names) from your Sendy server, for a period you choose or the last 7 days, and reports them as unavailable if Sendy cannot be reached.
+- Fixed: the Block This Sender's IP link in lead emails now finds the lead for a repeat submission, not only the first.
+
+## v1.8.027
+
+- Changed: Callbacks: status lines name the person in parentheses, for example "Not a lead (Sam Lee)".
+- Fixed: Emails: new-lead emails show one "Block This Sender's IP" link instead of two, the Open Leads button is centered, and the logo under the card is smaller.
+
+## v1.8.026
+
+- Fixed: Emails: a theme's own copy of the bundled logo is now drawn as the bundled logo under the card, with no white box.
+
+## v1.8.025
+
+- Changed: emails draw one logo centered under the card, none inside its footer. It is your footer wordmark, else the bundled logo (not on a white-labeled site or with the plugin footer off). The welcome email shows your company logo there when no footer wordmark is set, and lead and callback emails follow the same rule.
+- Changed: a review portal with its own company name now follows your plugin footer switch.
+
+## v1.8.024
+
+- Changed: Review Portal: cards beside a package box start level with the top of the box, with more space under the column headings.
+
+## v1.8.023
+
+- Changed: Review Portal: a darker, clearer border around each package.
+
+## v1.8.022
+
+- Review Portal: the box around each package has a slightly darker border.
+
+## v1.8.021
+
+- Changed: Review Portal: a faint box surrounds each package on the review queue, and long package names wrap on phones
+
+## v1.8.020
+
+- Fixed: Review Portal: the first cards in the Posts, Pages and Newsletters columns now start level, and a package name shows as a pill
+
+## v1.8.019
+
+- New: Newsletter sign-ups: optionally mark addresses that pass the email check with Verified and VerifiedBy in Sendy (off by default). The Sendy list needs custom fields named Verified and VerifiedBy
+- Changed: a field map row that uses `Verified` or `VerifiedBy` (as its key or Sendy field, any letter case) is no longer sent, even with the new option off. Rename those rows to keep sending them
+- Changed: email subjects, headings and buttons now use title case (a newsletter with the "View in your browser" link on needs approval again)
+- Changed: with a custom newsletter design, SyteOps adds its own unsubscribe link under it; approve a waiting newsletter again after updating
+
+## v1.8.018
+
+- New: Newsletters can send a test to several people at once
+- New: Newsletters show only when the newsletter service is on, and you choose which service they use
+- New: A per-site email design for newsletters, with a warning that it is this site's copy; it can also be set from MCP
+- New: An optional first-name greeting and an optional "View in your browser" link at the top of newsletters, both off by default
+
+## v1.8.017
+
+- New: Newsletters, a switch that is off by default: write and review a newsletter in the same review screen as a blog post, listed beside Posts and Pages
+- New: A newsletter needs approval, then an admin creates a draft of it in Sendy. Nothing is ever sent or scheduled from here
+
+## v1.8.016
+
+- New: An optional default style for the form call button (off by default)
+- New: An Email look setting for the credit text color in form emails
+- Fix: The form email credit line gets more room on phones
+- Security: The Review Portal now opens and acts only on the content types it reviews, for every user including administrators
+
+## v1.8.015
+
+- New: An optional switch, off by default: a Qualified or Not qualified set on a call in RingTonic can move its lead, when it is clearly newer than the last change on your site
+- New: Customer and spam leads are never moved, and an older or undated change is shown on the lead instead of applied
+
+## v1.8.014
+
+- New: An optional Repeat Caller badge and call count on leads, in the portal and in the CSV export (off by default)
+- New: A Same person panel lists a caller's other leads, with Link and Unlink for staff; nothing is merged or changed
+
+## v1.8.013
+
+- New: One "Label leads" card for lead scoring and the Hot and Warm rule, with a "Tell my CRM" switch for each method (rule-labeled leads are sent only when you turn it on)
+- New: Pick the Hot and Warm rule's form, fields and emails from lists, and set a rule for each of up to ten forms
+- New: Every RingTonic call of a lead, including repeat calls and callbacks, gets the lead's status and a "Lead:" tag when call status sync is on, and the catch-up brings older calls up to date
+- Changed: The RingTonic connection settings are grouped into sections that start closed, and "Send what didn't reach RingTonic" sits near the key status
+- Fixed: A RingTonic call shared by several leads is read and sent once, and leads that disagree send nothing
+- Fixed: A RingTonic status change that timed out can still be undone, and the blocked-number note no longer names the plugin
+
+## v1.8.012
+
+- New: The newsletter sign-up popup can send a first and last name. A Name format setting builds the full name Sendy shows, and the names also go to the FirstName and LastName fields.
+- New: Extra offer words can be accepted besides brief and countdown, each recorded as its own sign-up source.
+- New: A field map sends chosen popup fields to Sendy custom fields, as text or as one of a fixed list of values. Nothing outside the map is sent, and names Sendy or the sign-up already use are refused.
+- New: Search all leads on the Leads screen by reference, name, email, phone, company, source, campaign or how they arrived, and show test leads only.
+- New: A second lead export to CSV leaves out personal details. Exports of large lead lists no longer run out of memory.
+- New: "Send what didn't reach RingTonic" on the RingTonic connection card previews, then sends, spam marks, call statuses, contact stages, contacts and test tags that never arrived.
+- New: A switch, off by default, keeps a RingTonic call's status in step with the lead. A status set in RingTonic, junk, and statuses set by Reconcile are never changed.
+- Changed: The RingTonic API key field is now called Site key. A saved key keeps working.
+
+## v1.8.011
+
+- Fixed: Closing the New leads card on your private page now keeps it closed after a reload, instead of opening it again.
+
+## v1.8.010
+
+- Improved: A Reconcile run on the New leads card now leaves one code on every lead it changed, however many batches it takes, so the whole run can be found and undone as one set.
+- Improved: A switch that is on but reads off now says which condition is missing, for example needing Full contact details.
+- Fixed: A number field whose stored value did not fit its step (for example a link word gap of 7) no longer blocks Save with a silent browser tooltip.
+
+## v1.8.009
+
+- Improved: The Jump to box at the top of the Leads settings now shows each group as a label with a row of pill links, like the filters in the content tools.
+- Fixed: A long tracking link in a lead or call email no longer stretches the whole email wider than its 600 pixel card. Long values now wrap.
+- Fixed: The Save Changes button on the Systems / API tab works again after a save or a page reload on that tab.
+- Improved: Sendy now has its own card on the Systems / API tab, with its connection, newsletter sign-up and email check settings together.
+
+## v1.8.008
+
+- Added: A Reconcile button on the portal New leads card. It shows counts first, with a tick box per group, then gives a status to New leads whose callback was already closed and to older New leads with no waiting callback. Nothing is deleted, leads with a waiting or returned callback are left alone, and it has its own on/off switch.
+- Improved: Every call row and the lead panel now say how many times that caller has called in total, spam calls included. It can be turned off with a setting or switch.
+- Fixed: The number staff ask a lead to call back now reads like (980) 430-6068 instead of the text as typed.
+
+## v1.8.007
+
+- Leads: every item in the Callbacks "..." menu now starts at the same left edge (Refresh status sat a little to the left of the others), and the "RingTonic updating" line after a status change no longer stays on screen for good. The page checks for about five minutes, then says the update is still going out and finishes on its own, so you can leave the page.
+
+## v1.8.006
+
+- Newsletter sign-ups: a new Reoon Email Verifier integration can check each sign-up's email address before it goes to Sendy, so an address whose domain cannot receive mail (a typo such as gmail.con) is refused while the visitor can still fix it. The check has its own switch, off by default; turn it on only after your privacy policy names the verification service. If Reoon cannot answer, the sign-up goes ahead as before. A daily limit caps the checks, and throwaway addresses can optionally be refused too.
+
+## v1.8.005
+
+- Sendy: a sign-up popup on your site can now add visitors to your Sendy list directly, with the API key kept on the server. Set the Sendy installation address and turn the newsletter sign-up on under System / API; it is off by default. Each sign-up needs a ticked consent box and is limited per visitor, per email address and per hour for the whole site, and an address already on the list gets the same reply as a new one. A connection check and an admin notice show when Sendy refuses the key, list or address.
+
+## v1.8.004
+
+- Pictures: a picture whose alt or title text holds a ">" sign is now read in full when editing a picture's alt text and caption, removing a picture, counting alt text coverage, saving an article in the Review Portal and adding pictures to emails, so it is no longer skipped or cut off at that sign.
+
+## v1.8.003
+
+- Photo alt text: a picture whose alt text holds a ">" sign is now read in full, so the photo SEO list no longer skips it or shows its alt text cut off at that sign.
+
+## v1.8.002
+
+- The REST output guard names the route again on WordPress 7.2: its record had listed every discarded print under "(no matching route)", although the stray output was still removed and the response stayed valid JSON.
+- Lead emails: a small gap now separates each label from its value, and labels line up with the first line of a long value.
+- Lead emails start with a Lead type line that says what happened: a phone number or email link click and its page, a form submission with the form's name, or a call and whether it was answered. A phone click with no call says so.
+- Leads: the type pill reads the lead's activity, so a lead that only clicked a phone number or email link shows Phone click or Email click, not Form, and a copied phone number shows Phone copy. The How received detail no longer repeats the same click.
+
+## v1.8.001
+
+- Leads: each lead on your New leads and Callbacks lists shows a small pill that says what type of lead it is (Form, Call, Manual or Test); on New leads it sits beside the name instead of at the far right, so a narrow screen no longer cuts it off.
+- Leads: the Callback link on a New leads lead is now a small outlined chip lined up with the lead's other details.
+
 ## v1.8.000
 
 - Leads: a call email for a call that never rang a person no longer says Missed call. A call the caller left in the phone menu is titled "Call never rang anyone, caller left in the phone menu", and a call sent straight to voicemail is titled "Call never rang anyone". A call that rang and was not answered keeps "Missed call, not answered".

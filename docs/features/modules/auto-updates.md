@@ -35,7 +35,7 @@ whether a newer version exists, ask whoever supplies your modules.
 
 When an update is available, the module's version shows **Update available: 1.0.024 → 1.0.025** with an **Update** button. Only a SyteOps Admin sees these controls.
 
-1. Navigate to the **Modules** section of the Admin tab (use **Check for updates** to look again right away)
+1. Navigate to the **Modules** section of the Admin tab (use **Check for Updates** to look again right away)
 2. Click **Update** next to the module
 3. SyteOps fetches the new package, checks its signature and checksum, and unpacks it beside the installed version
 4. Only a complete, verified package replaces the installed one; if anything fails, the installed version is kept and the reason is shown
@@ -44,7 +44,7 @@ Only one module installs at a time. If another install is already running (for e
 
 ## Installing a New Module
 
-Modules your license server offers to your site that are not installed yet appear under **Available to install**. Click **Install**; if **Enable modules after installation** is on, the new module is also switched on.
+Modules your license server offers to your site that are not installed yet appear under **Available to Install**. Click **Install**; if **Enable modules after installation** is on, the new module is also switched on.
 
 **Your module data and settings are preserved.** Only the module code is updated -- your configuration, saved data, and FlowMattic variable assignments carry over to the new version.
 

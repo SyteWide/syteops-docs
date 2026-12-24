@@ -31,7 +31,7 @@ Modules are not just feature add-ons. They serve several distinct purposes:
 
 ## Installing a Module
 
-1. Navigate to **SyteOps Admin > Admin tab > SyteOps Modules**
+1. Navigate to **SyteOps > Admin > Modules**
 2. Click **Upload Module Package (.zip)**
 3. Select the module ZIP or `.sytepkg` file
 4. The module appears in the modules list
@@ -40,7 +40,7 @@ Both standard ZIP packages and [encrypted `.sytepkg` packages](packages) are sup
 
 ## Activating and Deactivating
 
-Toggle modules ON or OFF in the SyteOps Modules section of the Admin tab.
+Toggle modules ON or OFF in the Modules card of the Admin tab.
 
 **When deactivated:**
 - All settings data is preserved (nothing is deleted)
@@ -98,7 +98,7 @@ Unsigned or tampered packages never reach the decryption step — you see a sign
 
 Active modules that declare FlowMattic variable families sync those variables automatically on save. Variable cleanup happens on deactivation — no stray variables accumulate when you turn a module off.
 
-Use the **Resync All Variables** button in the Debug Tool if variables need to be realigned after an import or restore.
+Use **Resync Now** (**Admin** tab, **Resync (Options ↔ FlowMattic)**) if variables need to be realigned after an import or restore.
 
 ## Deleting a module
 

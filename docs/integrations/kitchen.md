@@ -1,17 +1,17 @@
 ---
 sidebar_position: 31
 title: Kitchen Integration
-description: Keep one running Kitchen card of everything open (or a card for each lead and callback), and close a callback from Kitchen with a label. Set up the workspace, API token, webhook secret and board on the Leads settings screen, and test the connection.
+description: Keep one running Kitchen card of everything open (or a card for each lead and callback), and close a callback from Kitchen with a label. Set up the workspace, API token, webhook secret and board on the Leads Settings screen, and test the connection.
 ---
 
 # Kitchen Integration
 
-**Tier: Extended** — Stores a Kitchen API token and webhook secret (encrypted) and adds a **Kitchen sync** card to the **Leads** settings screen, where you see what is still needed, set the workspace, the board and its ids, test the connection and switch the sync on. The **Integrations** tab keeps the Kitchen switch and a link to the card.
+**Tier: Extended** — Stores a Kitchen API token and webhook secret (encrypted) and adds a **Kitchen Sync** card to the **Leads** settings screen, where you see what is still needed, set the workspace, the board and its ids, test the connection and switch the sync on. The **Integrations** tab keeps the Kitchen switch and a link to the card.
 
 [Kitchen](https://kitchen.co?fpr=cbagency) is a client portal and project board. This integration keeps your Kitchen board up to date from the Leads module, so your team can see who is waiting. By default it keeps **one running card** that lists every open callback and lead; you can instead keep **a card for each caller or lead**. It needs the **Leads** module.
 
 :::info Two switches, both off by default
-**Sync with Kitchen** sends cards to Kitchen. **Receive label changes** lets a **Done** or **Not a lead** label added to a callback's card in Kitchen close that callback on your site. Nothing else done in Kitchen changes your site.
+**Sync with Kitchen** sends cards to Kitchen. **Receive label changes** lets a **Done** or **Not a Lead** label added to a callback's card in Kitchen close that callback on your site. Nothing else done in Kitchen changes your site.
 :::
 
 ## The running card (the default)
@@ -49,7 +49,7 @@ When you change the **Board id** or the **Workspace** and save, the sync first g
 
 ### Changing from a card for each item
 
-**Running is the default for every site**, so a site that already sends cards switches to the running card when it is updated; set **Cards** to **A card for each item** to keep the earlier behavior. Switching to the running card makes it and leaves your older cards exactly as they are: nothing is deleted or moved, and a **Done** or **Not a lead** label on one still closes its callback (the label is taken off, but the older card is not moved and gets no "not applied" note, since the sync no longer keeps it). You can delete the older cards in Kitchen when you no longer want them. Switching back to **A card for each item** brings that mode up to date and leaves the running card where it is.
+**Running is the default for every site**, so a site that already sends cards switches to the running card when it is updated; set **Cards** to **A card for each item** to keep the earlier behavior. Switching to the running card makes it and leaves your older cards exactly as they are: nothing is deleted or moved, and a **Done** or **Not a Lead** label on one still closes its callback (the label is taken off, but the older card is not moved and gets no "not applied" note, since the sync no longer keeps it). You can delete the older cards in Kitchen when you no longer want them. Switching back to **A card for each item** brings that mode up to date and leaves the running card where it is.
 
 ## Cards for each item
 
@@ -99,6 +99,8 @@ If several sites share one board, give each its own board where you can: callbac
 
 #### What you do in Kitchen
 
+When a lead is permanently deleted (by the spam cleanup, a manual purge, the privacy eraser or the Manage API), SyteOps also removes that lead's own card in the background. It tries to delete the card, and if Kitchen does not allow that, it marks the card complete instead. If Kitchen cannot be reached, SyteOps tries again a few times, so removal can be delayed. The shared running card and callback cards are never touched.
+
 You can edit a card freely. A list move you make stays until the record's own list changes on your site. If you delete a card, a new one is made the next time the record changes.
 
 ## Before you start
@@ -106,22 +108,22 @@ You can edit a card freely. A list move you make stays until the record's own li
 - A Kitchen workspace. Its name is the first part of your Kitchen address: for `acme.kitchen.co` it is `acme`.
 - If your Kitchen portal has its own address (a white-labeled portal such as `portal.example.com`), that address too. You still enter the workspace name.
 - An API token from Kitchen (**Settings → API**). The token acts as the Kitchen member who created it, with that member's access.
-- A board for leads, with these lists: **Ready for you**, **Waiting on others**, **Doing**, **Scheduled** and **Done**; two milestones, **Leads** and **Follow-up**; and the labels **Done**, **Not a lead**, **Contacted**, **Qualified** and **Unqualified**.
+- A board for leads, with these lists: **Ready for you**, **Waiting on others**, **Doing**, **Scheduled** and **Done**; two milestones, **Leads** and **Follow-up**; and the labels **Done**, **Not a Lead**, **Contacted**, **Qualified** and **Unqualified**.
 
 We recommend creating the token as a separate Kitchen member who is a member of the lead board only. Kitchen does not document whether a token can be limited to one board, so give that member no other boards.
 
 ## Setup
 
 1. In SyteOps, open the **Integrations** tab, switch **Kitchen** on and save the page.
-2. Open **Leads**, then **Settings**, and find the **Kitchen sync** card (or choose **Set up Kitchen sync** on the Kitchen tile). The card is drawn only for a SyteOps Admin, while Kitchen is on and the Leads module is active.
+2. Open **Leads**, then **Settings**, and find the **Kitchen Sync** card (or choose **Settings** on the Kitchen tile). The card is drawn only for a SyteOps Admin, while Kitchen is on and the Leads module is active.
 3. Enter the **Workspace** and paste the **API token**. Only for a white-labeled portal, enter its host name under **Kitchen address (white-labeled portals only)**, for example `portal.example.com` (no `https://`, path or port). The card then shows the address the token is sent to.
 4. Enter the **Board id** and the ids of the lists, milestones and labels. Each id is a short code such as `lbl_5b521cf4562a5ba739fc72a8`.
 5. Choose the person under **Record actions as**. A change made with a label in Kitchen will be recorded on your site as this person.
-6. Choose **Save settings** at the bottom of the Leads screen, then **Test connection**. The test checks that the token works for the workspace (the members check) and that it can see the board (the board check), and shows the board's name. If a check fails, the message says which one and what kind of answer came back, for example `Members check (GET /members) failed, HTTP 4xx`. A `4xx` on the members check with a white-labeled portal usually means the **Kitchen address** is missing or wrong.
+6. Choose **Save Settings** at the bottom of the Leads screen, then **Test Connection**. The test checks that the token works for the workspace (the members check) and that it can see the board (the board check), and shows the board's name. The test uses the saved values: with unsaved changes on the card it asks you to save first. If a check fails, the message says which one and what kind of answer came back, for example `Members check (GET /members) failed, HTTP 4xx`. A `4xx` on the members check with a white-labeled portal usually means the **Kitchen address** is missing or wrong.
 
 ## What is still needed
 
-At the top of the card, a checklist has one line for each thing sending and receiving need, ticked when it is in place. Sending: the integration and the Leads module on, **Sync with Kitchen** on, the API token, the workspace, a valid Kitchen address (or none), the board id and the list ids. Receiving (optional): **Receive label changes** on, the webhook secret, the **Done** and **Not a lead** label ids, the person under **Record actions as**, that person's Callbacks access on the Users screen, callbacks on with contact details stored in Full, and the receiver's table. Each line that is not met links to where it is fixed: a field on the card, the contact details setting on the Leads screen, the RingTonic switch on the Integrations tab, or the Users screen. The lines about the acting person and the receiver's table stay open until the person is chosen and receiving is on. If the person has no people entry yet, **Save settings** makes it even when nothing else on the card changed. The checklist updates after every save. A connected management tool and WP-CLI (`wp syteops kitchen get`) return the same lines under `checklist`, with the same wording. They also read how the sending is doing: how many changes are waiting, how many are being retried, how many stopped after eight tries, how long the oldest one has been due, when Kitchen last answered, and whether a pause is in force. These are numbers and times only; they never name a person or a card.
+At the top of the card, a checklist has one line for each thing sending and receiving need, ticked when it is in place. Sending: the integration and the Leads module on, **Sync with Kitchen** on, the API token, the workspace, a valid Kitchen address (or none), the board id and the list ids. Receiving (optional): **Receive label changes** on, the webhook secret, the **Done** and **Not a Lead** label ids, the person under **Record actions as**, that person's Callbacks access on the Users screen, callbacks on with contact details stored in Full, and the receiver's table. Each line that is not met links to where it is fixed: a field on the card, the contact details setting on the Leads screen, the RingTonic switch on the Integrations tab, or the Users screen. The lines about the acting person and the receiver's table stay open until the person is chosen and receiving is on. If the person has no people entry yet, **Save Settings** makes it even when nothing else on the card changed. The checklist updates after every save. A connected management tool and WP-CLI (`wp syteops kitchen get`) return the same lines under `checklist`, with the same wording. They also read how the sending is doing: how many changes are waiting, how many are being retried, how many stopped after eight tries, how long the oldest one has been due, when Kitchen last answered, and whether a pause is in force. These are numbers and times only; they never name a person or a card.
 
 ## The Kitchen address
 
@@ -134,10 +136,10 @@ Leave **Kitchen address** empty for a workspace on kitchen.co: the token is then
 
 The **Webhook secret** comes from the Kitchen webhook: Kitchen makes the secret itself and shows it when the webhook is created. Sending cards does not need it; receiving label changes does (see below).
 
-There is one Save: the **Save settings** button at the bottom of the Leads screen saves this card together with the rest of the page. The card has no Save button of its own. The same checks run whether you changed only the card or more:
+There is one Save: the **Save Settings** button at the bottom of the Leads screen saves this card together with the rest of the page. The card has no Save button of its own. The same checks run whether you changed only the card or more:
 
-- If a value on the card is refused (for example a token with a space in it), nothing on the page is saved yet. The card shows the reason, and everything you typed, on the card and elsewhere on the page, stays where it is. Fix the value and choose **Save settings** again.
-- If the save changed the **Kitchen address**, the card is saved but the page stops there so you can read that **Sync with Kitchen** and **Receive label changes** were turned off. Choose **Save settings** again to save the rest of the page.
+- If a value on the card is refused (for example a token with a space in it), nothing on the page is saved yet. The card shows the reason, and everything you typed, on the card and elsewhere on the page, stays where it is. Fix the value and choose **Save Settings** again.
+- If the save changed the **Kitchen address**, the card is saved but the page stops there so you can read that **Sync with Kitchen** and **Receive label changes** were turned off. Choose **Save Settings** again to save the rest of the page.
 - While the Kitchen integration is off, the card is not drawn and its saved values stay as they were; switching it back on shows them again.
 - A token or secret is saved only when you type or paste it into the field. A value a browser extension fills in by itself is ignored, and the saved one is kept.
 
@@ -146,12 +148,12 @@ There is one Save: the **Save settings** button at the bottom of the Leads scree
 - Both are stored **encrypted** and are **never shown again**, not even partly. The card says only whether each one is saved.
 - Leave a field empty to keep the saved value. Use **Remove** to delete one; removing works even while the integration is off.
 - Neither is included in configuration exports, backups or restore points, and neither is sent to FlowMattic.
-- Importing another site's configuration file or backup keeps this site's Kitchen settings, and the result says so. On the Backups tab you confirm with **Also apply this file's lead contact and Kitchen sync settings**. If you confirm that import, the file's Kitchen settings are taken but the sync and receiving switches are turned off until you check the card and turn them on again.
+- Importing another site's configuration file or backup keeps this site's Kitchen settings, and the result says so. On the Backup tab you confirm with **Also apply this file's lead contact and Kitchen sync settings**. If you confirm that import, the file's Kitchen settings are taken but the sync and receiving switches are turned off until you check the card and turn them on again.
 - If a site is cloned or its security keys change, the card says the saved value **cannot be read on this site**. Paste it again.
 
 ## The switches
 
-**Assign the running card** is on by default and turns the assignee and the due date on or off together (it never clears them in Kitchen). **Send callback cards** and **Send lead cards** are both on by default. Turning one off stops new and changed cards of that kind (in the running card, that section) and leaves every card that exists as it is: nothing is deleted or moved. Turning it on again brings the board up to date. A callback's **Done** or **Not a lead** label in Kitchen is still acted on while callback cards are off, and the label is still taken off. A lead that fed a callback follows the callbacks switch.
+**Assign the running card** is on by default and turns the assignee and the due date on or off together (it never clears them in Kitchen). **Send callback cards** and **Send lead cards** are both on by default. Turning one off stops new and changed cards of that kind (in the running card, that section) and leaves every card that exists as it is: nothing is deleted or moved. Turning it on again brings the board up to date. A callback's **Done** or **Not a Lead** label in Kitchen is still acted on while callback cards are off, and the label is still taken off. A lead that fed a callback follows the callbacks switch.
 
 A connected management tool and WP-CLI (`wp syteops kitchen get`, `wp syteops kitchen on inbound`) can read these settings and turn either switch on or off. Neither can read or set the token or the webhook secret, and neither can change the Kitchen address.
 
@@ -161,24 +163,24 @@ Switching the sync or the integration off drops what was waiting to be sent. The
 
 ## Receiving label changes from Kitchen
 
-With **Receive label changes** on, adding the **Done** label to a callback's card in Kitchen marks that callback done on your site, and adding **Not a lead** marks it not a lead, exactly as the **Done** and **Not a lead** buttons do. The change is recorded as the person chosen under **Record actions as**, and the history says it came from Kitchen. The card then moves to **Done** as usual.
+With **Receive label changes** on, adding the **Done** label to a callback's card in Kitchen marks that callback done on your site, and adding **Not a Lead** marks it not a lead, exactly as the **Done** and **Not a Lead** buttons do. The change is recorded as the person chosen under **Record actions as**, and the history says it came from Kitchen. The card then moves to **Done** as usual.
 
 Nothing else done in Kitchen changes your site: not other labels, not ticking a card complete, not moving, editing or deleting a card, and not a lead's own card. A callback that is already closed stays as it is, whichever label arrives. Each Kitchen delivery is acted on at most once, even if the same delivery arrives again months later.
 
-The site adds no labels to cards. Once it has handled a **Done** or **Not a lead** label (it closed the callback, or the callback was already closed), it takes that one label off the card again, a few seconds later and in the background, so the card is ready for the next round. Other labels are never touched, and taking a label off never does anything on your site.
+The site adds no labels to cards. Once it has handled a **Done** or **Not a Lead** label (it closed the callback, or the callback was already closed), it takes that one label off the card again, a few seconds later and in the background, so the card is ready for the next round. Other labels are never touched, and taking a label off never does anything on your site.
 
-If the callback is reopened after its card got **Done** and some other label is added to that card later, the callback is not closed again: when Kitchen's message does not say which label was just added, the site acts only if the card has that one label. If a label change was left alone for that reason, the status line on the card says so: remove the other labels, then add **Done** or **Not a lead** again.
+If the callback is reopened after its card got **Done** and some other label is added to that card later, the callback is not closed again: when Kitchen's message does not say which label was just added, the site acts only if the card has that one label. If a label change was left alone for that reason, the status line on the card says so: remove the other labels, then add **Done** or **Not a Lead** again.
 
 ### When your site says no
 
 Your site wins a disagreement. If a label arrives but the site does not apply it (the callback was already closed by someone else or the chosen person may not act on it), the card is put back in the list that matches the callback's real status and gets a short line such as `SyteOps note: not applied (CB-12, reason: already_closed)`, with your white-label name in place of SyteOps if you use one. The note names only the reference and a reason code, never a name, number or email address, and it goes away the next time the card is updated. A label that was not handled stays on the card. If the callback was already closed, its label is taken off like a handled one.
 
-It needs, besides everything sending needs: the webhook secret, the **Done** and **Not a lead** label ids, and the person under **Record actions as**, who must have a slot on the Users screen and Callbacks access that allows acting. Saving the card gets that person ready to record actions. Callbacks must be on, with contact details stored in Full. The status line names whatever is missing.
+It needs, besides everything sending needs: the webhook secret, the **Done** and **Not a Lead** label ids, and the person under **Record actions as**, who must have a slot on Roles & Users and Callbacks access that allows acting. Saving the card gets that person ready to record actions. Callbacks must be on, with contact details stored in Full. The status line names whatever is missing.
 
 ### Setting it up
 
 1. In Kitchen, create a webhook for the event `task.label_added`. Its address is shown on the card under **Receive label changes** (it ends in `/wp-json/syteops/v1/kitchen/events`). Kitchen sends every board's events to it; your site ignores every board but yours.
-2. Paste the secret Kitchen shows into **Webhook secret** and choose **Save settings**.
+2. Paste the secret Kitchen shows into **Webhook secret** and choose **Save Settings**.
 3. **Before turning receiving on**, add a label to one of your cards in Kitchen and reload the card. **Last signed delivery** should show the time and `task.label_added`. If nothing arrives, a firewall or Cloudflare may be challenging Kitchen's request: allow that address there, then try again. If the card shows **Last refused delivery** instead, Kitchen did reach your site and was turned away: "signature did not match" means the secret pasted here differs from the one in Kitchen, and "no webhook secret saved here" means the field is empty.
 4. Turn **Receive label changes** on, save, and try the **Done** label on a test callback.
 
@@ -186,7 +188,7 @@ If you rotate the secret in Kitchen, paste the new one into the card. A delivery
 
 ### If your firewall challenges Kitchen
 
-Kitchen's signed delivery is a POST from Kitchen's servers. A firewall (Cloudflare or another) that challenges unknown countries or bots can answer it with a challenge page (HTTP 403), so Kitchen reports that the delivery failed and tries three times. The fix is a rule that skips the check for POST requests to the webhook address only (the signature still protects it), or one that allows Kitchen's addresses. The running card needs no webhook: only sites that use the **Done** and **Not a lead** labels need this.
+Kitchen's signed delivery is a POST from Kitchen's servers. A firewall (Cloudflare or another) that challenges unknown countries or bots can answer it with a challenge page (HTTP 403), so Kitchen reports that the delivery failed and tries three times. The fix is a rule that skips the check for POST requests to the webhook address only (the signature still protects it), or one that allows Kitchen's addresses. The running card needs no webhook: only sites that use the **Done** and **Not a Lead** labels need this.
 
 ## Limits
 

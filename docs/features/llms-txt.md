@@ -8,7 +8,7 @@ SyteOps can generate and serve an **`llms.txt`** file at your site root — a pl
 
 ## Enable it
 
-Go to the **Content Pipelines** tab and, on the **GEO (llms.txt)** provider card, click **Turn on**. Once enabled, your `llms.txt` is served at `https://yoursite.com/llms.txt` and refreshes automatically when you publish content (and daily).
+Go to the **Content Pipelines** tab and, on the **GEO (llms.txt)** provider card, click **Turn On**. Once enabled, your `llms.txt` is served at `https://yoursite.com/llms.txt` and refreshes automatically when you publish content (and daily).
 
 ### Native generator or LLMS Amplifier
 
@@ -20,7 +20,7 @@ A Markdown list of your published Posts (most-recently-updated first), each with
 
 ## Choosing which content types are covered
 
-**Content Pipelines → Answer Engine → Answer-engine publishing → Content types** decides which content your AI files describe. It covers all of them at once: `llms.txt`, the questions feed, FAQ structured data, and the LLMS Amplifier index.
+**Content Pipelines → Answer Engine → Answer-Engine Publishing → Content Types** decides which content your AI files describe. It covers all of them at once: `llms.txt`, the questions feed, FAQ structured data, and the LLMS Amplifier index.
 
 Out of the box only **Posts** are covered. Pages are usually site furniture — your contact page, your privacy policy, a landing page — rather than content that answers a question worth citing, so listing them mostly pads the file. Tick **Pages**, or any other public content type, if your site is the exception.
 
@@ -29,14 +29,14 @@ At least one type is always covered, so clearing every box puts you back to Post
 Changing this rebuilds your AI files right away, so the change is live within a couple of minutes rather than at the next scheduled rebuild.
 
 :::note If you use LLMS Amplifier with a separate front end
-LLMS Amplifier can serve a decoupled ("headless") front end, in which case it works out each article's public address from its own **public routing** settings. A content type with no route there has no address Amplifier can publish, so its entries appear without a link. SyteOps tells you when that happens — beside the **Content types** setting, and in Amplifier's own health panel — so you can either add the route in Amplifier or untick the type here.
+LLMS Amplifier can serve a decoupled ("headless") front end, in which case it works out each article's public address from its own **public routing** settings. A content type with no route there has no address Amplifier can publish, so its entries appear without a link. SyteOps tells you when that happens — beside the **Content Types** setting, and in Amplifier's own health panel — so you can either add the route in Amplifier or untick the type here.
 :::
 
 ## Publishing the questions your articles answer
 
 When an article goes through the [Review Portal](review-and-publish-your-post.md), the GEO analysis records the specific questions it answers well — and an answer for each, drawn from the article. Those question-and-answer pairs are what an AI answer engine actually quotes, so SyteOps can publish them in five places.
 
-Each one has its own switch under **Content Pipelines → Answer Engine → Answer-engine publishing**:
+Each one has its own switch under **Content Pipelines → Answer Engine → Answer-Engine Publishing**:
 
 | Switch | What it does |
 | --- | --- |
@@ -71,9 +71,9 @@ The questions and answers appear in the **GEO** panel of the [Review Portal](rev
 - If an answer already looks cut off from an earlier review, edit it or tap **Draft answer** again. Re-running the analysis keeps your existing wording, so it will not replace a cut-off answer on its own.
 - **I have reviewed these answers** confirms someone has checked them — and this is also what releases them. An article's questions and answers stay held back from all five answer-engine surfaces until this box is ticked. Tick it and SyteOps rebuilds your AI files right away, so the answers appear without you doing anything else; untick it and they're pulled back out. Re-running the analysis changes the answers, so the confirmation clears automatically and the answers go back to waiting for review until someone checks them again.
 
-By default, **Approve & Publish** also waits for this box before letting an article publish — that requirement is skipped automatically when no answer-engine option is switched on, or when an article has no questions, and you can switch it off entirely under **Pre-publish requirements**. Doing so only removes the check from the publish step; it does not change what appears on your answer-engine surfaces. An article's answers still wait for review before they show up anywhere, whether or not the pre-publish check is switched on.
+By default, **Approve & Publish** also waits for this box before letting an article publish — that requirement is skipped automatically when no answer-engine option is switched on, or when an article has no questions, and you can switch it off entirely under **Pre-Publish Requirements**. Doing so only removes the check from the publish step; it does not change what appears on your answer-engine surfaces. An article's answers still wait for review before they show up anywhere, whether or not the pre-publish check is switched on.
 
-The **Answer-engine publishing** settings card shows how many articles currently have answers waiting for review — for example *"3 articles have answers waiting for review. Until someone checks them, those answers are held back from every surface below."* On a very large backlog the check stops counting once it has seen enough, and shows *"At least 200 articles…"* instead of an exact number. If you use LLMS Amplifier, its own health panel shows the same count.
+The **Answer-Engine Publishing** settings card shows how many articles currently have answers waiting for review — for example *"3 articles have answers waiting for review. Until someone checks them, those answers are held back from every surface below."* On a very large backlog the check stops counting once it has seen enough, and shows *"At least 200 articles…"* instead of an exact number. If you use LLMS Amplifier, its own health panel shows the same count.
 
 ### What gets published
 
@@ -130,7 +130,7 @@ automatically, so your site is never left without an `llms.txt` at all. And if y
 that feature off yourself, SyteOps leaves it that way — it only gives back what it took.
 
 If the switch cannot be made for some reason, you'll see a warning naming the plugin on the
-**Answer-engine publishing** card, so you can turn it off yourself.
+**Answer-Engine Publishing** card, so you can turn it off yourself.
 
 ### When another plugin removes your FAQ answers
 
@@ -169,9 +169,9 @@ search-engine sitemap, which is a separate file that another plugin looks after.
 rules, and they are yours to keep — turning the feature off would take them out of the served file
 along with everything else.
 
-Instead, the **Answer-engine publishing** card shows you exactly which lines are missing and offers
+Instead, the **Answer-Engine Publishing** card shows you exactly which lines are missing and offers
 to **add them for you**. SyteOps adds only those lines. Every rule you wrote stays exactly where it
-is, and there is an **Undo this change** button that puts the file back the way it was. Both buttons are marked **Applies immediately**: they act as soon as you click them and reload the page, so if you have unsaved settings the page asks first.
+is, and there is an **Undo This Change** button that puts the file back the way it was. Both buttons are marked **Applies immediately**: they act as soon as you click them and reload the page, so if you have unsaved settings the page asks first.
 
 If you would rather do it yourself, the same card links straight to that plugin's robots editor.
 
@@ -190,7 +190,7 @@ A few things worth knowing:
   it says nothing about your XML sitemap, that is on purpose, not an oversight — the only sitemap it
   ever adds a line for is the one holding your AI files. If your SEO plugin is serving `robots.txt`
   with its own sitemap feature switched off, so that file lists no sitemap at all, the
-  **Answer-engine publishing** card will point that out and leave the fix to you.
+  **Answer-Engine Publishing** card will point that out and leave the fix to you.
 
 ### When Squirrly's noindex setting disagrees with LLMS Amplifier
 
@@ -227,10 +227,10 @@ lines to another plugin's robots file, and switching on the LLMS Amplifier setti
 index file your answer surfaces write into. Each has a button.
 
 The review never blocks anything — answer-engine publishing is already on by the time you see it, and
-closing it changes nothing. **Not now** is remembered against *what the review said*, not as a
+closing it changes nothing. **Not Now** is remembered against *what the review said*, not as a
 permanent "never show this", so if a new problem appears later you will be told about that one.
 
-The **Review answer-engine setup** button on the **Answer-engine publishing** card opens it again
+The **Review Answer-Engine Setup** button on the **Answer-Engine Publishing** card opens it again
 whenever you want it. It stays on the card once answer-engine publishing is on with LLMS Amplifier,
 including when everything is in order — open it on a healthy site and it tells you so, rather than
 disappearing and leaving you to guess whether there was nothing to report or nothing loaded. The

@@ -20,8 +20,8 @@ The WPVivid integration in SyteOps is a **toggle** — enabling it signals that 
 
 1. Install and activate the WPVivid plugin if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **WPVivid** in the **Backup & Utilities** category.
-4. Toggle it **ON** and click **Save Changes**.
+3. Find **WPVivid** in the **Backup & Storage** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 ## Configuration
 

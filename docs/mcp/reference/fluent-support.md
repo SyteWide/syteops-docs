@@ -106,7 +106,7 @@ Create a Fluent Support customer. Requires email + first_name.
 
 ## `fsupport_create_ticket`
 
-Create a Fluent Support ticket. Requires title + content. Supply customer_id for an existing customer, OR new_customer&#123;email,first_name} to create one (set create_wp_user to also make a WP user, which then requires new_customer.username).
+Create a Fluent Support ticket. Requires title + content. Supply customer_id for an existing customer, OR new_customer&#123;email,first_name} to create one (set create_wp_user to also make a WP user, which then requires new_customer.username). A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `support`
 

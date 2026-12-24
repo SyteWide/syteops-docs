@@ -60,4 +60,4 @@ This combines the management convenience of Server Connections with the security
 | Imported variables are empty | Sensitive values are scrubbed by design | Configure credentials and API keys on the destination site after import |
 | Workflow conflict on import | A workflow with the same name already exists | Choose Overwrite to replace, Create New to keep both, or Skip to keep existing |
 | "Package key not available" | License not validated | Recheck your Product License in the Admin tab |
-| Variables not syncing after import | Master sync may need a nudge | Use the Resync All Variables button in the Debug Tool |
+| Variables not syncing after import | Master sync may need a nudge | Use Resync Now on the Admin tab |

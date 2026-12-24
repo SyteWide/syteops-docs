@@ -111,6 +111,12 @@ If any one of those three is not in use, this module is not needed.
 
 ---
 
+## Package Builder
+
+A tool with **no screen**: it adds no tab, menu item or settings. It is for the site that builds modules, not for client sites. There it lets SyteOps encrypt a module or a set of FlowMattic workflows into a `.sytepkg` [package](packages). On any other site it does nothing.
+
+---
+
 ## FluentCart Licensing
 
 Configures a SyteOps Server installation as a licensing gateway connected to a FluentCart store. This module bridges SyteOps licensing capabilities with FluentCart's e-commerce system, so you can sell software products through FluentCart and have SyteOps manage the license lifecycle.
@@ -135,4 +141,5 @@ This is a specialized module for vendors and agencies distributing licensed soft
 - **Requires FluentCart** -- The module will not function without FluentCart installed and active.
 - Connects your SyteOps Server to FluentCart so that product purchases automatically provision licenses.
 - Manages the full license lifecycle: activation, validation, expiration, and revocation.
+- Once a day it checks that each enabled product's store API answers. The **Products** table on **Store Licensing** shows the last result and when it ran.
 

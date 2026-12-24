@@ -20,8 +20,8 @@ The Pulsetic integration in SyteOps is a **toggle** — enabling it signals that
 
 1. Create or sign in to your Pulsetic account at the vendor site below.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **Pulsetic** in the **Uptime & Feedback** category.
-4. Toggle it **ON** and click **Save Changes**.
+3. Find **Pulsetic** in the **Site & Brand** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 Pulsetic is a SaaS service — there's no WordPress plugin to install, so turning the toggle on is enough.
 

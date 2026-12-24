@@ -12,7 +12,7 @@ Banners is a SyteOps module for showing site-wide messages to your visitors — 
 
 Banners ships as a SyteOps module. To use it:
 
-1. Go to **SyteOps → Admin** (or Other Options, depending on your setup) and enable the **Banners** module.
+1. Go to **SyteOps → Admin → Modules** and enable the **Banners** module.
 2. The **Site Banners** menu appears in the WordPress admin sidebar.
 
 If the module isn't active, there's nothing to configure and no banners are shown on the front end.
