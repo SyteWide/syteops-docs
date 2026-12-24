@@ -13,13 +13,13 @@ The AWS SES integration signals that your operation uses Amazon Simple Email Ser
 ## What the toggle does
 
 - Marks AWS SES as a supported email channel inside SyteOps.
-- Reveals the **AWS IAM Access Key** and **AWS IAM Access Key Secret** fields in the System / API tab.
-- Keeps your SES-related credentials (if configured in the System / API tab) available to FlowMattic as masked variables.
+- Reveals the **AWS IAM Access Key** and **AWS IAM Access Key Secret** fields in the Systems/API tab.
+- Keeps your SES-related credentials (if configured in the Systems/API tab) available to FlowMattic as masked variables.
 - Hides SES configuration fields from client-facing admin views when toggled off.
 
 ## Credential variables
 
-When AWS SES is on, the System / API tab shows two credential fields. Both are stored encrypted and synced to FlowMattic as masked variables. Each field has a copy button that copies the FlowMattic variable name so you can paste it straight into a workflow:
+When AWS SES is on, the Systems/API tab shows two credential fields. Both are stored encrypted and synced to FlowMattic as masked variables. Each field has a copy button that copies the FlowMattic variable name so you can paste it straight into a workflow:
 
 | Field | FlowMattic variable |
 | --- | --- |
@@ -31,15 +31,15 @@ The **AWS IAM Access Key Secret** field also offers a **Clear this value on save
 ## Setup
 
 1. Navigate to **SyteOps → Integrations**.
-2. Find **AWS SES** in the **Email & Delivery** category.
-3. Toggle it **ON** and click **Save Changes**.
+2. Find **AWS SES** in the **Email & Messaging** category.
+3. Toggle it **ON** and click **Save Integrations settings**.
 
 AWS SES is a SaaS / API integration — there's no WordPress plugin to detect, so turning the toggle on is enough.
 
 ## Connect AWS SES to your FlowMattic workflow
 
 1. In the AWS Console, create or locate the IAM user access key and secret you want to use (an IAM user with SES permissions).
-2. In the SyteOps **System / API** tab, paste them into the **AWS IAM Access Key** and **AWS IAM Access Key Secret** fields and click **Save Changes**.
+2. In the SyteOps **Systems/API** tab, paste them into the **AWS IAM Access Key** and **AWS IAM Access Key Secret** fields and click **Save Systems/API settings**.
 3. In FlowMattic, open the workflow that should send email.
 4. Add a step using **Webhook / HTTP Request** (or a dedicated AWS SES step if your FlowMattic version includes one):
    - Reference the synced variables `{{syteops_std_systm_aws_iam_access_key}}` and `{{syteops_std_systm_aws_iam_access_key_secret}}` (use each field's copy button), plus your target region.

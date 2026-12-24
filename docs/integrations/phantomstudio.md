@@ -54,7 +54,7 @@ Writes go through PhantomStudio's companion plugin, PhantomWP Connect, which thi
 
 ## Deploy automatically when content changes
 
-With the integration on, **System / API** also shows **Deploy when content changes** and **Deploy webhook address**. Switch it on and paste your project's Auto-Deploy Webhook address, and WordPress asks PhantomStudio to rebuild your site after a change, so you no longer paste a snippet into your theme.
+With the integration on, **Systems/API** also shows **Deploy when content changes** and **Deploy webhook address**. Switch it on and paste your project's Auto-Deploy Webhook address, and WordPress asks PhantomStudio to rebuild your site after a change, so you no longer paste a snippet into your theme.
 
 **What triggers a rebuild:**
 
@@ -98,19 +98,19 @@ If the switch is on but no valid address is saved, the screen says the switch is
 
 Only the 429 is tried again. Because SyteOps always sends the method, the secret header and the repository, a 400, 401 or 405 means the request was changed on the way or PhantomStudio changed how it accepts it: copy the address again. For a 403, regenerate the webhook URL in PhantomStudio and save it again; for a 404, check the repository name and the address.
 
-## The headless card on Systems / API
+## The headless card on Systems/API
 
-While the integration is on, every PhantomStudio setting sits in one card on **Systems / API**, in the order a pairing is set up. A status line at the top reads like the pairing status and names exactly what is missing, for example "Rebuilds off: auto-deploy is switched off" or "Rebuilds off: no webhook URL stored". An address with no usable secret or no usable repository part reads "Rebuilds off". When a rebuild call came back refused, it says what that answer means, in the same words as the table above.
+While the integration is on, every PhantomStudio setting sits in one card on **Systems/API**, in the order a pairing is set up. A status line at the top reads like the pairing status and names exactly what is missing, for example "Rebuilds off: auto-deploy is switched off" or "Rebuilds off: no webhook URL stored". An address with no usable secret or no usable repository part reads "Rebuilds off". When a rebuild call came back refused, it says what that answer means, in the same words as the table above.
 
 - **Pairing:** the integration state, the secret key (set or not, never shown), PhantomWP Connect, the frontend address and the headless switch.
 - **Rebuilds:** the auto-deploy switch, the saved webhook address shown as its host and a masked path (the secret part is never shown), the wait before a rebuild and the time and result of the last call.
-- **What the frontend gets:** the pages kept on WordPress, the store pages to build, the brand font and spacing, the brand colors switch, and the internal-traffic parameter and IndexNow state, which are set in Content Pipelines and shown here with a link.
+- **What the frontend gets:** the pages kept on WordPress, the store pages to build, the brand font and spacing, the brand colors switch, and the internal-traffic parameter and IndexNow state, shown here with a link to where they are set: the parameter in **Leads > Internal Traffic** while Leads is active (Content Pipelines otherwise), IndexNow in Content Pipelines.
 
 Every setting keeps its name and its saved value; the card only gathers them.
 
 ## Headless install
 
-If the public site is served by the PhantomStudio frontend, **System / API** shows two more settings while the integration is on:
+If the public site is served by the PhantomStudio frontend, **Systems/API** shows two more settings while the integration is on:
 
 - **This is a headless install.** The public site is served by the PhantomStudio frontend. WordPress serves the editor and the cart, checkout, account and receipt pages.
 - **Frontend address.** The https address of the frontend, with no path, for example `https://www.example.com`. It is not a secret, so it is shown as typed.
@@ -121,7 +121,7 @@ With the integration on, **This is a headless install** on and the frontend addr
 
 ### Brand colors on the shop and forms
 
-While the integration is on, System / API also shows **Write brand colors to the shop and form plugins**. It acts only while **This is a headless install** is on; a site that has never touched the box follows that switch, so it is on for a headless site and off for any other, and a choice you make is kept. With it on, the cart, checkout, account and form pages that WordPress still serves use the same five theme colors the frontend gets in `brand`, so the two look alike:
+While the integration is on, Systems/API also shows **Write brand colors to the shop and form plugins**. It acts only while **This is a headless install** is on; a site that has never touched the box follows that switch, so it is on for a headless site and off for any other, and a choice you make is kept. With it on, the cart, checkout, account and form pages that WordPress still serves use the same five theme colors the frontend gets in `brand`, so the two look alike:
 
 - The primary color becomes the shop's main color, button color and active outline; the button text is black or white, whichever reads better on it, and the button hover is a slightly darker or lighter shade of it.
 - The accent color becomes the shop's active-text color, the secondary color its secondary button and softer active outline, and the heading text color its main text color.
@@ -157,14 +157,14 @@ Each prints the same JSON the matching list sends to the frontend (the pages lef
 
 With a frontend address saved, the site lists one SEO record per published page at `/wp-json/syteops/v1/phantomstudio/seo?page=1&per_page=50`, so the frontend builds each page's head from what your team edits in its SEO plugin. Like the other lists it answers only to the project key, and with the integration off the address does not exist (a 404). Each record holds the page address, title, description, canonical address, search-engine visibility, social sharing text and image, and structured data, with every address of this site already on the frontend address. Only the SEO plugin that is turned on is read; with none, the page's own title, excerpt and address are used. Drafts, private pages, password-protected pages and the pages you leave out of the build never appear. For Rank Math and Squirrly SEO the structured data holds only what is saved on the page itself, not the site-wide entries those plugins add when a page is shown.
 
-The structured data leaves out the site search action and the address of each author, and any author page, because a frontend usually has no search page or author pages. If yours does, turn on **Frontend has a search page** or **Frontend has author pages** under Systems / API (both are off until you choose), and the records include them again. Images keep their addresses on this site.
+The structured data leaves out the site search action and the address of each author, and any author page, because a frontend usually has no search page or author pages. If yours does, turn on **Frontend has a search page** or **Frontend has author pages** under Systems/API (both are off until you choose), and the records include them again. Images keep their addresses on this site.
 
 ## Redirects for the frontend
 The site lists its redirects at `/wp-json/syteops/v1/phantomstudio/redirects?page=1&per_page=50`, so the frontend can serve them itself. It answers only to the project key, and with the integration off the address does not exist (a 404). Rules come from Redirection, Pretty Links and LinkCentral, whichever are running, as an old path, a new address (this site's addresses already on the frontend address), and a status. Only exact-path rules are listed; pattern rules, conditional rules and anything else a frontend cannot copy are named separately so nothing is lost silently. Disabled and trashed rules, and password-protected links, never appear. Rules that would loop (including redirects that circle back through other rules), sit on the home page, or are answered first by another rule are named separately too. When two plugins redirect the same path, the one a visitor reaches first wins (Pretty Links, then LinkCentral links with a prefix, then LinkCentral links without one, then Redirection) and the clash is reported.
 
 ## Forms for the frontend
 
-The site lists the forms you choose at `/wp-json/syteops/v1/phantomstudio/forms?page=1&per_page=50`, so the frontend can show them as its own forms. It answers only to the project key, and with the integration off the address does not exist (a 404). This works with Fluent Forms. A form is off until you turn it on: list its ID under **Forms to use on the frontend** in the PhantomStudio card on Systems / API (the card lists your forms with their IDs), or run `wp syteops phantomstudio forms enable <id>` (and `forms disable <id>`). Only published forms are listed.
+The site lists the forms you choose at `/wp-json/syteops/v1/phantomstudio/forms?page=1&per_page=50`, so the frontend can show them as its own forms. It answers only to the project key, and with the integration off the address does not exist (a 404). This works with Fluent Forms. A form is off until you turn it on: list its ID under **Forms to use on the frontend** in the PhantomStudio card on Systems/API (the card lists your forms with their IDs), or run `wp syteops phantomstudio forms enable <id>` (and `forms disable <id>`). Only published forms are listed.
 
 Each form comes with its fields in order (name, type, label, placeholder, whether it is required, choices, help text and simple limits), the submit button's text, what happens after sending (a message, or a page on the frontend address), and whether a honeypot or a captcha is set up. Nothing else is shared: notification emails, connected services, keys, entries and addresses of visitors are never included. A form that uses something the frontend cannot show natively (conditional fields, calculations, repeaters, file uploads, payments, several steps, address lookup and the like) lists those features, and the frontend then links to the form's page on WordPress instead. Double opt-in and admin approval count too, because the entry waits for a confirmation, and so do forms that register or update a WordPress user, conditional confirmations, CleanTalk spam checks and a confirmation that sends visitors to another site. So do a captcha, Fluent Forms' token-based spam protection and nonce checks: the frontend cannot answer them, so Fluent Forms would turn every entry away.
 
@@ -185,7 +185,7 @@ Turn Squirrly SEO's auto-indexing off on a headless backend, or its editor will 
 
 ## Pages the frontend does not build
 
-The cart, checkout, account and receipt pages of your store stay on WordPress, so the frontend must not build them. While the integration is on, the site lists them for the frontend at `/wp-json/syteops/v1/phantomstudio/exclusions`, an address that answers only to the project key (a signed-in administrator without the key is refused). Each store plugin that is active contributes its own pages (the second store also its order review page), and a page set to nothing is left out. An entry may be a page ID or a path; a pasted address of this site or of the frontend is cut down to its path, and capital letters are lowered. **System / API** has two more settings:
+The cart, checkout, account and receipt pages of your store stay on WordPress, so the frontend must not build them. While the integration is on, the site lists them for the frontend at `/wp-json/syteops/v1/phantomstudio/exclusions`, an address that answers only to the project key (a signed-in administrator without the key is refused). Each store plugin that is active contributes its own pages (the second store also its order review page), and a page set to nothing is left out. An entry may be a page ID or a path; a pasted address of this site or of the frontend is cut down to its path, and capital letters are lowered. **Systems/API** has two more settings:
 
 - **Also keep on WordPress.** The frontend does not build the pages listed here; enter page IDs or paths separated by commas.
 - **Build these store pages.** Store pages listed here are built by the frontend although they are excluded by default.
@@ -209,8 +209,8 @@ The answer is `{"schema":1,"settings":{...},"missing":[...]}`. A value the site 
 - `consent_posture` is the Lead Attribution consent mode as saved (`optout`, `optin` or `geo`), and only while Lead Attribution is active; with it off the value is listed in `missing`.
 - `internal_cookie` is the saved internal-traffic parameter name. The frontend's convention gives the cookie the same name as the parameter.
 - `lead_tracking` is what the frontend needs to run the lead tracker: the tracker and consent script addresses, the ingest, bootstrap and jurisdiction addresses, the enabled goals, the consent settings, and how many days the first-touch cookie lasts. It is left out while Lead Attribution is inactive.
-- `frontend_routes` says whether the frontend has a search page and author pages (`search` and `author`, both false until you turn them on under Systems / API).
-- `brand` is the company name, the five theme colors (valid hex colors only), and the font and spacing you set under Systems / API (Brand font and Brand spacing, shown while the PhantomStudio integration is on). The font is a CSS font stack such as `"Inter", system-ui, sans-serif`; the spacing is a number with px, rem or em, such as `4px` or `0.25rem`. A value that is not valid is not saved, and the one you had stays. Changing either asks for a rebuild.
+- `frontend_routes` says whether the frontend has a search page and author pages (`search` and `author`, both false until you turn them on under Systems/API).
+- `brand` is the company name, the five theme colors (valid hex colors only), and the font and spacing you set under Systems/API (Brand font and Brand spacing, shown while the PhantomStudio integration is on). The font is a CSS font stack such as `"Inter", system-ui, sans-serif`; the spacing is a number with px, rem or em, such as `4px` or `0.25rem`. A value that is not valid is not saved, and the one you had stays. Changing either asks for a rebuild.
 
 The frontend must hand the tracker its settings itself, as `window.SyteOpsLeads` before it loads the tracker script, using the camelCase names the tracker reads: `ingest_url` is `ingestUrl`, `bootstrap_url` is `bootstrapUrl`, `wpfp_mirror` is `wpfpMirror`, `reveal_desktop_only` is `revealDesktopOnly`, `attr_cookie_days` is `attrCookieDays` (how many days the first-touch cookie lasts), `goals` stays `goals`, and `consent` stays `consent` with `jurisdiction_url` moved inside it as `jurisdictionUrl` and `full_picture` as `fullPicture`. `tracker_src` and `consent_src` are the two script addresses (load the consent script first). `full_picture` is always `false` here, because the consent plugin does not run on a headless frontend and `true` would stop the tracker from ever firing.
 
@@ -221,7 +221,7 @@ When the site uses Squirrly SEO (and Yoast is not running), the frontend's proje
 
 ## Originating post for Lead Attribution
 
-With Lead Attribution active, the frontend's project-key requests for posts and other content (and the site's own count requests for `expected-pages`, which ask for ids only) carry one more value on each item that counts as an originating post: `syteops_originating_post`, the item's address on the frontend without the host (for example `/how-to/`). It is there only for a published item without a password, of a type checked under **Leads → Settings → Consent & privacy → Originating post types** (blog posts by default). Drafts, scheduled, private and password-protected items never carry it, and neither does a page the frontend does not build (an excluded page). Visitors, and signed-in users without the project key, never receive it.
+With Lead Attribution active, the frontend's project-key requests for posts and other content (and the site's own count requests for `expected-pages`, which ask for ids only) carry one more value on each item that counts as an originating post: `syteops_originating_post`, the item's address on the frontend without the host (for example `/how-to/`). It is there only for a published item without a password, of a type checked under **Leads → Settings → Consent & Privacy → Originating post types** (blog posts by default). Drafts, scheduled, private and password-protected items never carry it, and neither does a page the frontend does not build (an excluded page). Visitors, and signed-in users without the project key, never receive it.
 
 The frontend must pass it to the lead tracker on that item's page only, as `originatingPost` in `window.SyteOpsLeads` next to the other tracker settings:
 
@@ -376,9 +376,9 @@ Turn on **Use this site's breakpoints in the preview** in Content Pipelines → 
 
 1. In PhantomStudio, open the project's WordPress settings and connect your site.
 2. Expand **Security** and copy the secret key. It starts with `pwp_`.
-3. In WordPress, go to **Integrations** and find **PhantomStudio** in the **SEO & Content** category.
-4. Toggle it **ON** and click **Save Changes**.
-5. Open **System / API**, paste the key into **PhantomStudio Secret Key**, and save. Leave the field blank on later saves to keep the stored key.
+3. In WordPress, go to **Integrations** and find **PhantomStudio** in the **SEO & Analytics** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
+5. Open **Systems/API**, paste the key into **PhantomStudio Secret Key**, and save. Leave the field blank on later saves to keep the stored key.
 
 With REST API restriction off, your REST API is reachable either way, but the key still matters: it is what gives PhantomStudio the read access above and lets it read author details past User Enumeration Defense.
 

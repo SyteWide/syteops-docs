@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "syteops_version": "1.8.000",
+    "syteops_version": "2.0.000",
     "operations": [
         {
             "resource": "users",
@@ -122,7 +122,7 @@
                 },
                 "kitchen_member_id": {
                     "type": "string",
-                    "description": "This person's Kitchen member id (`u_` and letters or digits, never an email): the running Kitchen card is assigned to the person set under Record actions as. '' clears it. Anything else is 422 and nothing is written. Writes need the Kitchen integration on (409 integration_off); the stored value is kept while it is off. Site-local; shown on the Users screen only."
+                    "description": "This person's Kitchen member id (`u_` and letters or digits, never an email): the running Kitchen card is assigned to the person set under Record actions as. '' clears it. Anything else is 422 and nothing is written. Writes need the Kitchen integration on (409 integration_off); the stored value is kept while it is off. Site-local; shown on the Roles & Users screen only."
                 },
                 "confirm": {
                     "type": "boolean",
@@ -234,7 +234,7 @@
                 },
                 "kitchen_member_id": {
                     "type": "string",
-                    "description": "This person's Kitchen member id (`u_` and letters or digits, never an email): the running Kitchen card is assigned to the person set under Record actions as. '' clears it. Anything else is 422 and nothing is written. Writes need the Kitchen integration on (409 integration_off); the stored value is kept while it is off. Site-local; shown on the Users screen only."
+                    "description": "This person's Kitchen member id (`u_` and letters or digits, never an email): the running Kitchen card is assigned to the person set under Record actions as. '' clears it. Anything else is 422 and nothing is written. Writes need the Kitchen integration on (409 integration_off); the stored value is kept while it is off. Site-local; shown on the Roles & Users screen only."
                 },
                 "confirm": {
                     "type": "boolean",
@@ -991,7 +991,7 @@
         {
             "resource": "leads",
             "action": "list",
-            "summary": "List captured leads (paginated; filter by source/since). Test leads (made by leads.create with test true or by a signed RingTonic test delivery) are left out unless include_test is true.",
+            "summary": "List captured leads (paginated; filter by source/since). Test leads (made by leads.create with test true or by a signed RingTonic test delivery) are left out unless include_test is true. Spam leads (Unqualified with a spam-type reason: spam, spam_form, spam_call or robocall) are left out unless include_spam is true. A lead whose linked callbacks are all hidden from the asker by the never-rang or Likely Spam rule (only while call emails are not Off; the Callbacks card hides the same rows) is left out of items and total, as if it did not exist; a lead with no linked callback, or with one the asker can see, is listed. An API key has no person and is answered as someone outside every never-rang audience, a signed-in person as themselves.",
             "params": {
                 "per_page": {
                     "type": "integer"
@@ -1011,11 +1011,17 @@
                     "required": false,
                     "literal": true,
                     "description": "true also lists test leads (each row says test true). Default false: test leads are left out of items and total. Only JSON true switches it on."
+                },
+                "include_spam": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "true also lists spam leads (each row carries its status_reason). Default false: spam leads are left out of items and total. Only JSON true switches it on."
                 }
             },
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {schema (2), items[]: {id, ref, source, campaign, status, status_reason, event_count, first_seen, rt_contact_id, score, tier, tier_manual, test, deal_value_cents, deal_currency, last_status_change_at}, total, page, per_page}; an answer without schema is the older shape without the last three row fields; deal_value_cents is a whole number of cents, or null when no deal value was set (a set 0 stays 0), and deal_currency is null exactly when deal_value_cents is; last_status_change_at is an ISO 8601 UTC time from the status history, or null when the lead has none; score is a whole number, or null when the lead was never scored (never 0); tier is the tier slug, or null when the lead is unscored or has no tier; tier_manual is true only when the tier was set by hand with leads.set_tier; status_reason is spam on an Unqualified lead marked spam and an empty string on every other lead (spam is a reason on the unqualified status, never a sixth status); test is true only on a test lead (always false unless include_test is true); no name, email, phone or message"
+            "returns": "data: {schema (3), items[]: {id, ref, source, campaign, status, status_reason, event_count, first_seen, rt_contact_id, score, tier, tier_manual, test, deal_value_cents, deal_currency, last_status_change_at, retained_profit_cents, retained_profit_currency}, total, page, per_page}; an answer with schema 2 lacks the last two row fields, and one without schema is the older shape without deal_value_cents, deal_currency and last_status_change_at too; retained_profit_cents is a signed whole number in the currency's smallest unit (negative is a loss), or null when none was set (a set 0 stays 0), and retained_profit_currency is the currency the deal value shares, null exactly when retained_profit_cents is; deal_value_cents is a whole number of cents, or null when no deal value was set (a set 0 stays 0), and deal_currency is null exactly when deal_value_cents is; last_status_change_at is an ISO 8601 UTC time from the status history, or null when the lead has none; score is a whole number, or null when the lead was never scored (never 0); tier is the tier slug, or null when the lead is unscored or has no tier; tier_manual is true only when the tier was set by hand with leads.set_tier; status_reason is the reason key on an Unqualified lead that has one (spam, spam_form, spam_call, robocall or another reason) and an empty string on every other lead (spam is a reason on the unqualified status, never a sixth status; spam rows appear only with include_spam true); test is true only on a test lead (always false unless include_test is true); no name, email, phone or message"
         },
         {
             "resource": "leads",
@@ -1040,7 +1046,7 @@
         {
             "resource": "leads",
             "action": "get",
-            "summary": "Get one lead with attribution, event timeline, chain status, and the history of who or what set each status. A test lead is returned by id like any lead, with test true. For a connected tool (an API key, an Application Password or the MCP) every page and referrer address is returned without its query string and fragment, and each event row has no payload and no ip_hash; the UTM tags and click ids are still in their own fields. A signed-in person is answered in full.",
+            "summary": "Get one lead with attribution, event timeline, chain status, and the history of who or what set each status. A test lead is returned by id like any lead, with test true. For a connected tool (an API key, an Application Password or the MCP) every page and referrer address is returned without its query string and fragment, and each event row has no payload and no ip_hash; the UTM tags and click ids are still in their own fields. A signed-in person is answered in full. A lead whose linked callbacks are all hidden from the asker by the never-rang or Likely Spam rule (as on the Callbacks card; an API key is answered as someone outside every never-rang audience) is 404 not_found, as if it did not exist.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1051,12 +1057,12 @@
             },
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {id, ref, source, campaign, status, status_reason (spam or an empty string), event_count, first_seen, rt_contact_id, score, tier, tier_manual, test, attribution, events[], chain:{ok,count,broken_at,reason}, status_log[]: {from,to,at,by,via,ev?,r?}}; score and tier are null when the lead was never scored; tier_manual is true only when the tier was set by hand with leads.set_tier; status_log is oldest first (newest 50); at is a unix time; by is user:<id>, manage:user:<id>, manage:key, callbacks:user:<id>, ringtonic or system; via is admin, manage, callbacks, ringtonic_lead_qualified, ringtonic_stage or capture; ev is the RingTonic event id when there is one; r is the status reason after the change (spam, or an empty string when the change cleared it) and is present only on an entry that changed the reason; empty when the lead has no recorded change (it predates the log or was imported)"
+            "returns": "data: {id, ref, source, campaign, status, status_reason (spam or an empty string), event_count, first_seen, rt_contact_id, score, tier, tier_manual, test, deal_value_cents, deal_currency, last_status_change_at, retained_profit_cents, retained_profit_currency (each null when unset), attribution, events[], chain:{ok,count,broken_at,reason}, status_log[]: {from,to,at,by,via,ev?,r?}}; score and tier are null when the lead was never scored; tier_manual is true only when the tier was set by hand with leads.set_tier; status_log is oldest first (newest 50); at is a unix time; by is user:<id>, manage:user:<id>, manage:key, callbacks:user:<id>, ringtonic or system; via is admin, manage, callbacks, ringtonic_lead_qualified, ringtonic_stage or capture; ev is the RingTonic event id when there is one; r is the status reason after the change (spam, or an empty string when the change cleared it) and is present only on an entry that changed the reason; empty when the lead has no recorded change (it predates the log or was imported)"
         },
         {
             "resource": "leads",
             "action": "export",
-            "summary": "Export the lead ledger as structured rows, newest first (optionally since a datetime). At most 2000 leads are returned; truncated says whether more matched. A row carries no name, email, phone or message. Test leads are left out unless include_test is true. For a connected tool (an API key, an Application Password or the MCP) each row's attribution addresses (landing, referrer, first_landing, originating_post) come without their query string and fragment, as leads.get gives them; the UTM tags and click ids are still in their own fields. A signed-in person gets the addresses as stored.",
+            "summary": "Export the lead ledger as structured rows, newest first (optionally since a datetime). At most 2000 leads are returned; truncated says whether more matched. A row carries no name, email, phone or message. Test leads are left out unless include_test is true. For a connected tool (an API key, an Application Password or the MCP) each row's attribution addresses (landing, referrer, first_landing, originating_post) come without their query string and fragment, as leads.get gives them; the UTM tags and click ids are still in their own fields. A signed-in person gets the addresses as stored. A lead whose linked callbacks are all hidden from the asker by the never-rang or Likely Spam rule (as on the Callbacks card; an API key is answered as someone outside every never-rang audience) is left out of rows, count and truncated.",
             "params": {
                 "since": {
                     "type": "string"
@@ -1070,12 +1076,12 @@
             },
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {rows[]: {id, ref, source, campaign, status, status_reason, event_count, first_seen, rt_contact_id, score, tier, tier_manual, test, tier_label, deal_value_cents, deal_currency, last_status_change_at, last_call_duration_s, call_source, attribution: {landing, referrer, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, fbclid, msclkid, gbraid, wbraid, ttclid, li_fat_id, first_landing, originating_post, link_owner, link_owner_slot, link_kind, link_id, ft_via}}, count, truncated}; score is a whole number, or null when the lead was never scored (never 0); tier and tier_label are null when unscored or empty; tier_manual is true only when the tier was set by hand with leads.set_tier; status_reason is spam on an Unqualified lead marked spam, else an empty string; deal_value_cents is a whole number in the currency's smallest unit, or null when no deal value was set, and deal_currency is the ISO code, or null when deal_value_cents is null; last_status_change_at is ISO 8601 UTC from the lead's status log, or null when the lead has no log (never a guessed date); last_call_duration_s is the last recorded call length in seconds, or null; truncated is true only when more leads matched than the 2000 returned"
+            "returns": "data: {rows[]: {id, ref, source, campaign, status, status_reason, event_count, first_seen, rt_contact_id, score, tier, tier_manual, test, tier_label, deal_value_cents, deal_currency, last_status_change_at, retained_profit_cents, retained_profit_currency, last_call_duration_s, call_source, attribution: {landing, referrer, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, fbclid, msclkid, gbraid, wbraid, ttclid, li_fat_id, first_landing, originating_post, link_owner, link_owner_slot, link_kind, link_id, ft_via}}, count, truncated}; score is a whole number, or null when the lead was never scored (never 0); tier and tier_label are null when unscored or empty; tier_manual is true only when the tier was set by hand with leads.set_tier; status_reason is spam on an Unqualified lead marked spam, else an empty string; deal_value_cents is a whole number in the currency's smallest unit, or null when no deal value was set, and deal_currency is the ISO code, or null when deal_value_cents is null; retained_profit_cents is a signed whole number in the smallest unit (negative is a loss) or null, and retained_profit_currency is the shared currency or null exactly when it is; last_status_change_at is ISO 8601 UTC from the lead's status log, or null when the lead has no log (never a guessed date); last_call_duration_s is the last recorded call length in seconds, or null; truncated is true only when more leads matched than the 2000 returned"
         },
         {
             "resource": "leads",
             "action": "verify",
-            "summary": "Verify the tamper-evident integrity chain for a lead. chain.reason is null when ok (imported_source_key when imported events verified with the source site's key), else fork (two events saved at the same instant linked to one earlier event; each intact), mismatch (an edited event or another site's key), imported_mismatch (an imported event altered since export), imported_no_key (imported without the source key; cannot be re-verified) or no_key.",
+            "summary": "Verify the tamper-evident integrity chain for a lead. chain.reason is null when ok (imported_source_key when imported events verified with the source site's key), else fork (two events saved at the same instant linked to one earlier event; each intact), mismatch (an edited event or another site's key), imported_mismatch (an imported event altered since export), imported_no_key (imported without the source key; cannot be re-verified) or no_key. A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1096,6 +1102,15 @@
             "destructive": false,
             "capability": "manage_options",
             "returns": "data: {skip_marked, mark_configured, param (the query parameter that marks a browser, empty for none, '[set]' to a connected tool), param_source (leads, review_settings or none), mark_days, mark_words (one sentence on what a mark does now), dropped, last_dropped_at, signal_cookie, hide_tap_only, test_mail_route_all, test_mail_dropped, test_mail_last_dropped_at, user_agent_rules (list of {rule, matches, short})}"
+        },
+        {
+            "resource": "leads",
+            "action": "spam_suggestions",
+            "summary": "A dry run of the suggest-only spam rules: which rules are on, the voicemail cutoff, whether suggested leads are left off the open lists, and the leads a rule would list now, as ids only. Rule call_no_menu (setting spam_suggest_call_no_menu, default on) lists New calls that left the phone menu with no choice, nobody answered, and the caller hung up or left a voicemail with no words no longer than spam_suggest_vm_max_seconds (0 to 120, default 10); it never lists a lead with a form, a deal value or retained profit, a status set by hand, a test lead, one already spam or excluded, or a caller who came back another way. Switches are read and changed through leads.settings_get and leads.settings_set (also open_leads_hide_spam_suggested, default off). Nothing is marked: marking is a person's Apply selected on the Leads screen, each one undone with Not spam. No personal data.",
+            "params": [],
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {rules (list of {id, on, reason}), hide_from_open_lists, vm_max_seconds, count, ids (list of {id, rule})}"
         },
         {
             "resource": "leads",
@@ -1142,7 +1157,7 @@
         {
             "resource": "leads",
             "action": "ringtonic_status",
-            "summary": "Report the RingTonic receiver's health: module/integration state, whether it is ready to receive deliveries, observe mode, delivery counters, and stored-secret fingerprints. Also the calls key (present, fingerprint, RingTonic key id), what it can read (call-logs:read and tracking-numbers read: ok, missing_scope, invalid_key, rate_limited, error, not_checked, no_key or integration_off; calls:place is never probed, because only a real call would test it) and the caller-ID number with its state (unset, unknown, not_found, calls_disabled, ready) from the last tracking-number read. Also events_required (the webhook events a site should subscribe), events_seen (when each of them last arrived signed, noted at most once a day; absent: never) and test_list (how many test-caller numbers are listed and how many are stale because the site keys changed, so they match nothing; null while the Leads module is not loaded) and call_menu (problem counts of the phone-menu wait, only those that happened, each {n, at}: tags_unreadable, tag_unknown, hold_failed, hold_no_cron, hold_run_failed, hold_gave_up, held_lost, route_late; route_late also carries max_secs, the most seconds after the call's first event a decision was made, and how, cron or delivery), lines_seen (a list of {uuid, name}: campaign ids and names seen on calls, with every run of 7 or more digits in a name shown as [number]) and call_email ({mode: off, preview or live, counts: {code: n}} of the call email's problems, closed_no_email among them (a call row closed with no email and nothing sent; it should stay absent), and closed_no_email_last_at: the time of the last one, null when none; null while the Leads module is not loaded) and call_source ({mode: off or on, lines: the number of valid rows, taps_stored: the website taps kept now, calls_settled: the calls whose website source is settled and still kept (a week at most), matching: whether SyteOps matches calls now (mode on and a valid row)}: counts only, never a tap or a result) and callbacks_checklist (what callbacks and placing calls still need, one row per requirement, the same rows and words as the RingTonic: callbacks card: key, scope callbacks or calling, ok, text, fix (what to do), where (ringtonic_card, leads_contact, users, integrations or modules), target (a field id on the Leads screen, the id of the RingTonic: calls or RingTonic: callbacks card, syteops-leads-ringtonic-calls or syteops-leads-ringtonic-callbacks, while a wp-config constant supplies the value, or empty), blockers (the tokens that open it), waits_on (the key of the row it depends on, or empty: while that row is open so is this one, with that row's fix); states only, never a secret). Also the call email health, all additive: last_call_event_at (Unix time of the last signed delivery of a call event, never form.submitted or a test send; null until one), last_error_at (Unix time a handler threw on a signed delivery; null if never; the unverified \"Not configured\" error is not stamped), queue ({queued: call email rows waiting, overdue: those more than 120 seconds past their due time or claimed more than 600 seconds ago (the watchdog's rule), oldest_age: seconds since the oldest waiting row was written}: counts only, capped at 5000 rows), watchdog_beat_at (Unix time the watchdog last ran; null if never) and cron_alive (the judge that decides whether the phone-menu wait may start: false means WP-Cron is not running the watchdog; null while the Leads module is not loaded). A stale cron cannot email on its own, because the watchdog is what sends; a deactivated plugin shows only as a failing GET/HEAD probe of the receiver. Also spam_withheld ({total: calls the spam block has withheld on this site, last_at: the ISO time of the latest, today: withheld on the current site day, daily_email: off, no_admin or ready, the state of the `call_spam_daily` email to the call admin, last_sent: the unix time of the newest daily email or 0, last_result: sent, failed, skipped or never for the newest finished day that had calls}: counts, times and state words, never a caller; the count is kept whether or not the email is on). Also alerts ({overdue, errors, send_failed, quiet, receiver_key (any of the three RingTonic keys, the webhook signing secret, the API key and the calls key, was there once and now reads unset or undecryptable: for the webhook secret a signed delivery arrived, for any of them an earlier check of this alert saw it readable; a key cleared on purpose (the Leads screen's remove box, or `wp syteops systems-api set` with a JSON null) is forgotten, and evidence from before that clear no longer counts; receiver_key_slots lists the slot names now lost, never a value; receiver_key_unsure_slots those of them known only from a record (a signed delivery), never seen readable by the alert, whose email claims no certainty; it works with call emails off): each off (its switch), no_admin (on, nobody who can be emailed), watching (on, nothing wrong), held (a problem is open and its email has not gone: outside the window, or being retried), held_gap (open and waiting out the 6-hour gap since that kind's last email, or its 3-a-day cap), stuck (its send claim has sat unsettled for over an hour), sent (its email went and the problem is still open) or gave_up; window: always or business; admin_ready: whether the call admin can be emailed; open_incidents: how many problems are open; last_alert_at: the unix time of the newest alert email or null}: the failure alert emails to the call admin, switched by call_alert_overdue, call_alert_errors, call_alert_send_failed, call_alert_quiet and call_alert_receiver_key (booleans, default false), call_alert_window (always or business, default always) and call_alert_quiet_hours (24 to 720, default 72) through leads.settings_get and leads.settings_set; state words, counts and times only). Also crm_push_alert ({enabled: the `crm_push_alert` switch, boolean default false, set through leads.settings_get and leads.settings_set, state: off, no_admin, watching, waiting or held_cap, admin_ready: the call admin can be emailed, waiting: alerts not yet sent, last_alert_at: the unix time of the newest alert or null, last_alert_ref: the form entry number of the newest alert or an empty string, alerts_sent: a count, last_failure_reason: one word from a fixed list or an empty string, last_failure_at: a unix time or null, dropped: how many failures were never alerted because the 200-mark ledger could not yet evict one}: the one email to the call admin when a lead fails to reach RingTonic for good, with no personal data; it tells them and does not retry or fix the lead; switching it off gives up the alerts still waiting). Also contact_push ({failed, queued, without_contact_id}: pushes that ended failed (send them again with leads.rt_contact_resend), pushes still queued, and leads with no RingTonic contact id, which is not the same as a failed push because a call binds its lead later; counts only), attention ([{key, text}]: what on the push side needs a person, built from crm_push_alert, contact_fallback and contact_forms of the same read, such as crm_alert_no_admin when the failure alert is on and no call admin can be emailed; empty when nothing does; counts and words only), contact_forms ({checked, forms[]: {form_id, form_missing, stale[]: {slot, field}, name (unmapped, stale or an empty string)}}: the RingTonic contact map of each switched-on form against the live fields of the form; checked is false when the forms could not be read; slot words and field keys only), contact_fallback ({enabled: the `ringtonic_contact_fallback` switch, boolean default false, turned ON through leads.settings_set with confirm:true and OFF without it, cap: the `ringtonic_contact_fallback_cap` entries per hour, integer 1 to 200 default 20, queued, sent, failed, skipped: counts of the last 30 days, capped_this_hour: entries refused by the cap this hour, last_attempt_at: a unix time or null, last_reason: one word or an empty string}: the RingTonic contact sent from the stored form entry when no lead could be saved for it, never for a held, spam, test or internal entry; counts and times only, no personal data). Also unlisted ({mode: default, admin or ignore, the `call_email_unlisted` setting for a call on a campaign with no phone line row, effective: admin only when mode is admin AND the call admin can be emailed, ignore only when mode is ignore AND call emails are Live AND at least one line row exists, else default (so mode admin or ignore with effective default is the fallback), notice: off, no_admin or ready, the state of the `call_email_unlisted_notice` email, seen_count: campaigns noted (at most 50), last_seen_at: the ISO time of the newest sighting or an empty string, admin_ready: the call admin can be emailed, lines_unbound: [{row, name (long digit runs masked), state (bindable, no_id_seen, several_ids, id_claimed or duplicate_name), ids, uuid}] the phone line rows with a name and no campaign id (apply with leads.call_lines_bind), lines_autobind: the call_email_lines_autobind switch, last_autobind: {row, at} of the last bind it made or null}: the phone line rows' own names (the campaign name each waits for, every run of 7 or more digits masked as [number]) and a bindable row's campaign id in lines_unbound; everything else is state words, counts and times, never a phone number or a caller). Also landing_path ({enabled: whether the Landing page row of call emails is on (call_email_landing_path, boolean, default false, through leads.settings_get and leads.settings_set), last_shown_at: the unix time a Landing page row last went out in a real call email, set once a message was taken for a recipient and never when it was only built or refused, null if never}: a switch and a time, never a path; a Test or Preview email does not set it). Also ai_summary ({enabled: the AI summary switch (call_email_ai_summary), provider: ready or none (the Leads AI area can run), today_count and cap: the AI summaries asked for today and the daily limit (call_email_ai_summary_cap), skipped_today: calls the limit skipped today, last_ok_at: unix time or null, last_error_reason: a reason word or null, notice_today: none, claimed, sent, failed or no_admin (the once-a-day email to the call admin when the limit skipped calls)}: counts, times and words, never a call, a number or the AI text). Never returns a secret value.",
+            "summary": "Report the RingTonic receiver's health: module/integration state, whether it is ready to receive deliveries, observe mode, delivery counters, and stored-secret fingerprints. Also the calls key (present, fingerprint, RingTonic key id), what it can read (call-logs:read and tracking-numbers read: ok, missing_scope, invalid_key, rate_limited, error, not_checked, no_key or integration_off; calls:place is never probed, because only a real call would test it) and the caller-ID number with its state (unset, unknown, not_found, calls_disabled, ready) from the last tracking-number read. Also events_required (the webhook events a site should subscribe), events_seen (when each of them last arrived signed, noted at most once a day; absent: never) and test_list (how many test-caller numbers are listed and how many are stale because the site keys changed, so they match nothing; null while the Leads module is not loaded) and call_menu (problem counts of the phone-menu wait, only those that happened, each {n, at}: tags_unreadable, tag_unknown, hold_failed, hold_no_cron, hold_run_failed, hold_gave_up, held_lost, route_late; route_late also carries max_secs, the most seconds after the call's first event a decision was made, and how, cron or delivery), lines_seen (a list of {uuid, name}: campaign ids and names seen on calls, with every run of 7 or more digits in a name shown as [number]) and call_email ({mode: off, preview or live, counts: {code: n}} of the call email's problems, closed_no_email among them (a call row closed with no email and nothing sent; it should stay absent), and closed_no_email_last_at: the time of the last one, null when none; null while the Leads module is not loaded) and call_source ({mode: off or on, lines: the number of valid rows, taps_stored: the website taps kept now, calls_settled: the calls whose website source is settled and still kept (a week at most), matching: whether SyteOps matches calls now (mode on and a valid row)}: counts only, never a tap or a result) and callbacks_checklist (what callbacks and placing calls still need, one row per requirement, the same rows and words as the RingTonic: Callbacks card: key, scope callbacks or calling, ok, text, fix (what to do), where (ringtonic_card, leads_contact, users, integrations or modules), target (a field id on the Leads screen, the id of the RingTonic: calls or RingTonic: Callbacks card, syteops-leads-ringtonic-calls or syteops-leads-ringtonic-callbacks, while a wp-config constant supplies the value, or empty), blockers (the tokens that open it), waits_on (the key of the row it depends on, or empty: while that row is open so is this one, with that row's fix); states only, never a secret). Also the call email health, all additive: last_call_event_at (Unix time of the last signed delivery of a call event, never form.submitted or a test send; null until one), last_error_at (Unix time a handler threw on a signed delivery; null if never; the unverified \"Not configured\" error is not stamped), queue ({queued: call email rows waiting, overdue: those more than 120 seconds past their due time or claimed more than 600 seconds ago (the watchdog's rule), oldest_age: seconds since the oldest waiting row was written}: counts only, capped at 5000 rows), watchdog_beat_at (Unix time the watchdog last ran; null if never) and cron_alive (the judge that decides whether the phone-menu wait may start: false means WP-Cron is not running the watchdog; null while the Leads module is not loaded). A stale cron cannot email on its own, because the watchdog is what sends; a deactivated plugin shows only as a failing GET/HEAD probe of the receiver. Also spam_withheld ({total: calls the spam block has withheld on this site, last_at: the ISO time of the latest, today: withheld on the current site day, daily_email: off, no_admin or ready, the state of the `call_spam_daily` email to the call admin, last_sent: the unix time of the newest daily email or 0, last_result: sent, failed, skipped or never for the newest finished day that had calls}: counts, times and state words, never a caller; the count is kept whether or not the email is on). Also alerts ({overdue, errors, send_failed, quiet, receiver_key (any of the three RingTonic keys, the webhook signing secret, the API key and the calls key, was there once and now reads unset or undecryptable: for the webhook secret a signed delivery arrived, for any of them an earlier check of this alert saw it readable; a key cleared on purpose (the Leads screen's remove box, or `wp syteops systems-api set` with a JSON null) is forgotten, and evidence from before that clear no longer counts; receiver_key_slots lists the slot names now lost, never a value; receiver_key_unsure_slots those of them known only from a record (a signed delivery), never seen readable by the alert, whose email claims no certainty; it works with call emails off): each off (its switch), no_admin (on, nobody who can be emailed), watching (on, nothing wrong), held (a problem is open and its email has not gone: outside the window, a no-calls problem on a weekend with its weekend switch on, or being retried), held_gap (open and waiting out the 6-hour gap since that kind's last email, or its 3-a-day cap), stuck (its send claim has sat unsettled for over an hour), sent (its email went and the problem is still open) or gave_up; window: always or business; admin_ready: whether the call admin can be emailed; open_incidents: how many problems are open; last_alert_at: the unix time of the newest alert email or null}: the failure alert emails to the call admin, switched by call_alert_overdue, call_alert_errors, call_alert_send_failed, call_alert_quiet, call_alert_quiet_weekends (leaves Saturday and Sunday, site time, out of the no-calls hours and holds that email until Monday) and call_alert_receiver_key (booleans, default false), call_alert_window (always or business, default always) and call_alert_quiet_hours (24 to 720, default 72) through leads.settings_get and leads.settings_set; state words, counts and times only). Also crm_push_alert ({enabled: the `crm_push_alert` switch, boolean default false, set through leads.settings_get and leads.settings_set, state: off, no_admin, watching, waiting or held_cap, admin_ready: the call admin can be emailed, waiting: alerts not yet sent, last_alert_at: the unix time of the newest alert or null, last_alert_ref: the form entry number of the newest alert or an empty string, alerts_sent: a count, last_failure_reason: one word from a fixed list or an empty string, last_failure_at: a unix time or null, dropped: how many failures were never alerted because the 200-mark ledger could not yet evict one}: the one email to the call admin when a lead fails to reach RingTonic for good, with no personal data; it tells them and does not retry or fix the lead; switching it off gives up the alerts still waiting). Also contact_push ({failed, queued, without_contact_id}: pushes that ended failed (send them again with leads.rt_contact_resend), pushes still queued, and leads with no RingTonic contact id, which is not the same as a failed push because a call binds its lead later; counts only), attention ([{key, text}]: what on the push side needs a person, built from crm_push_alert, contact_fallback and contact_forms of the same read, such as crm_alert_no_admin when the failure alert is on and no call admin can be emailed; empty when nothing does; counts and words only), contact_forms ({checked, forms[]: {form_id, form_missing, stale[]: {slot, field}, name (unmapped, stale or an empty string)}}: the RingTonic contact map of each switched-on form against the live fields of the form; checked is false when the forms could not be read; slot words and field keys only), contact_fallback ({enabled: the `ringtonic_contact_fallback` switch, boolean default false, turned ON through leads.settings_set with confirm:true and OFF without it, cap: the `ringtonic_contact_fallback_cap` entries per hour, integer 1 to 200 default 20, queued, sent, failed, skipped: counts of the last 30 days, capped_this_hour: entries refused by the cap this hour, last_attempt_at: a unix time or null, last_reason: one word or an empty string}: the RingTonic contact sent from the stored form entry when no lead could be saved for it, never for a held, spam, test or internal entry; counts and times only, no personal data). Also unlisted ({mode: default, admin or ignore, the `call_email_unlisted` setting for a call on a campaign with no phone line row, effective: admin only when mode is admin AND the call admin can be emailed, ignore only when mode is ignore AND call emails are Live AND at least one line row exists, else default (so mode admin or ignore with effective default is the fallback), notice: off, no_admin or ready, the state of the `call_email_unlisted_notice` email, seen_count: campaigns noted (at most 50), last_seen_at: the ISO time of the newest sighting or an empty string, admin_ready: the call admin can be emailed, lines_unbound: [{row, name (long digit runs masked), state (bindable, no_id_seen, several_ids, id_claimed or duplicate_name), ids, uuid}] the phone line rows with a name and no campaign id (apply with leads.call_lines_bind), lines_autobind: the call_email_lines_autobind switch, last_autobind: {row, at} of the last bind it made or null}: the phone line rows' own names (the campaign name each waits for, every run of 7 or more digits masked as [number]) and a bindable row's campaign id in lines_unbound; everything else is state words, counts and times, never a phone number or a caller). Also landing_path ({enabled: whether the Landing page row of call emails is on (call_email_landing_path, boolean, default false, through leads.settings_get and leads.settings_set), last_shown_at: the unix time a Landing page row last went out in a real call email, set once a message was taken for a recipient and never when it was only built or refused, null if never}: a switch and a time, never a path; a Test or Preview email does not set it). Also ai_summary ({enabled: the AI summary switch (call_email_ai_summary), provider: ready or none (the Leads AI area can run), today_count and cap: the AI summaries asked for today and the daily limit (call_email_ai_summary_cap), skipped_today: calls the limit skipped today, last_ok_at: unix time or null, last_error_reason: a reason word or null, notice_today: none, claimed, sent, failed or no_admin (the once-a-day email to the call admin when the limit skipped calls)}: counts, times and words, never a call, a number or the AI text). Never returns a secret value.",
             "params": {
                 "probe": {
                     "type": "boolean",
@@ -1157,7 +1172,7 @@
         {
             "resource": "leads",
             "action": "set_status",
-            "summary": "Set a lead's pipeline status (New/Contacted/Qualified/Unqualified/Customer). Used by the RingTonic inbound reconcile; recorded as inbound so it does not echo back to RingTonic. Optionally also sets the lead's deal value (value_cents, in the smallest currency unit, plus an optional ISO 4217 currency — defaults to the site's configured deal currency). Spam is a reason on the Unqualified status, never a sixth status: reason spam marks the lead spam (status must be unqualified or left out; any other status with reason spam is 422 invalid_reason_status), and reason with an empty string removes the mark and leaves the lead Unqualified (with no status sent it changes nothing on a lead that is not Unqualified). A call that sends no reason behaves exactly as before: a move to any other status removes a spam mark, and unqualified on a spam lead keeps it. not_spam is accepted and changes nothing; sending it with a reason is 422 reason_conflict. A spam mark or its removal is recorded as inbound exactly like a plain status move, so neither is pushed to RingTonic: a plain set_status unqualified is not pushed either, and the RingTonic echo of a stage it sent keeps the mark. A test lead cannot be marked spam (409 test_lead); another request holding the lead is 409 busy, and a lead that moved under the call is 409 state_changed. A read-only key cannot call this operation (403 read_only_key).",
+            "summary": "Set a lead's pipeline status (New/Contacted/Qualified/Unqualified/Customer). The change is pushed to RingTonic like a person's change where the RingTonic integration is on; a caller copying RingTonic's own stage into SyteOps (the reconcile) sends from_ringtonic true, which records it as inbound so it does not echo back. expect (optional) is the status the caller read: when sent and the lead's stored status differs, the call is 409 stale and nothing is written; it compares the status only, never the spam mark (a lead marked spam since the read still has the status unqualified). A test lead's status cannot be changed (409 test_lead). Optionally also sets the lead's deal value (value_cents, in the smallest currency unit, plus an optional ISO 4217 currency — defaults to the site's configured deal currency). Spam is a reason on the Unqualified status, never a sixth status: reason spam marks the lead spam (status must be unqualified or left out; any other status with reason spam is 422 invalid_reason_status), and reason with an empty string removes the mark and leaves the lead Unqualified (with no status sent it changes nothing on a lead that is not Unqualified). A call that sends no reason behaves exactly as before: a move to any other status removes a spam mark, and unqualified on a spam lead keeps it. not_spam is accepted and changes nothing; sending it with a reason is 422 reason_conflict. A spam mark or its removal is recorded exactly like a plain status move (pushed, or inbound with from_ringtonic true), and the RingTonic echo of a stage it sent keeps the mark. A test lead cannot be marked spam (409 test_lead); another request holding the lead is 409 busy, and a lead that moved under the call is 409 state_changed. A read-only key cannot call this operation (403 read_only_key). A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write. A Spam mark on a visible lead leaves its callback rows hidden from the caller as they are.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1180,6 +1195,17 @@
                     "required": false,
                     "description": "Accepted for clients that state they are not marking spam; changes nothing."
                 },
+                "expect": {
+                    "type": "string",
+                    "required": false,
+                    "description": "The status the caller read (an empty string for a lead with no status). When sent and the stored status differs, 409 stale and nothing is written. It compares the status only, never the spam mark. Left out, the call is not stale-checked."
+                },
+                "from_ringtonic": {
+                    "type": "boolean",
+                    "literal": true,
+                    "required": false,
+                    "description": "JSON true when the status is RingTonic's own (the reconcile): recorded as inbound, never pushed back to RingTonic. Left out or false, the change is pushed like a person's change."
+                },
                 "value_cents": {
                     "type": "integer",
                     "format": "cents",
@@ -1193,12 +1219,12 @@
             },
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {id, status, label, reason (spam, or an empty string: the lead's reason after the call), deal_value_cents?, deal_currency?}"
+            "returns": "data: {id, status, label, reason (spam, or an empty string: the lead's reason after the call), deal_value_cents?, deal_currency?}; 409 stale (expect differs from the stored status), 409 test_lead, 409 busy, 422 invalid_expect; a deal value in a currency other than the one a stored retained profit holds is 409 currency_conflict (the currency is shared)"
         },
         {
             "resource": "leads",
             "action": "set_tier",
-            "summary": "Set a lead's tier by hand to one of the site's configured tiers (for example to park a vetted lead as Cold), or give it back to scoring. A hand-set tier is kept: a later re-score still updates the lead's score and answers but never changes its tier or label, and sends no tier change to the CRM or automation webhook. tier is a configured tier slug exactly as the site defines it (an unknown one is 422 invalid_tier, which lists the valid slugs), or the word auto: it clears the hand-set mark and derives the tier from the stored score again (a lead that was never scored ends with no tier). Only the last hand-set is recorded (who and when); there is no tier history. Writes the same tier and tier label that scoring writes, so every reader of the tier shows it. A lead that is not found is 404 not_found.",
+            "summary": "Set a lead's tier by hand to one of the site's configured tiers (for example to park a vetted lead as Cold), or give it back to scoring. A hand-set tier is kept: a later re-score still updates the lead's score and answers but never changes its tier or label, and sends no tier change to the CRM or automation webhook. tier is a configured tier slug exactly as the site defines it (an unknown one is 422 invalid_tier, which lists the valid slugs), or the word auto: it clears the hand-set mark and derives the tier from the stored score again (a lead that was never scored ends with no tier). Only the last hand-set is recorded (who and when); there is no tier history. Writes the same tier and tier label that scoring writes, so every reader of the tier shows it. A lead that is not found is 404 not_found. A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1220,7 +1246,7 @@
         {
             "resource": "leads",
             "action": "set_name",
-            "summary": "Rename a lead that is in the New leads list (status New, not held, not a test lead), through the same contact write a Callbacks \"Edit contact\" uses: the name is stored as one a person confirmed (a caller-ID or AI name never replaces it), RingTonic's contact is updated shortly after when RingTonic is on, and the automation and CRM webhooks that already received the lead get a contact_updated message. PREVIEWS BY DEFAULT: without dry_run false it checks everything and answers would_save (or unchanged), writing and sending nothing. Only the name changes, split at the first space into first and last name; a name cannot be cleared. expect_name is the name you are replacing (an empty string when the lead has none): when the stored name is no longer that, nothing is written (409 name_changed). So a dry run also confirms or denies a guessed name for a lead id (would_save or unchanged versus 409 name_changed), for an API key and the MCP too: a narrower check of the same kind as leads.create's duplicates (owner decision 2026-12-09: kept as is). Needs contact details stored in full (pii_mode full), else 409 contact_details_not_full. The reply carries the saved name only; a refusal carries no name.",
+            "summary": "Rename a lead that is in the New Leads list (status New, not held, not a test lead), through the same contact write a Callbacks \"Edit Contact\" uses: the name is stored as one a person confirmed (a caller-ID or AI name never replaces it), RingTonic's contact is updated shortly after when RingTonic is on, and the automation and CRM webhooks that already received the lead get a contact_updated message. PREVIEWS BY DEFAULT: without dry_run false it checks everything and answers would_save (or unchanged), writing and sending nothing. Only the name changes, split at the first space into first and last name; a name cannot be cleared. expect_name is the name you are replacing (an empty string when the lead has none): when the stored name is no longer that, nothing is written (409 name_changed). So a dry run also confirms or denies a guessed name for a lead id (would_save or unchanged versus 409 name_changed), for an API key and the MCP too: a narrower check of the same kind as leads.create's duplicates (owner decision 2026-12-09: kept as is). Needs contact details stored in full (pii_mode full), else 409 contact_details_not_full. The reply carries the saved name only; a refusal carries no name. A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write or dry run. The new name is not written to a callback row hidden from the caller.",
             "params": {
                 "lead": {
                     "type": "integer",
@@ -1251,6 +1277,40 @@
             "capability": "manage_options",
             "strict": true,
             "returns": "data: {lead, result (would_save, saved or unchanged), dry_run, name}; changed is true only for saved. Errors: 404 not_found, 409 not_in_new_leads / name_changed / busy / contact_details_not_full / module_unavailable, 422 name_required / name_too_long / invalid_name / invalid_params."
+        },
+        {
+            "resource": "leads",
+            "action": "set_retained_profit",
+            "summary": "Set or clear a lead's retained profit: the business's own bookkeeping figure of what was kept on the lead, in the currency's smallest unit, SIGNED (a loss is negative, up to the same cap as the deal value; a decimal is refused, never rounded). Send retained_profit_cents to set it, or clear true to remove it (exactly one of the two; both or neither is 422 invalid_params). It is stored beside the deal value but separately: it is never sent to RingTonic, never replaces the deal value there, fires no deal value webhook, and appears on no portal page (not New leads, Callbacks or the person page). It SHARES the lead's currency with the deal value: currency left out uses that shared currency (else the site default); a currency other than the one a stored deal value holds is 409 currency_conflict, and the shared currency is removed only when neither value remains. It is also a column at the end of the Leads CSV export and a field on leads.get, leads.list and leads.export. A lead that is not found is 404 not_found. A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": true,
+                    "description": "Record id, digits only."
+                },
+                "retained_profit_cents": {
+                    "type": "integer",
+                    "format": "cents",
+                    "required": false,
+                    "description": "Amount in the smallest currency unit (cents), a whole number."
+                },
+                "currency": {
+                    "type": "string",
+                    "required": false,
+                    "description": "ISO 4217 code; left out uses the currency the lead already holds, else the site default."
+                },
+                "clear": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "JSON true removes the retained profit; send it instead of retained_profit_cents."
+                }
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {id, retained_profit_cents, retained_profit_currency}; both are null after a clear; changed is false when the lead already held that value. Errors: 404 not_found, 409 currency_conflict / module_unavailable, 422 invalid_params / invalid_retained_profit (not a whole number inside the cap) / invalid_currency."
         },
         {
             "resource": "leads",
@@ -1343,7 +1403,7 @@
         {
             "resource": "leads",
             "action": "link_rt_contact",
-            "summary": "Store the RingTonic contact id on a lead (the reconcile calls this after matching by phone/email).",
+            "summary": "Store the RingTonic contact id on a lead (the reconcile calls this after matching by phone/email). A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1382,7 +1442,7 @@
         {
             "resource": "leads",
             "action": "stats",
-            "summary": "Counts of the published leads created in a date range, for content and lead reports: by source, campaign, tier and status, by originating post (the page or post that sent the visitor to the form), by first landing page, and by the one page each lead is credited to (by_attributed_page: the originating post when it is a valid path, otherwise the first landing, so each lead counts once and the list can be summed with its unattributed count to total), plus how many web leads carry a page attribution at all (coverage). Dates are in the site timezone (from defaults to 29 days before to, to defaults to today, at most 366 days; 400 invalid_from, invalid_to, range_inverted or range_too_long); a lead counts on the day it was created. spam counts the spam leads (Unqualified with the reason spam) among the leads counted, and by_reason is the same count by reason ({spam: N}); a spam lead is also counted under unqualified in by_status, so exclude_status unqualified leaves spam out too. exclude_status leaves leads of the listed pipeline statuses out of every count (for example unqualified); an unknown status is 422 invalid_status, and the left-out counts come back in excluded. Pages are same-site paths with no query string; a plain-permalink post stays as /?p=123; anything that fails validation counts under (other); a lead with the field empty counts under unattributed (for by_attributed_page, a lead with neither field set; a lead whose fields are set but fail validation is credited to (other)). A campaign or source label that carries a year-first date (2026-11-25, 20261125, 2026-11) is reported as written; a phone-shaped digit run still folds into (other). An empty source, campaign, tier or status is bucketed as (none). Source and campaign are marketing labels from the visitor's URL tags: only short plain labels are reported and anything else is (other). Test leads (made by leads.create with test true or by a signed RingTonic test delivery) are left out of every count unless include_test is true. Read-only; carries no lead PII: no email, name, phone, IP, visitor id, lead id or raw URL.",
+            "summary": "Counts of the published leads created in a date range, for content and lead reports: by source, campaign, tier and status, by originating post (the page or post that sent the visitor to the form), by first landing page, and by the one page each lead is credited to (by_attributed_page: the originating post when it is a valid path, otherwise the first landing, so each lead counts once and the list can be summed with its unattributed count to total), plus how many web leads carry a page attribution at all (coverage). Dates are in the site timezone (from defaults to 29 days before to, to defaults to today, at most 366 days; 400 invalid_from, invalid_to, range_inverted or range_too_long); a lead counts on the day it was created. Spam leads (Unqualified with a spam-type reason: spam, spam_form, spam_call or robocall) are counted in spam and by_reason BEFORE any exclusion, so exclude_status unqualified no longer hides them there; unless include_spam is true they are then left out of total and every by_* breakdown and counted once in excluded_spam (never also under excluded). by_reason counts every reason on the leads in range ({spam: N, robocall: N, ...}). exclude_status leaves leads of the listed pipeline statuses out of every count (for example unqualified); an unknown status is 422 invalid_status, and the left-out counts come back in excluded. Pages are same-site paths with no query string; a plain-permalink post stays as /?p=123; anything that fails validation counts under (other); a lead with the field empty counts under unattributed (for by_attributed_page, a lead with neither field set; a lead whose fields are set but fail validation is credited to (other)). A campaign or source label that carries a year-first date (2026-11-25, 20261125, 2026-11) is reported as written; a phone-shaped digit run still folds into (other). An empty source, campaign, tier or status is bucketed as (none). Source and campaign are marketing labels from the visitor's URL tags: only short plain labels are reported and anything else is (other). Test leads (made by leads.create with test true or by a signed RingTonic test delivery) are left out of every count unless include_test is true. Read-only; carries no lead PII: no email, name, phone, IP, visitor id, lead id or raw URL.",
             "params": {
                 "from": {
                     "type": "string",
@@ -1404,17 +1464,23 @@
                     "required": false,
                     "literal": true,
                     "description": "true also counts test leads in every count. Default false: test leads are in no count (total, by_*, coverage). Only JSON true switches it on."
+                },
+                "include_spam": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "true keeps spam leads in total and every by_* breakdown (excluded_spam is then 0). Default false: spam leads are counted only in spam, by_reason and excluded_spam. Only JSON true switches it on."
                 }
             },
             "destructive": false,
             "capability": "manage_options",
             "strict": true,
-            "returns": "data: {schema, from, to, timezone, generated_at, exclude_status[], include_test (echoes the param), excluded{status: count}, total, by_source{}, by_campaign{}, by_tier{}, spam (integer), by_reason{reason: count}, by_status{} (each key => count, largest first, empty value as (none), values that are not plain labels or beyond the 100 largest folded into (other)), by_originating_post[], by_first_landing[], by_attributed_page[] (each {path, count}, count desc then path, at most 200), truncated{originating_post, first_landing, attributed_page}, unattributed{originating_post, first_landing, attributed_page}, path_lookups_capped, coverage{web_leads (source is not ringtonic), attributed (web leads with an originating post or first landing), ratio (null when there are no web leads)}}"
+            "returns": "data: {schema, from, to, timezone, generated_at, exclude_status[], include_test (echoes the param), include_spam (echoes the param), excluded{status: count}, excluded_spam (integer), caught (integer, 1.8.045: leads of the range the never-rang catch stage holds back now; they are in no total or breakdown, still counted in missed_calls; 0 while the stage is not in force), total, by_day{date: count, every day from..to in the site time zone, zeros included, at most 366, sums to total}, busiest_day{date, count, by_campaign{label: count}, tie (true when another day has the same count; the earliest date is shown)} (null when total is 0), busiest_day_by_campaign{label: {date, count}} (earliest date on a tie, 100 labels then (other)), by_source{}, by_campaign{}, by_tier{}, spam (integer), by_reason{reason: count}, by_status{} (each key => count, largest first, empty value as (none), values that are not plain labels or beyond the 100 largest folded into (other)), by_originating_post[], by_first_landing[], by_attributed_page[] (each {path, count}, count desc then path, at most 200), truncated{originating_post, first_landing, attributed_page}, unattributed{originating_post, first_landing, attributed_page}, path_lookups_capped, coverage{web_leads (source is not ringtonic), attributed (web leads with an originating post or first landing), ratio (null when there are no web leads)}, missed_calls{missed (integer), by_cause{voicemail, no_ring, menu_none, missed_event, unanswered_status: count, every key present}, answered, unclassified, calls, source, note, spam_withheld (integer, never part of missed), spam_note} (missed calls by cause from the processed call emails in range: only processed calls count, rows are dated by finish time and kept 90 days, an older call reads unclassified; spam calls withheld by the block are their own line and are never subtracted from missed)}"
         },
         {
             "resource": "leads",
             "action": "callbacks_list",
-            "summary": "List callbacks (people to call back, one per phone number), oldest first. OPEN statuses only by default (open, returned, follow_up): closed rows (done, not_lead, expired) are hidden unless `status` asks for them. `status` is open (default), closed, all (every status, including the seventh, held, which open never includes), one status, or a comma list; an unknown word is refused (422 invalid_status). per_page outside 1 to 200 is clamped to that range, not refused. The phone is always masked in this list; the full number is on callbacks_get. With an API key, a WordPress Application Password or the MCP (any caller that is not a signed-in person at a browser) this list answers as if contact details were Masked, whatever the site setting: display_name is always empty; only a SyteOps Admin signed in with a browser session sees names, and only under Full. Each row carries spam (the number is marked Spam now: closed not_lead with the reason spam), spam_withheld and spam_withheld_last (the calls withheld from the number since its latest Spam press, and when the latest was; kept after a Reopen as history, started again by the next Spam press) and rt_block (the state of the RingTonic block this site made for the number: none, blocked, failed, not_ours, unblocked, unblock_failed or not_found). Needs the RingTonic integration on. While contact details are not stored in Full, names come back empty.",
+            "summary": "List callbacks (people to call back, one per phone number), oldest first. OPEN statuses only by default (open, returned, follow_up): closed rows (done, not_lead, expired) are hidden unless `status` asks for them. `status` is open (default), closed, all (every status, including the seventh, held, which open never includes), one status, or a comma list; an unknown word is refused (422 invalid_status). per_page outside 1 to 200 is clamped to that range, not refused. The phone is always masked in this list; the full number is on callbacks_get. With an API key, a WordPress Application Password or the MCP (any caller that is not a signed-in person at a browser) this list answers as if contact details were Masked, whatever the site setting: display_name is always empty; only a SyteOps Admin signed in with a browser session sees names, and only under Full. Each row carries spam (the number is marked Spam now: closed not_lead with the reason spam), spam_withheld and spam_withheld_last (the calls withheld from the number since its latest Spam press, and when the latest was; kept after a Reopen as history, started again by the next Spam press) and rt_block (the state of the RingTonic block this site made for the number: none, blocked, failed, not_ours, unblocked, unblock_failed or not_found). Needs the RingTonic integration on. While contact details are not stored in Full, names come back empty. A caller the never-rang or Likely Spam rule hides from the asker (only while call emails are not Off; the Callbacks card hides the same rows) is left out of items and total, as if it did not exist; an API key has no person and is answered as someone outside every never-rang audience, a signed-in person as themselves.",
             "params": {
                 "status": {
                     "type": "string",
@@ -1440,7 +1506,7 @@
         {
             "resource": "leads",
             "action": "callbacks_get",
-            "summary": "One callback with its recent history: at most the 50 most recent events, including calls both ways: outbound (kinds outbound_completed, outbound_missed, outbound_recording, outbound_transcription, outbound_placed) and inbound (inbound_completed, inbound_missed, inbound_recording, inbound_transcription, inbound_voicemail; history only, these never change the status; the voicemail_contact event beside inbound_call records what a voicemail did to the status). Each call event carries event, call status, duration, when, and the AI summary only while contact details are stored in Full; an inbound call also carries caller_name (the caller-ID name the carrier gives, normalized; Full only); never a transcript or a recording link. A contact_edited event (a person edited the contact in the portal, or the AI read filled a field: source ai) carries the field names in changed, the source and via, never the values. The AI read of a call transcript (v1.6.781) adds three kinds: ai_read (one per call: state queued, running, done or skipped with why such as daily_limit, the outcome, confidence and pct, the follow_up_date, decision {kind apply, suggest or none, why}, applied {from, to}, suggest {action, status_at}, contact_fill field names; reason, quote, contact_suggest and cnam only while contact details are stored in Full), ai_status (the status change the AI made: from, to, outcome, confidence, pct, read; reason and quote Full only; actor ai) and ai_dismissed (read, part status or contact; actor the person). `ai` (Full only, else {}) is what the portal row shows now: label {kind opened or closed, to, reason, pct, at}, suggest {read, action done, not_lead or reopen, reason, pct, text}, contact {read, fields {field: {value, source transcript or cnam}}, cnam, text}, skipped {why, text}. Returns the full phone only while contact details are stored in Full; otherwise the masked number and an empty name (the stored row is kept, not shown). With an API key, a WordPress Application Password or the MCP (any caller that is not a signed-in person at a browser) it answers as if contact details were Masked, whatever the site setting: no phone, an empty name, no summary, caller_name, reason, quote, contact_suggest or cnam, and ai {}. Every \"Full only\" below means: Full and a signed-in SyteOps Admin.",
+            "summary": "One callback with its recent history: at most the 50 most recent events, including calls both ways: outbound (kinds outbound_completed, outbound_missed, outbound_recording, outbound_transcription, outbound_placed) and inbound (inbound_completed, inbound_missed, inbound_recording, inbound_transcription, inbound_voicemail; history only, these never change the status; the voicemail_contact event beside inbound_call records what a voicemail did to the status). Each call event carries event, call status, duration, when, and the AI summary only while contact details are stored in Full; an inbound call also carries caller_name (the caller-ID name the carrier gives, normalized; Full only); never a transcript or a recording link. A contact_edited event (a person edited the contact in the portal, or the AI read filled a field: source ai) carries the field names in changed, the source and via, never the values. The AI read of a call transcript (v1.6.781) adds three kinds: ai_read (one per call: state queued, running, done or skipped with why such as daily_limit, the outcome, confidence and pct, the follow_up_date, decision {kind apply, suggest or none, why}, applied {from, to}, suggest {action, status_at}, contact_fill field names; reason, quote, contact_suggest and cnam only while contact details are stored in Full), ai_status (the status change the AI made: from, to, outcome, confidence, pct, read; reason and quote Full only; actor ai) and ai_dismissed (read, part status or contact; actor the person). `ai` (Full only, else {}) is what the portal row shows now: label {kind opened or closed, to, reason, pct, at}, suggest {read, action done, not_lead or reopen, reason, pct, text}, contact {read, fields {field: {value, source transcript or cnam}}, cnam, text}, skipped {why, text}. Returns the full phone only while contact details are stored in Full; otherwise the masked number and an empty name (the stored row is kept, not shown). With an API key, a WordPress Application Password or the MCP (any caller that is not a signed-in person at a browser) it answers as if contact details were Masked, whatever the site setting: no phone, an empty name, no summary, caller_name, reason, quote, contact_suggest or cnam, and ai {}. Every \"Full only\" below means: Full and a signed-in SyteOps Admin. A callback the never-rang or Likely Spam rule hides from the asker (as on the Callbacks card; an API key is answered as someone outside every never-rang audience) is 404 not_found, as if it did not exist.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1457,7 +1523,7 @@
         {
             "resource": "leads",
             "action": "callback_action",
-            "summary": "Mark a callback done, not a lead, spam or a test, or reopen a closed one, recorded against a named person (their people slug) and the time. `do` is the verb. An API-key call must name the person with exactly one of `actor` (people slug) or `as_user_id` (WordPress user id); a signed-in SyteOps Admin who names nobody acts as themselves. A slug is accepted only while it belongs to the current holder of its Users slot (422 actor_not_current). 422 actor_unresolved answers an unknown actor slug, an as_user_id with no people-registry entry, and a signed-in SyteOps Admin with no registry entry who names nobody; sending both actor and as_user_id is 422 actor_required. 403 actor_not_permitted when the Callbacks access of that person does not allow acting. A second request on an already-handled callback, or reopen on a callback that is not closed, changes nothing and says who acted and when (changed:false, already:true). Refused 422 invalid_action for any other `do`, 404 not_found for an unknown id, 409 state_changed when the callback moved under two attempts, 409 contact_details_not_full while contact details are not stored in Full, 409 callbacks_disabled when the RingTonic integration is off, 409 module_unavailable while Lead Attribution is off, and 409 in_flight while the same request is still being applied.",
+            "summary": "Mark a callback done, not a lead, spam or a test, or reopen a closed one, recorded against a named person (their people slug) and the time. `do` is the verb. An API-key call must name the person with exactly one of `actor` (people slug) or `as_user_id` (WordPress user id); a signed-in SyteOps Admin who names nobody acts as themselves. A slug is accepted only while it belongs to the current holder of its Users slot (422 actor_not_current). 422 actor_unresolved answers an unknown actor slug, an as_user_id with no people-registry entry, and a signed-in SyteOps Admin with no registry entry who names nobody; sending both actor and as_user_id is 422 actor_required. 403 actor_not_permitted when the Callbacks access of that person does not allow acting. A second request on an already-handled callback, or reopen on a callback that is not closed, changes nothing and says who acted and when (changed:false, already:true). Refused 422 invalid_action for any other `do`, 404 not_found for an unknown id, 409 state_changed when the callback moved under two attempts, 409 contact_details_not_full while contact details are not stored in Full, 409 callbacks_disabled when the RingTonic integration is off, 409 module_unavailable while Lead Attribution is off, and 409 in_flight while the same request is still being applied. A callback the never-rang or Likely Spam rule hides from the asker (the signed-in person; an API key is answered as someone outside every never-rang audience, whoever actor names) is 404 not_found and nothing is written.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1506,12 +1572,12 @@
             "destructive": false,
             "capability": "manage_options",
             "strict": true,
-            "returns": "data: {settings: {key: value}, keys: {key: {type, writable, masked, egress, confirm}}, notes: {key: note}}. egress: the key decides where lead data is sent. confirm: changing it on leads.settings_set needs confirm: true (pii_mode, ringtonic_store_call_summary and every egress key; ringtonic_contact_internal only when set to push)."
+            "returns": "data: {settings: {key: value}, keys: {key: {type, writable, masked, egress, confirm}}, notes: {key: note}}. egress: the key decides where lead data is sent. confirm: changing it on leads.settings_set needs confirm: true (pii_mode, ringtonic_store_call_summary, ringtonic_call_status_inbound and every egress key; ringtonic_contact_internal only when set to push)."
         },
         {
             "resource": "leads",
             "action": "settings_set",
-            "summary": "Set one or more Leads settings in one write, all or nothing, with the settings screen's own rule for each key (the same table `wp syteops leads setting set` uses): a value the screen would quietly correct is refused. Keys are applied in the screen's order, so consent_mode lands before consent_cookie. Refused with 422 and nothing written: an unknown key (unknown_setting), ringtonic_noabort and call_test_numbers (screen_only_setting: .htaccess; phone numbers go through test_callers_set), a RingTonic secret by any name (secret_setting: secrets are never written through this API; set them from a terminal with `wp syteops systems-api set --stdin`), a value the rules refuse (invalid_setting). A change to pii_mode (how contact details are stored) or to a key that decides where lead contact details are sent (crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, callbacks_reminders_enabled, callbacks_deal_summary_enabled, call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_summary, call_email_ai_summary, call_email_follow_up, call_email_admin, call_email_admin_copy, call_email_default, call_email_lines, call_email_lines_autobind, call_page_link), or turns on a switch that sends lead details off-site (automation_webhook_enabled, automation_webhook_change_events, manual_leads_notify, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push, ringtonic_contact_fallback=true: it sends the contact of a form entry that got no lead to RingTonic, never for a held, spam, test or internal entry, call_email_unlisted=admin: it sends the whole team mail of a line whose row name is mistyped or renamed to the call admin alone; call_email_unlisted=ignore: a call on a campaign with no row makes no lead and tells nobody), or changes ringtonic_store_call_summary, needs confirm:true (409 confirmation_required, naming the keys); resending the current value does not; turning automation_webhook_enabled, automation_webhook_change_events or manual_leads_notify off needs none. ringtonic_contact_fallback_cap (1 to 200, default 20, no confirm) is the most entries sent that way per hour; ringtonic_contact_fallback (bool, default false) is the switch; turning it off needs none and drops what is queued without an alert. call_email_unlisted (default, admin or ignore, default default) decides what happens to a call on a campaign that matches no line row, by campaign id else exact name: admin tells the call admin alone with the number hidden (the call is still a lead; confirm:true to set it, none to set it back); ignore makes the call no lead and tells nobody, exactly like a line row marked Not a lead and Tell nobody, for a call that names a campaign (a call that names none stays a lead), is refused while there is no line row at all, needs confirm:true like admin, and is for one RingTonic account shared by two sites, and call_email_unlisted_notice (bool, default false, no confirm) emails the call admin once for each such campaign, its name only. call_email_landing_path (bool, default false, no confirm) adds one Landing page row to every call email: the path only of the page the caller landed on (no website name, port, login, query or fragment; plain text, never a link; at most 300 characters, cut at a path segment with an ellipsis or the row left out), from the phone system's own visit record; a path with an email address, an @, 7 or more number characters in a row once whatever sits between them (spaces, dashes, dots, slashes, brackets and the like) is taken out, or a session or login token (a ; path parameter, a UUID, a JWT or another random-looking string) leaves the row out whole, so a phone, card or social security number does not show, Test and Preview emails show /sample-landing-page/, Masked contact details still show it, and turning it off stops reading and showing it and removes every path already kept in queued, finished and side call rows. Form emails are not changed. call_email_trace_rows (bool, default false, no confirm) adds Referrer, Call ID and Call SID rows to the answered-call email and a Referrer row to the call summary email; the referrer is that call's own, as scheme, host and path only (no login, port, query or fragment, http and https only, a path that looks personal left out, at most 300 characters), Test and Preview emails show https://example.com/sample-referrer/, and turning it off removes every referrer already kept. manual_leads_notify (default false) lets leads added by hand send the new-lead email and the automation webhook; manual_lead_sources and manual_lead_campaigns are {label: display name} maps (at most 50 rows, labels already lowercase, names 1 to 80 characters of text), refused whole on any bad row; a JSON list (keys exactly 0 to n-1 in order, so also {\"0\": \"Zero\"}) is refused, while other digit-only labels ({\"1\": \"One\"}) are stored as labels, and a stored list that cannot be read is reported by leads.settings_get as the default list the forms use, with a note. automation_webhook_change_events (default false) turns on the status_changed and deal_value_changed events to the automation webhook; a site that never set it sends neither. automation_webhook_enabled is never stored on with no automation_webhook_url: a never-saved switch reads on only with a URL, turning it on with no usable URL stored or sent in the same write is always refused (invalid_setting, nothing written), even when it already reads on; leaving the switch unnamed is never refused, and clearing the URL alone stores it off (the settings screen, which posts the switch on every save, stores it off quietly instead); naming it on on a never-saved site that already reads on still needs confirm. The confirm is one explicit step for every caller, not a role check. The call email keys name people by reference only, a Users slot (u:001) or a shared mailbox (m: and its id from mailboxes.list), never an address: call_email_default is a list of them, call_email_admin and call_test_inbox one each; anything but such a reference, a list naming one twice, a call_email_admin or call_test_inbox slot with no email address, an unknown mailbox id, and call_email_mode live without a call_email_admin who has one, are refused (invalid_setting). call_email_voicemail, call_email_missed and call_email_answered decide which calls are emailed, call_email_summary (default false) whether a transcribed call with no voicemail is emailed with the phone system's summary (decided when the transcript arrives; changing it needs confirm:true), call_email_ai_summary (default false) asks the Leads AI provider for a short summary of a transcribed call that came with none, at send time and at most once per call (the call's words go to the provider with the caller-ID name, phone numbers, emails, links and street addresses taken out first where they can be recognized, so a detail said aloud in another way may still go; only while contact details are stored in full, never for a test call; changing it needs confirm:true), call_email_ai_summary_cap (1 to 500, default 25, no confirm) is the most of those a site day, and call_email_follow_up (default true) whether one follow-up goes when a voicemail, or its transcript, arrives after the call's email went (within two days, at most one per call, by the voicemail email's rules), so changing one in either direction needs confirm:true. call_email_admin_copy (default false) also sends every Live call email to the call admin (never a private direct line, a line that tells nobody or a test call); changing it needs confirm:true. call_email_lines is the whole list of line rows (at most 50, [] clears it), each {uuid, name, label, tell, to, lead, direct}: uuid or name, and tell (list, default or nobody), in every row; label up to 60 characters; to a list of references, only with tell list; lead yes (default), no or menu (decided by the phone menu); direct a boolean (a private direct line, never a lead). One row with another key, or with a value that would be stored differently, refuses the whole list (invalid_setting); a direct or menu row needs tell list. call_page_link (default empty: no button) is the https address, holding {call_log_id}, behind the call email's Open the call page button; anything with a login or over 500 characters is refused, a blank clears it, a site filter's address wins over it, and changing it needs confirm:true. call_test_inbox (the one slot or mailbox a test caller's emails go to) is egress and needs confirm:true; settings_get returns call_test_numbers as {last4} rows only. form_test_enabled (default false, no confirm) allows `wp syteops leads form-test-link` to make signed form test links (no Manage operation makes one: a link is a secret); turning it off stops new links only, a link already made works until it expires, and an import or a restore keeps this site's value. form_test_route_all_mail (default false; confirm:true to turn it on, none to turn it off) sends every wp_mail() of a signed form test submission to the test inbox only. A submission means a Fluent Forms, Contact Form 7, WPForms or Gravity Forms submit, or one the site's code names through the syteops_leads_form_test_is_submission filter (a custom wp_mail() form is NOT covered without it); every other request is untouched. The mail goes with [TEST] and no other recipient, and nothing is sent when no inbox resolves (counted in leads.internal_status); mail sent later by cron or a queue is not covered; an import or a restore keeps this site's value. form_call_back_mode (default off, no confirm) is off, preview (the call back link in a form email goes to the call admin's copy only) or live (to every copy that goes to one team member who may call); any other value is refused, and an import or a restore keeps this site's value. form_sent_to (default off, no confirm) is a true or false switch for the sent-to line in a form email, on or off; an import or a restore keeps this site's value. hot_warm_enabled and hot_warm_subject_enabled (default off, no confirm) switch the Hot/Warm rule and its subject mark; hot_warm_rule and hot_warm_subject are objects that must carry every key exactly as settings_get prints them, and a pattern that cannot run is refused; an import or a restore keeps this site's values. call_source_mode (default off, no confirm) is off or on: on keeps the website taps on the numbers in call_source_lines, only when the visitor has agreed to analytics (a call on a listed campaign gets a Likely website source row in its call email); call_source_lines (default [], no confirm) is the whole list of rows (at most 10, [] clears it), each {number_last10, campaign_uuid, window}: exactly 10 digits, a phone campaign id, and 30 to 900 seconds; a number twice, a row with another key or a value that would be stored differently refuses the whole list (invalid_setting); an import or a restore keeps this site's values. portal_lead_delete and portal_test_caller (default false, no confirm): let portal people delete a New lead (15-minute Undo) and offer Test Caller. internal_skip_marked (default false; confirm:true to turn it on, none to turn it off) records NO SyteOps lead and queues no RingTonic contact for a browser marked by the internal cookie or query parameter (never by user agent; staff stay under internal_form_submissions; signed form tests are never dropped); the form plugin still saves its entry and sends its own emails, drops are counted in leads.internal_status, and an import or a restore keeps this site's value. internal_signal_cookie (default false, no confirm) sets the readable syteops_no_count=1 cookie for marked and form-test browsers, for the site's analytics code. open_leads_hide_tap_only (default false, no confirm) leaves leads that are only taps off the portal New leads list and counts and the Kitchen running card; stored leads and wp-admin are unchanged. form_refuse_mode (default off) is off, preview (count only, block nothing) or on (a matching Fluent Forms submission is refused before it is saved and cannot be recovered; setting on needs confirm:true). form_refuse_rules (default []) is the whole list of at most 20 rules, each {form_id, conditions: [1 to 5 of {field, kind: value or email_host, pattern}]}: all conditions of a rule must match; patterns are anchored and ignore case (* any text, ? one letter or digit, # one or more digits, no regular expressions); a rule with no condition holding 3 or more letters or digits in a row (in a pattern with wildcards a domain ending does not count, and a bare ending such as com.au never does), or naming a form this site does not have, refuses the whole list (invalid_setting); adding a rule while the mode is on needs confirm:true, removing one does not. form_refuse_message (at most 160 characters of plain text, blank for the built-in one) is what the visitor sees. An import or a restore keeps this site's values. form_phone_format_enabled (default off; turning it on needs confirm:true) shows the fields in form_phone_format_fields as (NNN) NNN-NNNN while a visitor types (Fluent Forms only). form_phone_format_fields is a list of {\"form_id\": number, \"fields\": [names]}, one row per form; adding a field while it is on needs confirm:true. Per-form Fluent Forms rules, all off by default and kept by an import or a restore. form_allow_values_enabled with form_allow_values, a list of {form_id, field, values: list of texts or \"form_options\"}: a submitted value that is not allowed is stored empty, the entry is kept. form_pass_mark_enabled with form_pass_marks, an object {\"form id\": 0.1 to 0.5}: lowers Fluent's reCAPTCHA v3 pass mark for the form, never raises it; no effect while the form hold judges that form. form_autocomplete_enabled with form_autocomplete_fields {form_id, field (or name.sub), token}. form_check_enabled with form_checks {form_id, field, check: phone_us or max_length, max (max_length only), optional message}: refuses a failing submission, an empty box is left to the field's Required rule. form_privacy_enabled with form_privacy_lines {form_id, text, link_text, url}. form_call_button_enabled with form_call_buttons {form_id, optional number (left out, the row takes the published phone number while form_call_buttons_use_published_number is on), optional dial (only with a number), optional text holding {number}}. Three more booleans, all off by default and none needing confirm: form_email_tidy_empty_message (drops the empty Message box from a form notification when no message was written), form_call_buttons_use_published_number and form_markup_parity (the privacy line inside the disclaimer field of a form and an icon in the call button). Turning on form_allow_values_enabled or form_check_enabled, or adding or changing a rule of either while it is on, needs confirm:true. GA4 events (off by default): ga4_events_enabled (turning it on needs confirm:true) sends ga4_event_form_start, ga4_event_form_submit and ga4_event_phone_tap (GA4 event names, blank sends nothing) to the page's Google tag (ga4_events_transport gtag or datalayer), and sends nothing while an element id in ga4_events_yield_to is on the page. The internal visitor mark keys sent back as '[set]' are left unchanged, never written; a real value is written (or '' for a name, which clears it; '' is refused for internal_cookie_value and internal_header_value), and the reply shows '[set]' to a connected tool. changed is false and nothing is written when no stored value would change.",
+            "summary": "Set one or more Leads settings in one write, all or nothing, with the settings screen's own rule for each key (the same table `wp syteops leads setting set` uses): a value the screen would quietly correct is refused. Keys are applied in the screen's order, so consent_mode lands before consent_cookie. Refused with 422 and nothing written: an unknown key (unknown_setting), ringtonic_noabort and call_test_numbers (screen_only_setting: .htaccess; phone numbers go through test_callers_set), a RingTonic secret by any name (secret_setting: secrets are never written through this API; set them from a terminal with `wp syteops systems-api set --stdin`), a value the rules refuse (invalid_setting). A change to pii_mode (how contact details are stored) or to a key that decides where lead contact details are sent (crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, callbacks_reminders_enabled, callbacks_deal_summary_enabled, call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_summary, call_email_ai_summary, call_email_follow_up, call_email_admin, call_email_admin_copy, call_email_never_rang, call_email_default, call_email_never_rang_default, call_email_lines, call_email_lines_autobind, call_page_link), or turns on a switch that sends lead details off-site (automation_webhook_enabled, automation_webhook_change_events, manual_leads_notify, callbacks_ai_reads_enabled (each call's transcript goes to the Leads AI provider), crm_webhook_enabled, qualification_crm_send, hot_warm_crm_send, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push, ringtonic_contact_fallback=true: it sends the contact of a form entry that got no lead to RingTonic, never for a held, spam, test or internal entry, call_email_unlisted=admin: it sends the whole team mail of a line whose row name is mistyped or renamed to the call admin alone; call_email_unlisted=ignore: a call on a campaign with no row makes no lead and tells nobody, lead_messages_enabled: what people wrote or said is added to new-lead emails and the CSV export), or changes ringtonic_store_call_summary, or turns on ringtonic_call_status_inbound (a call's status set in RingTonic then changes lead statuses), needs confirm:true (409 confirmation_required, naming the keys); resending the current value does not; turning automation_webhook_enabled, automation_webhook_change_events, manual_leads_notify, callbacks_ai_reads_enabled, qualification_crm_send, hot_warm_crm_send or lead_messages_enabled off needs none. lead_messages_enabled (bool, default true; also switches.set lead_messages; an import or a restore keeps this site's value) keeps each form comment, voicemail's words and Add-lead note on its lead, dated, for staff, only while contact details are stored in full; off hides them and keeps what is saved; no Manage read returns the message text. qualification_crm_send (bool, default true) and hot_warm_crm_send (bool, default false) are Label leads 'Tell my CRM' for scoring by points and for the Hot and Warm rule: on, each labeled lead is sent to the CRM and automation webhooks that are set; an import or a restore keeps this site's values. ringtonic_contact_fallback_cap (1 to 200, default 20, no confirm) is the most entries sent that way per hour; ringtonic_contact_fallback (bool, default false) is the switch; turning it off needs none and drops what is queued without an alert. call_email_unlisted (default, admin or ignore, default default) decides what happens to a call on a campaign that matches no line row, by campaign id else exact name: admin tells the call admin alone with the number hidden (the call is still a lead; confirm:true to set it, none to set it back); ignore makes the call no lead and tells nobody, exactly like a line row marked Not a lead and Tell nobody, for a call that names a campaign (a call that names none stays a lead), is refused while there is no line row at all, needs confirm:true like admin, and is for one RingTonic account shared by two sites, and call_email_unlisted_notice (bool, default false, no confirm) emails the call admin once for each such campaign, its name only. call_email_landing_path (bool, default false, no confirm) adds one Landing page row to every call email: the path only of the page the caller landed on (no website name, port, login, query or fragment; plain text, never a link; at most 300 characters, cut at a path segment with an ellipsis or the row left out), from the phone system's own visit record; a path with an email address, an @, 7 or more number characters in a row once whatever sits between them (spaces, dashes, dots, slashes, brackets and the like) is taken out, or a session or login token (a ; path parameter, a UUID, a JWT or another random-looking string) leaves the row out whole, so a phone, card or social security number does not show, Test and Preview emails show /sample-landing-page/, Masked contact details still show it, and turning it off stops reading and showing it and removes every path already kept in queued, finished and side call rows. Form emails are not changed. call_email_trace_rows (bool, default false, no confirm) adds Referrer, Call ID and Call SID rows to the answered-call email and a Referrer row to the call summary email; the referrer is that call's own, as scheme, host and path only (no login, port, query or fragment, http and https only, a path that looks personal left out, at most 300 characters), Test and Preview emails show https://example.com/sample-referrer/, and turning it off removes every referrer already kept. manual_leads_notify (default false) lets leads added by hand send the new-lead email and the automation webhook; manual_lead_sources and manual_lead_campaigns are {label: display name} maps (at most 50 rows, labels already lowercase, names 1 to 80 characters of text), refused whole on any bad row; a JSON list (keys exactly 0 to n-1 in order, so also {\"0\": \"Zero\"}) is refused, while other digit-only labels ({\"1\": \"One\"}) are stored as labels, and a stored list that cannot be read is reported by leads.settings_get as the default list the forms use, with a note. automation_webhook_change_events (default false) turns on the status_changed and deal_value_changed events to the automation webhook; a site that never set it sends neither. automation_webhook_enabled is never stored on with no automation_webhook_url: a never-saved switch reads on only with a URL, turning it on with no usable URL stored or sent in the same write is always refused (invalid_setting, nothing written), even when it already reads on; leaving the switch unnamed is never refused, and clearing the URL alone stores it off (the settings screen, which posts the switch on every save, stores it off quietly instead); naming it on on a never-saved site that already reads on still needs confirm. The confirm is one explicit step for every caller, not a role check. The call email keys name people by reference only, a Users slot (u:001) or a shared mailbox (m: and its id from mailboxes.list), never an address: call_email_default is a list of them, call_email_admin and call_test_inbox one each; anything but such a reference, a list naming one twice, a call_email_admin or call_test_inbox slot with no email address, an unknown mailbox id, and call_email_mode live without a call_email_admin who has one, are refused (invalid_setting). call_email_voicemail, call_email_missed and call_email_answered decide which calls are emailed, call_email_summary (default false) whether a transcribed call with no voicemail is emailed with the phone system's summary (decided when the transcript arrives; changing it needs confirm:true), call_email_ai_summary (default false) asks the Leads AI provider for a short summary of a transcribed call that came with none, at send time and at most once per call (the call's words go to the provider with the caller-ID name, phone numbers, emails, links and street addresses taken out first where they can be recognized, so a detail said aloud in another way may still go; only while contact details are stored in full, never for a test call; changing it needs confirm:true), call_email_ai_summary_cap (1 to 500, default 25, no confirm) is the most of those a site day, and call_email_follow_up (default true) whether one follow-up goes when a voicemail, or its transcript, arrives after the call's email went (within two days, at most one per call, by the voicemail email's rules), so changing one in either direction needs confirm:true. call_email_admin_copy (default false) also sends every Live call email to the call admin (never a private direct line, a line that tells nobody or a test call); changing it needs confirm:true. call_email_lines is the whole list of line rows (at most 50, [] clears it), each {uuid, name, label, tell, to, lead, direct}: uuid or name, and tell (list, default or nobody), in every row; label up to 60 characters; to a list of references, only with tell list; lead yes (default), no or menu (decided by the phone menu); direct a boolean (a private direct line, never a lead). One row with another key, or with a value that would be stored differently, refuses the whole list (invalid_setting); a direct or menu row needs tell list. call_page_link (default empty: no button) is the https address, holding {call_log_id}, behind the call email's Open the call page button; anything with a login or over 500 characters is refused, a blank clears it, a site filter's address wins over it, and changing it needs confirm:true. call_test_inbox (the one slot or mailbox a test caller's emails go to) is egress and needs confirm:true; settings_get returns call_test_numbers as {last4} rows only. form_test_enabled (default false, no confirm) allows `wp syteops leads form-test-link` to make signed form test links (no Manage operation makes one: a link is a secret); turning it off stops new links only, a link already made works until it expires, and an import or a restore keeps this site's value. form_test_route_all_mail (default false; confirm:true to turn it on, none to turn it off) sends every wp_mail() of a signed form test submission to the test inbox only. A submission means a Fluent Forms, Contact Form 7, WPForms or Gravity Forms submit, or one the site's code names through the syteops_leads_form_test_is_submission filter (a custom wp_mail() form is NOT covered without it); every other request is untouched. The mail goes with [TEST] and no other recipient, and nothing is sent when no inbox resolves (counted in leads.internal_status); mail sent later by cron or a queue is not covered; an import or a restore keeps this site's value. form_call_back_mode (default off, no confirm) is off, preview (the call back link in a form email goes to the call admin's copy only) or live (to every copy that goes to one team member who may call); any other value is refused, and an import or a restore keeps this site's value. form_sent_to (default off, no confirm) is a true or false switch for the sent-to line in a form email, on or off; an import or a restore keeps this site's value. hot_warm_enabled and hot_warm_subject_enabled (default off, no confirm) switch the Hot/Warm rule and its subject mark; hot_warm_rule and hot_warm_subject are objects that must carry every key exactly as settings_get prints them, and a pattern that cannot run is refused; they are one form's rule. hot_warm_more_rules (default [], no confirm) is the whole list of further forms' rules, at most 9, each {rule, subject} in those two shapes, one rule per form (the first form's included); [] removes them all. An import or a restore keeps this site's values. call_source_mode (default off, no confirm) is off or on: on keeps the website taps on the numbers in call_source_lines, only when the visitor has agreed to analytics (a call on a listed campaign gets a Likely website source row in its call email); call_source_lines (default [], no confirm) is the whole list of rows (at most 10, [] clears it), each {number_last10, campaign_uuid, window}: exactly 10 digits, a phone campaign id, and 30 to 900 seconds; a number twice, a row with another key or a value that would be stored differently refuses the whole list (invalid_setting); an import or a restore keeps this site's values. portal_lead_delete and portal_test_caller (default false, no confirm): let portal people delete a New lead (15-minute Undo) and offer Test Caller. new_leads_reconcile_enabled (default true, no confirm) offers Reconcile on the portal New Leads card: a previewed, confirmed step that sets a status on New leads whose callback was closed and on older New leads with no open callback, deleting nothing; off, the card draws no control and its routes refuse. internal_skip_marked (default false; confirm:true to turn it on, none to turn it off) records NO SyteOps lead and queues no RingTonic contact for a browser marked by the internal cookie or query parameter (never by user agent; staff stay under internal_form_submissions; signed form tests are never dropped); the form plugin still saves its entry and sends its own emails, drops are counted in leads.internal_status, and an import or a restore keeps this site's value. internal_signal_cookie (default false, no confirm) sets the readable syteops_no_count=1 cookie for marked and form-test browsers, for the site's analytics code. open_leads_hide_tap_only (default false, no confirm) leaves leads that are only taps off the portal New Leads list and counts and the Kitchen running card; stored leads and wp-admin are unchanged. spam_suggest_call_no_menu (default true since 2026-12-16; a site that saved false keeps it; no confirm) turns on the suggest-only rule that lists New calls which left the phone menu with no choice and nobody answered (leads.spam_suggestions); it marks nothing. spam_suggest_vm_max_seconds (0 to 120, default 10) is the longest voicemail with no words that rule still lists. call_no_choice_tag (1.8.040; string, default blank = off; no confirm; per site, never imported) names the tag the phone menu adds only when the caller pressed nothing (for example no-ring): such a call counts as no choice for that rule and its call email says Phone Menu: Main Menu; routing is unchanged. Stored in lower case; 3 to 40 of a-z, 0-9 and hyphens with fewer than 7 digits; lead, not-lead, to-*, menu-* and picked-up are refused (422 invalid_setting, nothing saved). call_email_never_rang_nobody (1.8.043; bool, default false; no confirm; an import or a restore keeps this site's value) sends no email about a call that never rang anyone (a private direct line keeps its routing): it changes only mail, never who sees or opens those leads or callers, and the people stored in call_email_never_rang_default are kept as saved. leads_catch_never_rang (off, shadow or on, default off; setting on needs confirm:true, off and shadow none; an import or a restore keeps this site's value) is the catch stage for never-rang calls on phone-menu lines: shadow only records which never-rang leads it would hold and counts them in the daily note, and holds, hides and sends nothing; it records only while spam_suggest_call_no_menu is on and call emails are not Off. on (1.8.045) holds a new call that left the menu with no choice and rang nobody: no lead email, automation, Kitchen, webhook, CRM or RingTonic push and no lead count, until something shows the caller is real or its call email judges it likely spam (then it stays held); nothing is deleted; it acts only while call emails are Live, spam_suggest_call_no_menu is on and call_email_never_rang_default names someone; leads.stats shows caught. open_leads_hide_spam_suggested (default false, no confirm) also leaves the leads those rules list off the portal New Leads list and counts and the Kitchen running card. callbacks_likely_spam_everyone (default false, no confirm; 2026-12-16) shows the Likely Spam area of Callbacks to everyone with Callbacks access; off, only the people told about never-rang calls see it, or everyone when that list is empty or call emails are Off; display only. callbacks_bulk_spam (default true, no confirm; 1.8.047) shows Review Several on the Likely Spam group of Callbacks, to mark or keep many callers at once; it hides the button only. callbacks_spam_called_again (default true, no confirm; 1.8.048; also switches.set callbacks_spam_called_again) acts only while callbacks_spam_blocks_new_leads is on: a call from a caller marked Spam that the site held back, where the caller chose a phone-menu option (not the no-choice tag) or left a voicemail with words or longer than spam_suggest_vm_max_seconds, is recorded once on the spam callback (no name or number) so Callbacks shows the caller again; it still makes no lead and sends no email, and an answered call never counts. callbacks_expiry_enabled (default true, no confirm; 1.8.037) lets an open callback close as expired after 16 weeks, still only while callbacks_weekly_slots lists someone; false, no callback expires; expiry deletes nothing and a reopen undoes it. form_refuse_mode (default off) is off, preview (count only, block nothing) or on (a matching Fluent Forms submission is refused before it is saved and cannot be recovered; setting on needs confirm:true). form_refuse_rules (default []) is the whole list of at most 20 rules, each {form_id, conditions: [1 to 5 of {field, kind: value or email_host, pattern}]}: all conditions of a rule must match; patterns are anchored and ignore case (* any text, ? one letter or digit, # one or more digits, no regular expressions); a rule with no condition holding 3 or more letters or digits in a row (in a pattern with wildcards a domain ending does not count, and a bare ending such as com.au never does), or naming a form this site does not have, refuses the whole list (invalid_setting); adding a rule while the mode is on needs confirm:true, removing one does not. form_refuse_message (at most 160 characters of plain text, blank for the built-in one) is what the visitor sees. An import or a restore keeps this site's values. form_phone_format_enabled (default off; turning it on needs confirm:true) shows the fields in form_phone_format_fields as (NNN) NNN-NNNN while a visitor types (Fluent Forms only). form_phone_format_fields is a list of {\"form_id\": number, \"fields\": [names]}, one row per form; adding a field while it is on needs confirm:true. Per-form Fluent Forms rules, all off by default and kept by an import or a restore. form_allow_values_enabled with form_allow_values, a list of {form_id, field, values: list of texts or \"form_options\"}: a submitted value that is not allowed is stored empty, the entry is kept. form_pass_mark_enabled with form_pass_marks, an object {\"form id\": 0.1 to 0.5}: lowers Fluent's reCAPTCHA v3 pass mark for the form, never raises it; no effect while the form hold judges that form. form_autocomplete_enabled with form_autocomplete_fields {form_id, field (or name.sub), token}. form_check_enabled with form_checks {form_id, field, check: phone_us or max_length, max (max_length only), optional message}: refuses a failing submission, an empty box is left to the field's Required rule. form_privacy_enabled with form_privacy_lines {form_id, text, link_text, url}. form_call_button_enabled with form_call_buttons {form_id, optional number (left out, the row takes the published phone number while form_call_buttons_use_published_number is on), optional dial (only with a number), optional text holding {number}}. Four more booleans, all off by default and none needing confirm: form_email_tidy_empty_message (drops the empty Message box from a form notification when no message was written), form_call_buttons_use_published_number, form_markup_parity (the privacy line inside the disclaimer field of a form and an icon in the call button) and form_call_button_style (a default look for the call button: centered, outline, in the site's two brand colors; theme CSS overrides it with a two-class rule or the --syteops-form-call-* variables). Turning on form_allow_values_enabled or form_check_enabled, or adding or changing a rule of either while it is on, needs confirm:true. GA4 events (off by default): ga4_events_enabled (turning it on needs confirm:true) sends ga4_event_form_start, ga4_event_form_submit and ga4_event_phone_tap (GA4 event names, blank sends nothing) to the page's Google tag (ga4_events_transport gtag or datalayer), and sends nothing while an element id in ga4_events_yield_to is on the page. RingTonic website script (off by default): ringtonic_website_script (turning it on needs confirm:true) loads RingTonic's swap.js (number swap and form capture) on public pages behind the consent gate, for the campaign id in ringtonic_website_campaign (a UUID; changing it needs confirm:true; '' clears it, and then nothing loads). Turning it off is free. The internal visitor mark keys sent back as '[set]' are left unchanged, never written; a real value is written (or '' for a name, which clears it; '' is refused for internal_cookie_value and internal_header_value), and the reply shows '[set]' to a connected tool. changed is false and nothing is written when no stored value would change.",
             "params": {
                 "settings": {
                     "type": "object",
@@ -1521,7 +1587,7 @@
                 "confirm": {
                     "type": "boolean",
                     "required": false,
-                    "description": "true to change pii_mode, ringtonic_store_call_summary, a lead-data destination (the two webhook addresses, recipient_emails, email_reply_to, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, callbacks_reminders_enabled, callbacks_deal_summary_enabled, call_test_inbox, form_hold_inbox, call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_summary, call_email_ai_summary, call_email_follow_up, call_email_admin, call_email_admin_copy, call_email_default, call_email_lines, call_email_lines_autobind, call_page_link) or an off-site switch (automation_webhook_enabled, automation_webhook_change_events, manual_leads_notify, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push, or turning ON ringtonic_contact_fallback, ringtonic_spam_mark_call, ringtonic_spam_block_allowed, ringtonic_test_tag_call or setting call_email_unlisted to admin or ignore; turning one off needs none). Also true to turn ON form_email_reply_to (it moves where the team replies to form emails go), form_test_route_all_mail (it sends a test submission's mail to the test inbox only), internal_skip_marked (a marked browser records no lead), form_phone_format_enabled (it rewrites what visitors type in a phone field), form_allow_values_enabled or form_check_enabled (they can blank or refuse a visitor's entry; adding a rule to either while on needs it too) or ga4_events_enabled (it sends events to the site's Google tag), and to set ga4_events_transport to datalayer while GA4 events are on with no consent signal wired (a Tag Manager trigger could send before consent)."
+                    "description": "true to change pii_mode, ringtonic_store_call_summary, a lead-data destination (the two webhook addresses, recipient_emails, email_reply_to, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, callbacks_reminders_enabled, callbacks_deal_summary_enabled, call_test_inbox, form_hold_inbox, call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_summary, call_email_ai_summary, call_email_follow_up, call_email_admin, call_email_admin_copy, call_email_never_rang, call_email_default, call_email_never_rang_default, call_email_lines, call_email_lines_autobind, call_page_link) or an off-site switch (automation_webhook_enabled, automation_webhook_change_events, manual_leads_notify, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push, or turning ON ringtonic_contact_fallback, ringtonic_spam_mark_call, ringtonic_spam_block_allowed, ringtonic_test_tag_call, ringtonic_call_status_sync, callbacks_ai_reads_enabled or setting call_email_unlisted to admin or ignore; turning one off needs none), or turning ON lead_messages_enabled, qualification_crm_send, hot_warm_crm_send or ringtonic_call_status_inbound (RingTonic can then change lead statuses). Also true to turn ON form_email_reply_to (it moves where the team replies to form emails go), form_test_route_all_mail (it sends a test submission's mail to the test inbox only), internal_skip_marked (a marked browser records no lead), internal_cookie_drops_form_lead (a browser with the private drop cookie records no lead), to set internal_form_submissions to skip (a form sent by staff records no lead), leads_catch_never_rang to on (held calls make no lead count or lead email until shown real), form_phone_format_enabled (it rewrites what visitors type in a phone field), form_allow_values_enabled or form_check_enabled (they can blank or refuse a visitor's entry; adding a rule to either while on needs it too) or ga4_events_enabled (it sends events to the site's Google tag), and to set ga4_events_transport to datalayer while GA4 events are on with no consent signal wired (a Tag Manager trigger could send before consent). Also true to turn ON ringtonic_website_script or to change ringtonic_website_campaign (they load RingTonic's script on public pages)."
                 }
             },
             "destructive": false,
@@ -1558,7 +1624,7 @@
         {
             "resource": "leads",
             "action": "set_test",
-            "summary": "Mark existing leads as tests (test: true), or take a mark made this way off (test: false). A marked lead is hidden from every report, count, export and client list (include_test brings it back), and nothing more is sent for it (no RingTonic push, webhook, CRM or email); nothing already sent is recalled, and a spam mark already in RingTonic stays there. Its callback row is closed when no real lead is left on it, and reopened when the mark comes off. A lead born a test (leads.create test, a signed RingTonic test, the test-caller list) can never be unmarked (result born_test). A mark needs confirm:true: without it the answer is 409 confirmation_required with data.preview, one {id, result, row_closed, kept_rt_spam} per id, and nothing is written. An unmark needs no confirm. Every change leaves a lasting record. The ledger is never touched.",
+            "summary": "Mark existing leads as tests (test: true), or take a mark made this way off (test: false). A marked lead is hidden from every report, count, export and client list (include_test brings it back), and nothing more is sent for it (no RingTonic push, webhook, CRM or email); nothing already sent is recalled, and a spam mark already in RingTonic stays there. Its callback row is closed when no real lead is left on it, and reopened when the mark comes off. A lead born a test (leads.create test, a signed RingTonic test, the test-caller list) can never be unmarked (result born_test). A mark needs confirm:true: without it the answer is 409 confirmation_required with data.preview, one {id, result, row_closed, kept_rt_spam} per id, and nothing is written. An unmark needs no confirm. Every change leaves a lasting record. The ledger is never touched. A lead hidden from the caller by the never-rang or Likely Spam hide answers invalid, as a missing id does, and is not written; a Test mark on a visible lead leaves its callback rows hidden from the caller as they are. A preview's row_closed leaves out a row hidden from the caller, as the write does.",
             "params": {
                 "ids": {
                     "type": "array",
@@ -1586,7 +1652,7 @@
         {
             "resource": "leads",
             "action": "rt_contact_resend",
-            "summary": "Send again: put a lead's FAILED contact pushes to RingTonic (the ones whose retries ran out) back in the queue with a fresh set of attempts. The submission keeps its external id, so RingTonic still treats a repeat as the same contact. This sends the lead's contact details to RingTonic again, so it needs confirm:true; without it the answer is 409 confirmation_required with the number of failed pushes and nothing is changed. Only failed pushes are touched, never sent, partial, skipped or queued ones; a test lead and a lead marked spam in SyteOps are refused. leads.ringtonic_status contact_push counts the failed pushes a resend can send (the same rule).",
+            "summary": "Send again: put a lead's FAILED contact pushes to RingTonic (the ones whose retries ran out) back in the queue with a fresh set of attempts. The submission keeps its external id, so RingTonic still treats a repeat as the same contact. This sends the lead's contact details to RingTonic again, so it needs confirm:true; without it the answer is 409 confirmation_required with the number of failed pushes and nothing is changed. Only failed pushes are touched, never sent, partial, skipped or queued ones; a test lead and a lead marked spam in SyteOps are refused. leads.ringtonic_status contact_push counts the failed pushes a resend can send (the same rule). A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -1605,6 +1671,29 @@
             "capability": "manage_options",
             "strict": true,
             "returns": "data: {id, failed (the lead's failed pushes), reset (put back in the queue), busy (left alone because an attempt was running)}; changed is true when any push was reset. 409 confirmation_required (data: {id, failed}), 409 nothing_to_send, 409 test_lead, 409 spam_lead, 404 not_found, 409 module_unavailable."
+        },
+        {
+            "resource": "leads",
+            "action": "rt_catchup",
+            "summary": "Send what did not reach RingTonic. A preview by default: counts per category and lead ids and references, from this site's records only, with nothing sent. Categories: spam_marks (a spam lead whose call was never marked junk; only while ringtonic_spam_mark_call is on), call_status (the lead's first call: Qualified or Customer sets it to qualified, Unqualified to not_qualified, and one call tag names the lead status; New and Contacted leave the call status alone; a lead whose status was set by Reconcile is skipped), other_calls (the same for repeat calls and our own callback calls, counted per call; a callback call is never junk; no date limit), contact_stage (a contact whose RingTonic stage is not the lead's status), contact_push (contact pushes that ended failed) and test_tags (test-call tags that failed; only while ringtonic_test_tag_call is on). A call status set by someone in RingTonic, and junk, are never overwritten: they are listed as conflicts. Applies only with dry_run:false AND confirm:true (JSON booleans): it queues one batch of at most 10 through the existing jobs, books the rest one batch a minute under one run code, and stops on a rejected Site key or a missing call-log permission. A second apply finds nothing already done.",
+            "params": {
+                "dry_run": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "Default true: preview only. JSON false (with confirm true) to send. \"false\", 0 and other spellings are refused 422."
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "JSON true; required with dry_run false."
+                }
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {dry_run, preview: {ready, blocked, blocked_message, older_scope_refusals: [{scope, at}], total_to_send, categories: {spam_marks|call_status|other_calls|contact_stage|contact_push|test_tags: {enabled, to_send, status_changes, tag_only, queued, tried, conflicts, skipped: {reason: n; no_call_id counts calls with no stored RingTonic uuid}, items: [{id, ref}] (other_calls: [{id, ref, call: repeat|callback}]), conflict_items: [{id, ref, rt}], skipped_items: {reason: [{id, ref}]}}}, run: {code, state, stop, stop_message, started_at, last_at, queued: {category: n}, results: {category: {word: n}}} or null}, applied?: {ok, code, message, run, queued: {category: n}, remaining, state}}; changed is true when an apply queued anything. 409 confirmation_required (dry_run false without confirm), 409 off, key_rejected, scope:call-logs or busy (nothing queued), 409 module_unavailable, 422 invalid_params."
         },
         {
             "resource": "leads",
@@ -1657,7 +1746,7 @@
         {
             "resource": "leads",
             "action": "webhook_signing_rotate",
-            "summary": "Replace the automation webhook signing secret. The old one stops verifying at once, so a receiver that checks signatures rejects deliveries until it has the new one, which is shown only on the Leads settings screen when generated there: this answers the fingerprint, never the secret. So a rotate through this API makes a secret that no SyteOps screen or API ever shows, which works as a stop switch for verifying receivers: deliveries still go out, signed, and every receiver that checks the signature rejects them until someone makes a new secret on the settings screen and gives it to the receiver. Refused with secret_in_wp_config when wp-config.php sets it.",
+            "summary": "Replace the automation webhook signing secret. The old one stops verifying at once, so a receiver that checks signatures rejects deliveries until it has the new one, which is shown only on the Leads Settings screen when generated there: this answers the fingerprint, never the secret. So a rotate through this API makes a secret that no SyteOps screen or API ever shows, which works as a stop switch for verifying receivers: deliveries still go out, signed, and every receiver that checks the signature rejects them until someone makes a new secret on the settings screen and gives it to the receiver. Refused with secret_in_wp_config when wp-config.php sets it.",
             "params": {
                 "confirm": {
                     "type": "boolean",
@@ -1952,7 +2041,7 @@
         {
             "resource": "leads",
             "action": "people_issue_link",
-            "summary": "Issue (or return) the people link of the person in a Users slot: the stable slug a callback closure and a call are credited to. Idempotent: a second call returns the same slug with changed:false. The same writer the Tracked links screen and the portal's first Done / Not a lead / Reopen use; no tracked link rows are generated. 404 not_found for an empty slot; 422 name_required unless the person has a first and a last name; 409 registry_busy when the registry could not be locked.",
+            "summary": "Issue (or return) the people link of the person in a Users slot: the stable slug a callback closure and a call are credited to. Idempotent: a second call returns the same slug with changed:false. The same writer the Tracked Links screen and the portal's first Done / Not a lead / Reopen use; no tracked link rows are generated. 404 not_found for an empty slot; 422 name_required unless the person has a first and a last name; 409 registry_busy when the registry could not be locked.",
             "params": {
                 "user_num": {
                     "type": "string",
@@ -1969,7 +2058,7 @@
         {
             "resource": "leads",
             "action": "tracked_link_list",
-            "summary": "List the tracked links (root links with their aliases), in the Tracked links screen order (owner, then path), a page at a time. `owner_slug` filters to one person's slug, or `__none` for the ownerless links. `per_page` is 1 to 200 (default 50) and is clamped, not refused. `next_cursor` is present while more links remain: send it back unchanged as `cursor`. A cursor this list did not issue is 422 invalid_cursor. `clicks` (all-time clicks) is on each item only when `with_clicks` is true.",
+            "summary": "List the tracked links (root links with their aliases), in the Tracked Links screen order (owner, then path), a page at a time. `owner_slug` filters to one person's slug, or `__none` for the ownerless links. `per_page` is 1 to 200 (default 50) and is clamped, not refused. `next_cursor` is present while more links remain: send it back unchanged as `cursor`. A cursor this list did not issue is 422 invalid_cursor. `clicks` (all-time clicks) is on each item only when `with_clicks` is true.",
             "params": {
                 "owner_slug": {
                     "type": "string",
@@ -2156,7 +2245,7 @@
         {
             "resource": "leads",
             "action": "delete",
-            "summary": "LEGACY (deprecated: use delete_preview then delete_confirmed). Permanently delete one lead and everything this plugin keeps for it (the same purge as delete_confirmed), with no preview and no token. Its RingTonic step is unchanged: a fire-and-forget request to move the contact to \"lost\" (never a delete), reported as `ringtonic`: lost_requested (sent, not confirmed), no_contact, not_configured or not_sent. Checks no blocker and takes no lock. A refused or failed delete is 500 delete_failed (data left in place) or delete_partial (part of it removed), with data {id, deleted: false, ringtonic, removed}.",
+            "summary": "LEGACY (deprecated: use delete_preview then delete_confirmed). Permanently delete one lead and everything this plugin keeps for it (the same purge as delete_confirmed), with no preview and no token. Its RingTonic step is unchanged: a fire-and-forget request to move the contact to \"lost\" (never a delete), reported as `ringtonic`: lost_requested (sent, not confirmed), no_contact, not_configured or not_sent. Checks no blocker and takes no lock. A refused or failed delete is 500 delete_failed (data left in place) or delete_partial (part of it removed), with data {id, deleted: false, ringtonic, removed}. A lead hidden from the caller by the never-rang or Likely Spam hide answers exactly as a missing one (404 not_found), before any write. A lead that also carries a callback row hidden from the caller is 409 blocked (callback_not_available) before any RingTonic step.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -2175,7 +2264,7 @@
         {
             "resource": "leads",
             "action": "delete_preview",
-            "summary": "Read-only. Show exactly what a permanent delete of up to 25 leads would remove, with no names, emails, phones or messages: per lead a short label (status, created date, source), the counts of every kind of stored data, the RingTonic contact and what each RingTonic choice would do, and any blockers. When nothing blocks, it returns a confirm_token (valid 10 minutes, bound to these ids, these counts and the caller) for delete_confirmed. Send exactly one of id or ids; an id that is not a lead is the blocker not_found. When a lead has scheduled items (counts.cron above 0), warnings says so: one that runs before delete_confirmed makes the token refuse (token_invalid), so wait and preview again. The ids are read as one batch deleted in ascending order: a callback row or session click rows held only by leads of the batch are removed with the last of them (callbacks_with_batch / click_rows_with_batch at the earlier ones), never counted as shared.",
+            "summary": "Read-only. Show exactly what a permanent delete of up to 25 leads would remove, with no names, emails, phones or messages: per lead a short label (status, created date, source), the counts of every kind of stored data, the RingTonic contact and what each RingTonic choice would do, and any blockers. When nothing blocks, it returns a confirm_token (valid 10 minutes, bound to these ids, these counts and the caller) for delete_confirmed. Send exactly one of id or ids; an id that is not a lead is the blocker not_found. When a lead has scheduled items (counts.cron above 0), warnings says so: one that runs before delete_confirmed makes the token refuse (token_invalid), so wait and preview again. The ids are read as one batch deleted in ascending order: a callback row or session click rows held only by leads of the batch are removed with the last of them (callbacks_with_batch / click_rows_with_batch at the earlier ones), never counted as shared. A lead hidden from the caller by the never-rang or Likely Spam hide reads as an id that is no lead (found false, blocker not_found). A row hidden from the caller is counted nowhere, and a lead that carries one is blocked with callback_not_available.",
             "params": {
                 "id": {
                     "type": "integer",
@@ -2192,12 +2281,12 @@
             "destructive": false,
             "capability": "manage_options",
             "strict": true,
-            "returns": "data: {ids[] (sorted), leads[]: {id, found, label{status, created, source (paid, organic, social, email, referral, direct or unknown)}, counts{events, click_rows, click_rows_shared, click_rows_with_batch, callbacks, callbacks_shared, callbacks_with_batch, callback_events, calls, transcripts, shared_events_unlinked, shared_names_cleared, attachments, meta, options, cron, pending_outbox}, ringtonic{linked, uuid_known, on_soft_delete, on_leave}, blockers[]}, deletable, confirm_token (null unless deletable), expires_at (null unless deletable), warnings[] (plain sentences; empty unless a lead has counts.cron above 0)}"
+            "returns": "data: {ids[] (sorted), leads[]: {id, found, label{status, created, source (paid, organic, social, email, referral, direct or unknown)}, counts{events, click_rows, click_rows_shared, click_rows_with_batch, callbacks, callbacks_shared, callbacks_with_batch, callback_marks_kept, callback_events, calls, transcripts, notes, messages, shared_events_unlinked, shared_names_cleared, attachments, meta, options, cron, pending_outbox}, ringtonic{linked, uuid_known, on_soft_delete, on_leave}, blockers[]}, deletable, confirm_token (null unless deletable), expires_at (null unless deletable), warnings[] (plain sentences; empty unless a lead has counts.cron above 0)}"
         },
         {
             "resource": "leads",
             "action": "delete_confirmed",
-            "summary": "Destructive. Permanently delete the leads a delete_preview showed, and everything this plugin keeps for them. Needs confirm:true, the preview's confirm_token and the same ids; the preview is recomputed and any difference refuses the whole call with nothing deleted: 409 token_invalid (malformed or not this preview: another id set, other counts, another caller), 409 token_expired, 409 blocked (data.leads names the blockers), 404 not_found (an id that is no longer a lead, so a repeat after success is a clean not_found). `ringtonic` is required when any lead has a RingTonic contact (422 ringtonic_choice_required): soft_delete sends DELETE /contacts/{uuid} first (a 404 counts as already gone; any other failure stops the call there, 502 ringtonic_failed, with that lead untouched), leave keeps the contact and says so. RingTonic's delete is soft: it keeps a recoverable copy that a later contact push restores. soft_delete is refused 409 ringtonic_uuid_unknown for a lead whose contact uuid is not known and 409 ringtonic_unavailable while RingTonic is off. Each lead is then locked and checked again right before its own RingTonic step: 409 delete_in_progress (another call holds it) or 409 lead_changed (a change or a new blocker since the check) stops there, the leads after it not_attempted. A lead whose local delete could not run now (purge hooks detached, a pre_delete_post veto) is refused 500 delete_failed BEFORE any RingTonic request. A refused or failed local delete is 500 delete_failed (the lead untouched) or 500 delete_partial (part of its data removed); a hook that throws stops the call there with the results so far (hook_error warning). One lasting audit row per deleted lead; audit_recorded is false, with a warnings entry, when one could not be written.",
+            "summary": "Destructive. Permanently delete the leads a delete_preview showed, and everything this plugin keeps for them. Needs confirm:true, the preview's confirm_token and the same ids; the preview is recomputed and any difference refuses the whole call with nothing deleted: 409 token_invalid (malformed or not this preview: another id set, other counts, another caller), 409 token_expired, 409 blocked (data.leads names the blockers), 404 not_found (an id that is no longer a lead, so a repeat after success is a clean not_found). `ringtonic` is required when any lead has a RingTonic contact (422 ringtonic_choice_required): soft_delete sends DELETE /contacts/{uuid} first (a 404 counts as already gone; any other failure stops the call there, 502 ringtonic_failed, with that lead untouched), leave keeps the contact and says so. RingTonic's delete is soft: it keeps a recoverable copy that a later contact push restores. soft_delete is refused 409 ringtonic_uuid_unknown for a lead whose contact uuid is not known and 409 ringtonic_unavailable while RingTonic is off. Each lead is then locked and checked again right before its own RingTonic step: 409 delete_in_progress (another call holds it) or 409 lead_changed (a change or a new blocker since the check) stops there, the leads after it not_attempted. A lead whose local delete could not run now (purge hooks detached, a pre_delete_post veto) is refused 500 delete_failed BEFORE any RingTonic request. A refused or failed local delete is 500 delete_failed (the lead untouched) or 500 delete_partial (part of its data removed); a hook that throws stops the call there with the results so far (hook_error warning). One lasting audit row per deleted lead; audit_recorded is false, with a warnings entry, when one could not be written. A lead hidden from the caller by the never-rang or Likely Spam hide counts as no lead (404 not_found), as a missing id does. A lead blocked with callback_not_available (it carries a callback row hidden from the caller) is refused as blocked before any RingTonic step. The test is repeated under each lead's lock (lead_changed).",
             "params": {
                 "ids": {
                     "type": "array",
@@ -2980,27 +3069,32 @@
         {
             "resource": "email",
             "action": "look_get",
-            "summary": "Get the saved \"Email look\" settings (the master switch `enabled` and the `layout` always, the rest only when set) and `warnings`, the contrast and picture sentences the settings card shows.",
+            "summary": "Get the saved \"Email look\" settings (the master switch `enabled` and the `layout` always, the rest only when set), `warnings`, the contrast and picture sentences the settings card shows, and `site_reply_to`, the site-wide Reply-To (empty when none).",
             "params": [],
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {look: {enabled, layout, logo_url?, logo_width?, primary?, primary_text?, ..., accent?, footer_bar?, plugin_footer?}}"
+            "returns": "data: {look: {enabled, layout, logo_url?, logo_width?, primary?, primary_text?, ..., accent?, footer_bar?, plugin_footer?}, warnings, site_reply_to}"
         },
         {
             "resource": "email",
             "action": "look_set",
-            "summary": "Change \"Email look\" settings (partial map; \"\" or null clears one). `enabled` false switches the whole look off and keeps the saved values: emails then look as with nothing set (site code that filters the email look still runs). `layout` is `classic` (the default) or `card` (a type badge, a caller headline, large buttons, boxed details and one footer on a white page, on call and alert emails); `accent` is the card's line under the logo and `footer_bar` its footer color, both #rrggbb. `keep_colors` true keeps your colors exactly as entered, with no readability swap (default false). `logo_dark_plate` true puts a white plate behind the logo in dark mode. `plugin_footer` false hides the plugin footer. `form_credit`, `form_credit_dark_css` and `form_mobile_fixes` (true/false, off by default) change only a Fluent Forms email: the whole credit cell (including any footer text a site put there) becomes the footer text and wordmark on a white plate, that plate stays white in dark mode, and phone numbers stop growing on iPhone; they touch no other email. `form_credit_text` (plain text, `{year}` allowed, blank off) is used in place of `footer_text` in those form emails only. One unknown key or unusable value (a `layout` other than those two too) refuses the whole write; image and link addresses must be https, and an image must be a .jpg, .png, .gif or .webp. They change every branded email the site sends: lead, callback, lead alert, call, review, welcome, document and compatibility emails.",
+            "summary": "Change \"Email look\" settings (partial map; \"\" or null clears one). `enabled` false switches the whole look off and keeps the saved values: emails then look as with nothing set (site code that filters the email look still runs). `layout` is `classic` (the default) or `card` (a type badge, a caller headline, large buttons, boxed details and one footer on a white page, on call and alert emails); `accent` is the card's line under the logo and `footer_bar` its footer color, both #rrggbb. `keep_colors` true keeps your colors exactly as entered, with no readability swap (default false). `logo_dark_plate` true puts a white plate behind the logo in dark mode. `plugin_footer` false hides the plugin footer. `form_credit`, `form_credit_dark_css` and `form_mobile_fixes` (true/false, off by default) change only a Fluent Forms email: the whole credit cell (including any footer text a site put there) becomes the footer text and wordmark on a white plate, that plate stays white in dark mode, and phone numbers stop growing on iPhone; they touch no other email. `form_credit_text` (plain text, `{year}` allowed, blank off) is used in place of `footer_text` in those form emails only, and `form_credit_color` (#rrggbb, blank uses `muted`) colors that credit text only. `form_credit` also sets that cell's side padding to 12px, so the line has more room on a phone. One unknown key or unusable value (a `layout` other than those two too) refuses the whole write; image and link addresses must be https, and an image must be a .jpg, .png, .gif or .webp. They change every branded email the site sends: lead, callback, lead alert, call, review, welcome, document and compatibility emails. `site_reply_to` sets the site-wide Reply-To, used by every email that has no Reply-To of its own (\"\" clears it); send it with or without `values`.",
             "params": {
+                "site_reply_to": {
+                    "type": "string",
+                    "required": false,
+                    "description": "One email address, or \"\" for none."
+                },
                 "values": {
                     "type": "object",
-                    "required": true,
-                    "description": "Any of: enabled, layout, logo_url, logo_width, logo_dark_plate, primary, primary_text, primary_hover, link, keep_colors, ink, muted, rule, surface, font_stack, footer_text, accent, footer_bar, footer_wordmark_url, footer_wordmark_alt, footer_wordmark_height, footer_wordmark_width, footer_wordmark_href, plugin_footer, form_credit, form_credit_text, form_credit_dark_css, form_mobile_fixes."
+                    "required": false,
+                    "description": "Required unless site_reply_to is sent. Any of: enabled, layout, logo_url, logo_width, logo_dark_plate, primary, primary_text, primary_hover, link, keep_colors, ink, muted, rule, surface, font_stack, footer_text, accent, footer_bar, footer_wordmark_url, footer_wordmark_alt, footer_wordmark_height, footer_wordmark_width, footer_wordmark_href, plugin_footer, form_credit, form_credit_text, form_credit_color, form_credit_dark_css, form_mobile_fixes."
                 }
             },
             "strict": true,
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {look: {...the saved settings...}}. 422 invalid_params, 500 write_failed"
+            "returns": "data: {look: {...the saved settings...} when values were sent, site_reply_to when it was sent}. 422 invalid_params, 500 write_failed"
         },
         {
             "resource": "email",
@@ -3041,6 +3135,373 @@
             "destructive": false,
             "capability": "manage_options",
             "returns": "data: as settings_get. 409 integration_off, 422 invalid_params|invalid_id|invalid_workspace|invalid_actor|secret_not_settable|host_not_settable, 500 save_failed"
+        },
+        {
+            "resource": "sendy",
+            "action": "settings_get",
+            "summary": "Get the Sendy newsletter sign-up settings and health: `integration_enabled`, `enabled` (the sign-up switch, written with switches.set `sendy_signup`), `ip_per_hour` (sign-ups per visitor address per clock hour, default 5), `hourly_cap` (sign-ups the site sends to Sendy per clock hour, default 30), `per_address_hours` (24: one sign-up per email address per day), `installation_url` (the Sendy address the API key is sent to, \"\" when missing or refused) and `installation_url_state` (`ok`, `missing` or `invalid`), `api_key` (`none`, `stored` or `unreadable`; never the value), `list_id_saved`, `blockers` (why the sign-up refuses: `integration_off`, `switch_off`, `key_missing`, `key_unreadable`, `list_missing`, `url_missing`, `url_invalid`, and `rest_block_all` while the REST restriction blocks all anonymous calls), `email_check` (the optional Reoon email check: `enabled`, its own switch, written with switches.set `sendy_signup_email_check`; `reject_disposable`; `daily_cap`, Reoon checks per UTC day, default 40; `used_today`; `blockers`, only while its switch is on: `email_check_integration_off`, `email_check_key_missing`, which skip the check and never refuse a sign-up), `verified_field` (`enabled`, written with switches.set `sendy_signup_verified_field`; `name` and `by_name`, the Sendy custom fields sent as `yes` and `Reoon` for an address the check finds valid, `Verified` and `VerifiedBy` unless filtered; `blockers`, why nothing is marked while its switch is on: `email_check_off`, or the email check's own `blockers`), `signup_counts` (the sign-up counts for reports: `enabled`, written with switches.set `sendy_signup_counts`; `blockers`, as signup_counts `reason`), `fields` (the optional sign-up fields: `name_format`, the Sendy Name format in force; `extra_offers` and `offers`, every accepted offer word; `field_map`, the rows in force `{key, field, type, max_length (text rows only), values}`, which settings_set takes back unchanged; `field_map_ignored`, stored rows dropped because they fail the rule now), `routes` (the ticket and sign-up route paths), `state` (counts by result code, including the email check codes `ec_*`, `last_error` and `last_error_at`, `last_ok_at`, the daily health signal `signal_code` and `signal_at`, the last connection `test`, and the email check's last fail-open code `ec_last_error` and `ec_last_error_at`; codes and Unix times only, never an address or a reply) and `signal` (the open health signal, \"\" when none).",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {integration_enabled, enabled, ip_per_hour, hourly_cap, per_address_hours, installation_url, installation_url_state, api_key, list_id_saved, blockers[], email_check: {enabled, reject_disposable, daily_cap, used_today, blockers[]}, verified_field: {enabled, name, by_name, blockers[]}, signup_counts: {enabled, blockers[]}, fields: {name_format, extra_offers[], offers[], field_map[], field_map_ignored}, routes: {ticket, signup}, state: {counts, last_error, last_error_at, last_ok_at, signal_code, signal_at, test: {result, at}, ec_last_error, ec_last_error_at}, signal: {code, at}}. 409 module_unavailable"
+        },
+        {
+            "resource": "sendy",
+            "action": "settings_set",
+            "summary": "Change the Sendy sign-up limits and fields (partial map): `ip_per_hour` (whole number 1 to 50), `hourly_cap` (whole number 1 to 500) and `email_check_daily_cap` (Reoon checks per UTC day, whole number 1 to 5000), refused rather than clamped, `email_check_reject_disposable` (true or false: also refuse disposable addresses), and the sign-up fields: `name_format` (how Sendy Name is built from {first_name} and {last_name}, letters, digits, spaces and , . ' - only, up to 60 characters, the two never touching or joined only by dots; \"\" for the default \"{first_name} {last_name}\"), `extra_offers` (a list of up to 10 lowercase words also accepted as `offer`; [] clears) and `field_map` (a list of up to 20 rows that forward a posted key to a Sendy custom field: `{key, field, type: \"text\", max_length: 1-255}` or `{key, field, type: \"enum\", values: [...]}`; key ^[a-z][a-z0-9_]{0,31}$, field ^[A-Za-z][A-Za-z0-9]{0,31}$, neither may be a Sendy parameter, a field the plugin sends or a request key the route reads, case ignored; [] clears; a map that adds or changes a row needs confirm: true, a real boolean, 409 confirmation_required otherwise, since it widens what visitor data goes to Sendy, while removing rows, [] or resending the rows in force needs none); one unknown key or bad value refuses the whole write. The on/off switches are switches.set `sendy_signup`, `sendy_signup_email_check`, `sendy_signup_verified_field` and `sendy_signup_counts` (confirm to turn on). Neither the Sendy API key nor the Reoon API key is settable here (422 secret_not_settable, answered before any other check, also while the integration is off). Nor is the installation address (`installation_url` or `admin_sendy_installation_url`, 422 host_not_settable): it decides where the stored API key is sent, so it is set only on the Systems/API tab (settings_get reads it). 409 integration_off while the Sendy integration is off.",
+            "params": {
+                "values": {
+                    "type": "object",
+                    "required": true
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "true (a JSON boolean) when field_map adds or changes a row: more visitor data would be sent to Sendy. Removing rows, [] or resending the rows in force needs none; the other keys never need it."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: as settings_get. 409 integration_off|confirmation_required, 422 invalid_params|secret_not_settable|host_not_settable, 500 save_failed"
+        },
+        {
+            "resource": "sendy",
+            "action": "test_connection",
+            "summary": "Check the stored Sendy address, API key and list ID by asking Sendy for the list's active subscriber count (nobody is subscribed; the count is not returned). Runs while the sign-up switch is off. At most one call a minute. `result`: `ok`, `invalid_key`, `invalid_list`, `unreachable` or `unknown`, also recorded as settings_get `state.test`.",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, state: {result, at}}. 409 not_ready (names the blockers), 429 rate_limited"
+        },
+        {
+            "resource": "sendy",
+            "action": "signup_counts",
+            "summary": "Read-only. Email sign-up counts for reports, read from the report-counts.php page on the Sendy installation with the Sendy API key already stored (sent only in the request body; never returned or accepted here). Counts only: no address, person or key. `from` and `to` are days YYYY-MM-DD in the site time zone (`timezone`), both included; leave both out for the last 7 full days (to = yesterday, from = six days before to); `to` alone gives the 7 days ending then, `from` alone runs to yesterday; at most 400 days, `to` no later than today. `status`: `ok`, `off` (`reason` `switch_off` or `integration_off`: switches.set `sendy_signup_counts`, confirm to turn on, default off; no request is made), `not_configured` (`url_missing`, `url_invalid`, `key_missing`, `key_unreadable`) or `failed` (`rate_limited`, `unreachable`, `key_refused`, `redirected`, `http_error`, `too_large`, `bad_json`, `bad_schema`, `range_mismatch`, `bad_value`); `reason` is \"\" when ok. `total` and `pending` are as of the page's run (`generated_at`, Unix seconds); `period` {new, unsubscribed, bounced, complained} counts the days asked. When the status is not ok, `total`, `pending`, `generated_at` and `period` are null, never 0. `previous: true` adds `previous` {status, reason, from, to, generated_at, period} for the same number of days just before `from` (not read when the first read did not answer). A good answer is cached about 10 minutes; at most 20 requests a minute leave the site.",
+            "params": {
+                "from": {
+                    "type": "string",
+                    "required": false,
+                    "description": "First day, YYYY-MM-DD in the site time zone, included."
+                },
+                "to": {
+                    "type": "string",
+                    "required": false,
+                    "description": "Last day, YYYY-MM-DD in the site time zone, included; no later than today."
+                },
+                "previous": {
+                    "type": "boolean",
+                    "required": false,
+                    "description": "true also returns the period of the same length just before."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {status, reason, timezone, from, to, total|null, pending|null, generated_at|null, period: {new, unsubscribed, bounced, complained}|null, previous?: {status, reason, from, to, generated_at|null, period|null}}. 422 invalid_from|invalid_to|range_inverted|range_too_long|range_in_future, 409 module_unavailable"
+        },
+        {
+            "resource": "reoon",
+            "action": "settings_get",
+            "summary": "Get the Reoon Email Verifier integration's readiness: `integration_enabled`, `api_key_saved` (true or false; the key is never returned, and no operation accepts it: it is entered on the Systems/API tab only), `blockers` (`integration_off`, `key_missing`), `host` (the fixed vendor host), `mode` (`quick`) and `consumers` (each feature that can use Reoon with its own switch: today `sendy_signup`, switch `sendy_signup_email_check`, and whether it is on).",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {integration_enabled, api_key_saved, blockers[], host, mode, consumers: [{id, switch, enabled}]}. 409 module_unavailable"
+        },
+        {
+            "resource": "reoon",
+            "action": "test_connection",
+            "summary": "Check the stored Reoon key by reading the account balance (the balance endpoint only; no address is checked). Works while every consumer switch is off. At most one call a minute. `result`: `ok` (`api_status` is `active`), `inactive` (any other `api_status`), `vendor_error` (Reoon answered with an error, such as a bad key), `unreachable`, `http_status`, `too_large`, `bad_json`, `bad_reply` or `key_unreadable`; on `ok` also `api_status`, `remaining_daily_credits` and `remaining_instant_credits` (null when Reoon did not send a number).",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, api_status, remaining_daily_credits, remaining_instant_credits}. 409 not_ready (names the blockers), 429 rate_limited"
+        },
+        {
+            "resource": "newsletter",
+            "action": "settings_get",
+            "summary": "Get the Newsletters settings (drafts only: nothing in SyteOps sends or schedules a newsletter). Calls no provider. `enabled` (the switch, written with switches.set `newsletters`, confirm to turn on; default off), `drafts_only` (always true), `provider` {id (`sendy`), label, ready, blockers: the provider's own setup codes, read locally: `integration_off`, `key_missing`, `key_unreadable`, `url_missing`, `url_invalid`}, `brand_id`, `from_name`, `from_email`, `reply_to`, `allowed_lists` (the only lists a draft may name), `blockers` (everything that stops a draft, in order: `switch_off`, `provider_missing`, the provider codes, `brand_missing`, `from_name_missing`, `from_email_missing`, `reply_to_missing`, `lists_missing`) and `called` (null). `available` is true when the switch is on AND at least one mailing service has its integration on (every other operation needs that); `providers` names the services that are on and `provider_setting` is the stored choice (\"\" when none).",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {enabled, available, providers[], provider_setting, drafts_only, provider: {id, label, ready, blockers[]}, brand_id, from_name, from_email, reply_to, allowed_lists[], greeting, webversion, design (site or built_in), blockers[], called}. 409 module_unavailable"
+        },
+        {
+            "resource": "newsletter",
+            "action": "settings_set",
+            "summary": "Change the Newsletters settings (partial map) in `values`: `brand_id` (the provider brand drafts are filed under), `from_name` (up to 100 characters, no < > or \"), `from_email` and `reply_to` (one valid email address each), `allowed_lists` (a list of up to 50 list IDs; [] clears; only these lists can receive a draft), `provider` (the mailing service id; used only when two or more services are on, else the one that is on), `greeting` (JSON true adds \"Hi [FirstName,fallback=there],\" before the body; needs a Sendy custom field FirstName) and `webversion` (JSON true adds a \"View in your browser\" [webversion] link at the top); both default off and change the content hash, so they cancel an approval. IDs use letters, digits, `.`, `_` and `-` only. \"\" clears a text value. Refused rather than repaired; one unknown key or bad value refuses the whole write. Works while the switch is off, so a site can be set up first. The switch is switches.set `newsletters` (422 here). Any key naming a send or a schedule is 422 drafts_only.",
+            "params": {
+                "values": {
+                    "type": "object",
+                    "required": true
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: as settings_get. 422 invalid_params|drafts_only, 500 save_failed"
+        },
+        {
+            "resource": "newsletter",
+            "action": "design_get",
+            "summary": "Get this site's newsletter email design: `html` as stored (after cleaning; \"\" when the built-in template is in use), `built_in`, `bytes`, `sha256`, `updated`, `updated_by`, `greeting`, `webversion`, `gmail_clip` (over 102 KB, where Gmail cuts the email) and `note`. The design is this site's copy and may not match a template saved in Sendy. Works while the switch is off. Calls no provider.",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {built_in, html, bytes, sha256, updated, updated_by, greeting, webversion, gmail_clip, note}. 409 module_unavailable"
+        },
+        {
+            "resource": "newsletter",
+            "action": "design_set",
+            "summary": "Save this site's newsletter email design, used by the preview, the test email and every new draft. `html` is the email HTML (up to 250 KB, else 422 too_long) with exactly one {{content}} where the newsletter goes, a link to [unsubscribe] and the postal address ({{address}}, or the company postal code). Optional slots: {{title}}, {{preview_text}}, {{featured_image}}, {{author}}, {{date}}; without its own slot, the picture, title and byline go at the top of {{content}}. The HTML is parsed and written again: scripts, forms, frames, objects, event handlers, javascript: and data: addresses, meta refresh, base, link, comments and CSS expression() and @import are removed; tables, inline styles, <style> and media queries stay; [unsubscribe], [webversion] and [FirstName,fallback=there] stay. `html` \"\" restores the built-in template. Needs `confirm` JSON true. Any change cancels the approval of every newsletter it changes. For a large design use `wp syteops newsletters design set --file=<path>`. Works while the switch is off. Calls no provider.",
+            "params": {
+                "html": {
+                    "type": "string",
+                    "format": "text",
+                    "required": true,
+                    "description": "The email HTML; \"\" restores the built-in template."
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "literal": true,
+                    "description": "Required: JSON true."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result (saved or cleared), message, received: {bytes, sha256} (the html as sent), stored: {bytes, sha256} (as kept, null when cleared), removed: [{what, count}], cleaned (stored differs from received), changed, built_in}. 409 confirmation_required, 422 too_long|content_slot_missing|content_slot_repeated|unknown_slot|slot_misplaced|missing_unsubscribe|missing_address|unreadable (each message names what is missing), 500 parser_missing|save_failed|module_unavailable"
+        },
+        {
+            "resource": "newsletter",
+            "action": "brands",
+            "summary": "List the provider's sender brands {id, name} (up to 500; `ignored` counts rows that were unreadable). Calls Sendy POST /api/brands/get-brands.php with the stored key; at most 30 provider reads a minute. Each reply has `result` (`ok`, or after a request `invalid_key`, `invalid_brand`, `refused` or `unknown`: Sendy gave no readable answer or timed out, check Sendy; never retried), `message` and `called` {provider, endpoint, sent}: the endpoint asked and whether a request left.",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}, brands: [{id, name}], ignored}. 409 newsletters_off|not_ready|provider_missing (nothing called), 429 rate_limited"
+        },
+        {
+            "resource": "newsletter",
+            "action": "lists",
+            "summary": "List one brand's lists {id, name, allowed} (the saved brand unless `brand_id` is given; `include_hidden` true also returns lists Sendy hides). `allowed_missing` names allowed list IDs the brand no longer has. Calls Sendy POST /api/lists/get-lists.php with the stored key; at most 30 provider reads a minute. Each reply has `result` (`ok`, or after a request `invalid_key`, `invalid_brand`, `refused` or `unknown`: Sendy gave no readable answer or timed out, check Sendy; never retried), `message` and `called` {provider, endpoint, sent}: the endpoint asked and whether a request left.",
+            "params": {
+                "brand_id": {
+                    "type": "string",
+                    "required": false,
+                    "description": "A brand id from newsletter.brands; omitted means the saved brand_id."
+                },
+                "include_hidden": {
+                    "type": "boolean",
+                    "required": false,
+                    "literal": true,
+                    "description": "true also returns hidden lists."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}, brand_id, lists: [{id, name, allowed}], ignored, allowed_missing[]}. 409 newsletters_off|not_ready|provider_missing (nothing called), 422 invalid_brand, 429 rate_limited"
+        },
+        {
+            "resource": "newsletter",
+            "action": "list",
+            "summary": "List the newest saved newsletters (up to 50) without their bodies: {id, subject, updated, state}. `state` is `draft` (not pushed), `sending`, `created` (the provider holds a draft of this revision), `edited` (changed since that draft) or `check` (outcome unknown: check the provider). Calls no provider.",
+            "params": [],
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {items[]}. 409 newsletters_off|module_unavailable"
+        },
+        {
+            "resource": "newsletter",
+            "action": "get",
+            "summary": "Get one saved newsletter: subject, preview_text, body (as typed), list_ids, rev, updated, state and `log`, the record of each draft push {id, at, by (user id, 0 for the API key), via, result, lists}. Calls no provider.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": true,
+                    "description": "Record id, digits only."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {id, subject, preview_text, body, list_ids[], rev, updated, state (draft, sending, created, check; by the content hash), draft_exists, log[]}. 404 not_found, 409 newsletters_off"
+        },
+        {
+            "resource": "newsletter",
+            "action": "save",
+            "summary": "Create a newsletter (no `id`) or change one. Only the fields you send change. `subject` (required on create) and `preview_text` are one line, up to 255 bytes; `body` is up to 200,000 bytes of text with simple HTML (a blank line starts a paragraph); `list_ids` must all be in allowed_lists. Send `rev` from get to refuse the write when it changed since. Calls no provider and creates no draft.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": false,
+                    "description": "Record id, digits only."
+                },
+                "rev": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "label": "a revision number",
+                    "required": false
+                },
+                "subject": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false
+                },
+                "preview_text": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false
+                },
+                "body": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false
+                },
+                "list_ids": {
+                    "type": "array",
+                    "required": false,
+                    "description": "List ids from allowed_lists; [] clears."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: as get. 404 not_found, 409 conflict|newsletters_off, 422 invalid_newsletter|invalid_params|too_long|no_subject|list_not_allowed, 500 save_failed"
+        },
+        {
+            "resource": "newsletter",
+            "action": "preview",
+            "summary": "Render a newsletter through the template: send either `id` (a saved one) or `subject`, `preview_text` and `body`. Shortcodes, square-bracket tags, scripts and event handlers are removed; the unsubscribe tag and the company postal address are added. `missing` names what would block a draft (`missing_unsubscribe`, `missing_address`, `too_large` over 95 KB of HTML). With `id`, `hash` names exactly what was rendered; pass it to create_draft. Calls no provider.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": false,
+                    "description": "Record id, digits only."
+                },
+                "subject": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false
+                },
+                "preview_text": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false
+                },
+                "body": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {subject, preview_text, html, text, missing[], hash?}. 404 not_found, 409 newsletters_off, 422 invalid_params|too_long"
+        },
+        {
+            "resource": "newsletter",
+            "action": "test",
+            "summary": "Email a saved newsletter as a test to 1 to 10 of the site's own people: the people the Review Portal's \"Send to a Colleague\" list offers (SyteOps users linked to a WordPress account, as review.reviewers_add accepts). `user_ids` carries WordPress user ids only, never an address; the server reads each account's own address, and one unknown id refuses the whole call. One email each, never a shared To line. Needs `confirm` JSON true. At most 30 recipients per sender in ten minutes. Writes an audit row with the user ids; approves and pushes nothing. `result` is `test_people_sent`, `test_people_partial` or `test_people_failed`; `people` gives each {user_id, name, result: sent, failed or no_email}. Calls no provider.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": true,
+                    "description": "Record id, digits only."
+                },
+                "user_ids": {
+                    "type": "array",
+                    "required": true,
+                    "description": "1 to 10 WordPress user ids of the site's own people."
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "literal": true,
+                    "description": "Required: JSON true."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, message, people: [{user_id, name, result}]}. 404 not_found, 409 confirmation_required|newsletters_off, 422 no_people|too_many_people|invalid_person, 429 test_limited"
+        },
+        {
+            "resource": "newsletter",
+            "action": "approve",
+            "summary": "Approve a saved newsletter as it is stored now, so a draft of exactly this version may be created. Needs `confirm` JSON true and `hash` from newsletter.preview (with `id`): a change since (another edit, a sender or brand change) is 409 `changed` and nothing is stored. Stores {hash, user, at} (user 0 for the API key) and an audit row; any later change to the title, subject, preview text, body, lists, picture, author, brand or sender cancels it. `result` is `approved` or `already_approved`. Calls no provider and sends nothing.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": true,
+                    "description": "Record id, digits only."
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "literal": true,
+                    "description": "Required: JSON true."
+                },
+                "hash": {
+                    "type": "string",
+                    "format": "text",
+                    "required": true,
+                    "description": "The hash from newsletter.preview with this id."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, message, approved}. 404 not_found, 409 confirmation_required|newsletters_off|changed|save_busy, 500 record_failed"
+        },
+        {
+            "resource": "newsletter",
+            "action": "create_draft",
+            "summary": "Create a saved newsletter as a DRAFT in the provider, never sent or scheduled. Needs `confirm` JSON true, and the newsletter approved as it is now (newsletter.approve or the Review Portal; else 409 not_approved, checked at the push). When a draft of an earlier version already exists it is 409 `draft_exists` unless `second_draft` is JSON true. Send `hash` from preview to refuse it when the newsletter or sender changed since. The record `sending` is written before the call; content already pushed (or of unknown outcome) is 409 duplicate. `result` is `created`, `unknown` (no clear answer: check Sendy, never retried), `unexpected_send`, or the provider's refusal (`invalid_key`, `refused` and so on). Calls Sendy once, to create the draft.",
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "format": "record_id",
+                    "required": true,
+                    "description": "Record id, digits only."
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "literal": true,
+                    "description": "Required: JSON true."
+                },
+                "hash": {
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "description": "The hash from newsletter.preview."
+                },
+                "second_draft": {
+                    "type": "boolean",
+                    "literal": true,
+                    "required": false,
+                    "description": "JSON true to create a draft when one of an earlier version already exists (else 409 draft_exists)."
+                }
+            },
+            "strict": true,
+            "destructive": false,
+            "capability": "manage_options",
+            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}}. 404 not_found, 409 confirmation_required|newsletters_off|not_ready|duplicate|busy|changed|not_approved|draft_exists, 422 no_subject|empty_body|no_lists|list_not_allowed|missing_address|missing_unsubscribe|too_large, 429 rate_limited, 500 record_failed"
         },
         {
             "resource": "squirrly",
@@ -3208,7 +3669,7 @@
         {
             "resource": "cache",
             "action": "state",
-            "summary": "Read-only. How the page cache stands on this site, from one function the Page cache card also uses: which layers are present (LiteSpeed Cache with its public, front page and feed lifetimes in seconds and whether the public lifetime is longer than the warning limit, Cloudflare with its purge mode, Elementor), each layer's last purge outcome, whether WP-Cron is disabled, and a trace of the carry endpoint that delivers LiteSpeed's purge. The trace is bounded: the time of the last recorded answer, of the last answer to a nudge and to a visitor, counts of RECORDED answers (not requests; an answer that found nothing waiting is recorded at most once every 30 seconds), up to 20 recent answers newest first, and waiting, a COUNT of purges no response has carried yet. A source of nudge means a nudge arrived at the carry endpoint, which is unauthenticated: anyone can send one, so it is evidence that something called, never proof that the cron Worker did; cross-check the origin access log. A time is a Unix second or null; a lifetime of 0 means not cached and null means unknown. The builder section is read-only information for operators and the deploy tool: the stored page builder choice (selected, empty when automatic) and the effective builder, the builders detected (several_detected is true when more than one is active), and per product its version and the setting that decides how its generated CSS is stored (Elementor CSS print method, Blocksy dynamic CSS mode file or inline, Avada CSS compiling method file, db or off and whether Avada critical CSS is on, Divi version, LiteSpeed Clear Cloudflare cache on Purge All), plus the Cloudflare purge mode and wp_cron_disabled. Anything that cannot be read is null or false. media is the map of replaced pictures (see media.mark_replaced): replaced_count is how many attachments are marked and recent is the newest ten, each with the attachment id, the Unix second it was marked and its URL version token; exactdn is a self-check of the URL path: active (Easy IO / ExactDN rewrites image URLs now), filter_present (the ExactDN argument listener of this plugin is registered) and path (exactdn, origin or none), so active true with filter_present false flags an ExactDN change that drops the version token; no URL and no file path. pending is the owed background purge: owed, its scope, COUNTS of owed and held pages, zone (a zone purge is owed), next_run_at (the booked run or null), floor_until (the end of the five-minute full-purge floor, or null), running (a run holds the job now) and rebuild_until (when an owed site purge stops waiting for an Elementor CSS rebuild, or null); full_at is the last completed full purge or null; carry.unfinished counts the delivery records still owed a Cloudflare purge and carry.cf_hold_until is when the last carried one may be purged at Cloudflare. A last reason is shown only when it is plain words (lowercase letters, digits and underscores, joined by a colon inside one reason and by a comma between the reasons of one run, with no part of 10 or more characters that holds a digit), else empty, and reasons lists them; never match on a reason to recognize a purge. No page URL, token, zone id, path or error text is returned. A plugin older than this operation answers 404 unknown_operation.",
+            "summary": "Read-only. How the page cache stands on this site, from one function the Page Cache card also uses: which layers are present (LiteSpeed Cache with its public, front page and feed lifetimes in seconds and whether the public lifetime is longer than the warning limit, Cloudflare with its purge mode, Elementor), each layer's last purge outcome, whether WP-Cron is disabled, and a trace of the carry endpoint that delivers LiteSpeed's purge. The trace is bounded: the time of the last recorded answer, of the last answer to a nudge and to a visitor, counts of RECORDED answers (not requests; an answer that found nothing waiting is recorded at most once every 30 seconds), up to 20 recent answers newest first, and waiting, a COUNT of purges no response has carried yet. A source of nudge means a nudge arrived at the carry endpoint, which is unauthenticated: anyone can send one, so it is evidence that something called, never proof that the cron Worker did; cross-check the origin access log. A time is a Unix second or null; a lifetime of 0 means not cached and null means unknown. The builder section is read-only information for operators and the deploy tool: the stored page builder choice (selected, empty when automatic) and the effective builder, the builders detected (several_detected is true when more than one is active), and per product its version and the setting that decides how its generated CSS is stored (Elementor CSS print method, Blocksy dynamic CSS mode file or inline, Avada CSS compiling method file, db or off and whether Avada critical CSS is on, Divi version, LiteSpeed Clear Cloudflare cache on Purge All), plus the Cloudflare purge mode and wp_cron_disabled. Anything that cannot be read is null or false. media is the map of replaced pictures (see media.mark_replaced): replaced_count is how many attachments are marked and recent is the newest ten, each with the attachment id, the Unix second it was marked and its URL version token; exactdn is a self-check of the URL path: active (Easy IO / ExactDN rewrites image URLs now), filter_present (the ExactDN argument listener of this plugin is registered) and path (exactdn, origin or none), so active true with filter_present false flags an ExactDN change that drops the version token; no URL and no file path. pending is the owed background purge: owed, its scope, COUNTS of owed and held pages, zone (a zone purge is owed), next_run_at (the booked run or null), floor_until (the end of the five-minute full-purge floor, or null), running (a run holds the job now) and rebuild_until (when an owed site purge stops waiting for an Elementor CSS rebuild, or null); full_at is the last completed full purge or null; carry.unfinished counts the delivery records still owed a Cloudflare purge and carry.cf_hold_until is when the last carried one may be purged at Cloudflare. A last reason is shown only when it is plain words (lowercase letters, digits and underscores, joined by a colon inside one reason and by a comma between the reasons of one run, with no part of 10 or more characters that holds a digit), else empty, and reasons lists them; never match on a reason to recognize a purge. No page URL, token, zone id, path or error text is returned. A plugin older than this operation answers 404 unknown_operation.",
             "params": [],
             "destructive": false,
             "capability": "manage_options",
@@ -3620,6 +4081,131 @@
             "capability": "manage_options",
             "strict": true,
             "returns": "data: {who_can_publish, permissions: {default, roles, users} as stored after the change, changes[]: {row, area, from, to}} (null = unset)"
+        },
+        {
+            "resource": "review",
+            "action": "bundles_list",
+            "summary": "Every Review Portal page bundle, oldest first, with its pages in order and its reviewers. last_sent is null when no send is recorded; sends made before this version were not recorded.",
+            "params": [],
+            "destructive": false,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {bundles[], total, max_items}; a bundle is {bundle_id, title, note, items[] {post_id, title, post_type, post_status}, reviewers[] {user_id, display_name, roles[]}, created, last_sent} (times are ISO 8601 UTC or null)"
+        },
+        {
+            "resource": "review",
+            "action": "bundles_get",
+            "summary": "One Review Portal page bundle. 404 bundle_not_found when there is no such bundle.",
+            "params": {
+                "bundle_id": {
+                    "type": "string",
+                    "required": true,
+                    "description": "The bundle id from bundles_list (cpack_...)."
+                }
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {bundle} as in bundles_list"
+        },
+        {
+            "resource": "review",
+            "action": "bundles_preview",
+            "summary": "Read-only. What bundles_update (do: update, with the same fields) or bundles_delete (do: delete) would take off each reviewer's My Portal. Changes nothing.",
+            "params": {
+                "bundle_id": {
+                    "type": "string",
+                    "required": true,
+                    "description": "The bundle id."
+                },
+                "do": {
+                    "type": "string",
+                    "required": true,
+                    "description": "update or delete."
+                },
+                "title": {
+                    "type": "string",
+                    "required": false,
+                    "description": "As in bundles_update."
+                },
+                "note": {
+                    "type": "string",
+                    "required": false,
+                    "description": "As in bundles_update."
+                },
+                "items": {
+                    "type": "array",
+                    "required": false,
+                    "description": "As in bundles_update."
+                },
+                "reviewers": {
+                    "type": "array",
+                    "required": false,
+                    "description": "As in bundles_update."
+                }
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {bundle_id, do, losses[] {user_id, display_name, posts[] {post_id, title, post_status, still_has_access}}}; the posts this bundle stops giving them (a scheduled post was never in their My Portal list); still_has_access true means they review or watch that post anyway"
+        },
+        {
+            "resource": "review",
+            "action": "bundles_update",
+            "summary": "Change one page bundle. Send only the fields to change. items replaces the whole ordered page list (add, remove and reorder; 1 to 20; to remove the bundle use bundles_delete). reviewers replaces the whole list. A listed person gets the pages on My Portal and may comment on them. No email is sent. 422 invalid_title, invalid_items, too_many_items, user_not_selectable or nothing_to_change.",
+            "params": {
+                "bundle_id": {
+                    "type": "string",
+                    "required": true,
+                    "description": "The bundle id."
+                },
+                "title": {
+                    "type": "string",
+                    "required": false,
+                    "description": "The bundle name; not empty."
+                },
+                "note": {
+                    "type": "string",
+                    "required": false,
+                    "description": "Note for reviewers, at most 1000 characters; \"\" clears it."
+                },
+                "items": {
+                    "type": "array",
+                    "required": false,
+                    "description": "JSON list of post ids in order."
+                },
+                "reviewers": {
+                    "type": "array",
+                    "required": false,
+                    "description": "JSON list of WordPress user ids."
+                },
+                "confirm": {
+                    "type": "boolean"
+                }
+            },
+            "destructive": true,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {bundle, losses[]} (the bundle as stored; losses as in bundles_preview); 409 busy: try again"
+        },
+        {
+            "resource": "review",
+            "action": "bundles_delete",
+            "summary": "Delete one page bundle. Its review link stops working and its pages leave reviewers' bundle lists; the posts stay. This cannot be undone.",
+            "params": {
+                "bundle_id": {
+                    "type": "string",
+                    "required": true,
+                    "description": "The bundle id."
+                },
+                "confirm": {
+                    "type": "boolean"
+                }
+            },
+            "destructive": true,
+            "capability": "manage_options",
+            "strict": true,
+            "returns": "data: {bundle_id, losses[]} (losses as in bundles_preview)"
         },
         {
             "resource": "review",
@@ -4221,7 +4807,7 @@
         {
             "resource": "switches",
             "action": "list",
-            "summary": "Read feature on/off switches with the state each feature is in now (a Review Portal flag nobody saved reads on). Ids: review_notify_on_receive, review_notify_on_update, review_notify_on_publish, review_notify_on_held, review_notify_on_defer, review_notify_on_image_feedback, review_reminder, review_allow_scheduling, review_soft_lock, social_publish, documents, documents_notifications, site_code_header, site_code_body, site_code_posts_top, site_code_posts_bottom, rest_restriction, auth_hardening, debug_log_guard, rest_logging. confirm says which direction needs confirm:true on switches.set. off_over_connected_tools is false for rest_restriction, auth_hardening and debug_log_guard: a connected tool cannot turn those off. Never returns saved code. note also names a feature kept on by a filter or another setting while the saved flag is off.",
+            "summary": "Read feature on/off switches with the state each feature is in now (a Review Portal flag nobody saved reads on). Ids: review_notify_on_receive, review_notify_on_update, review_notify_on_publish, review_notify_on_held, review_notify_on_defer, review_notify_on_image_feedback, review_reminder, review_allow_scheduling, review_soft_lock, social_publish, documents, documents_notifications, visitor_check_email, site_code_header, site_code_body, site_code_posts_top, site_code_posts_bottom, callbacks_call_total, ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send, hot_warm_crm_send, form_call_button_style, lead_messages, repeat_caller, rest_restriction, auth_hardening, debug_log_guard, rest_logging. confirm says which direction needs confirm:true on switches.set. off_over_connected_tools is false for rest_restriction, auth_hardening and debug_log_guard: a connected tool cannot turn those off. Never returns saved code. note names each unmet condition of a switch saved on that reads off (\"needs Full contact details\"), and a feature kept on by a filter or another setting while the saved flag is off.",
             "params": {
                 "switch": {
                     "type": "string",
@@ -4237,7 +4823,7 @@
         {
             "resource": "switches",
             "action": "set",
-            "summary": "Switch one feature on or off. A request for the state already in force writes nothing (changed false), so a default is never stored. A switch that starts mail, outbound posts or front-end code, records requests, or loosens a security control needs confirm:true in the direction its confirm field names (409 confirmation_required, nothing written): site_code_* on, social_publish on, documents_notifications on, review mail switches on, rest_logging on, rest_restriction either way, auth_hardening and debug_log_guard off. A connected tool (an API key, the read-only key, an Application Password, the MCP or a call with no transport) cannot turn rest_restriction, auth_hardening or debug_log_guard OFF: 403 dashboard_only, whatever confirm says, nothing written and no record; turning them ON stays allowed, and a person in wp-admin or the WP-CLI is unchanged. Site Code only switches saved code on; it never reads or writes the code text. A real change leaves one lasting record (the switch id, the old and new state, who and how) whatever the debug setting; a no-op or refusal leaves none. rest_restriction on also clears Block All, and debug_log_guard rewrites the wp-content/.htaccess rules at once.",
+            "summary": "Switch one feature on or off. A request for the state already in force writes nothing (changed false), so a default is never stored. A switch that starts mail, outbound posts or front-end code, records requests, or loosens a security control needs confirm:true in the direction its confirm field names (409 confirmation_required, nothing written): site_code_* on, social_publish on, documents_notifications on, visitor_check_email on, review mail switches on, ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send, hot_warm_crm_send and lead_messages on, rest_logging on, rest_restriction either way, auth_hardening and debug_log_guard off. A connected tool (an API key, the read-only key, an Application Password, the MCP or a call with no transport) cannot turn rest_restriction, auth_hardening or debug_log_guard OFF: 403 dashboard_only, whatever confirm says, nothing written and no record; turning them ON stays allowed, and a person in wp-admin or the WP-CLI is unchanged. Site Code only switches saved code on; it never reads or writes the code text. A real change leaves one lasting record (the switch id, the old and new state, who and how) whatever the debug setting; a no-op or refusal leaves none. rest_restriction on also clears Block All, and debug_log_guard rewrites the wp-content/.htaccess rules at once.",
             "params": {
                 "switch": {
                     "type": "string",

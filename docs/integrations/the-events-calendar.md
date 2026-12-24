@@ -21,7 +21,7 @@ The Events Calendar integration in SyteOps exists so the plugin's public event a
 1. Install and activate The Events Calendar plugin if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
 3. Find **The Events Calendar** in the **Events** category.
-4. Toggle it **ON** and click **Save Changes**.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 When SyteOps REST API restriction is off, the allowlist entry has no practical effect — The Events Calendar endpoints are reachable either way. The integration matters when restriction is on.
 

@@ -87,7 +87,7 @@ Create a FluentCRM email campaign. "title", "subject", and "email_body" are requ
 
 ## `fcrm_create_company`
 
-Create a FluentCRM company. "name" is required. owner_id is a WP user ID.
+Create a FluentCRM company. "name" is required. owner_id is a WP user ID. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `crm`
 
@@ -867,7 +867,7 @@ Call any FluentCRM REST route (scoped to /fluent-crm/v2). GET runs immediately; 
 
 ## `fcrm_save_company_custom_fields`
 
-Save the FluentCRM company custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_company_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed.
+Save the FluentCRM company custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_company_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value (a field left out is removed).
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `crm`
@@ -881,7 +881,7 @@ Save the FluentCRM company custom-field schema. WARNING: this REPLACES the full 
 
 ## `fcrm_save_contact_custom_fields`
 
-Save the FluentCRM contact custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_contact_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed.
+Save the FluentCRM contact custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_contact_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value (a field left out is removed).
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `crm`
@@ -991,7 +991,7 @@ Update a FluentCRM campaign (title, subject, body). Only provided fields are cha
 
 ## `fcrm_update_company`
 
-Update a FluentCRM company by ID. Pass any subset of fields to change.
+Update a FluentCRM company by ID. Pass any subset of fields to change. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `crm`
 

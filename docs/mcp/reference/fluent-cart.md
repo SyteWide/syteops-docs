@@ -26,7 +26,7 @@ Accept a payment dispute/chargeback on an order transaction. Irreversible.
 
 ## `fcart_activate_license_site`
 
-Activate a license on a site URL, as the FluentCart admin does. The license must be exactly "active" (an "inactive" license is refused: set it active with fcart_update_license_status first), not expired, and have an activation left. FluentCart exempts a "local" site from the seat limit only through its fluent_cart_sl/is_local_site filter (its built-in check reads an empty field in 1.7.1), so expect every site to use a seat. This tool checks all of that first and returns an error; FluentCart would otherwise end the request. Activating a site the license already has reuses that activation.
+Activate a license on a site URL, as the FluentCart admin does. The license must be exactly "active" (an "inactive" license is refused: set it active with fcart_update_license_status first), not expired, and have an activation left. FluentCart exempts a "local" site from the seat limit only through its fluent_cart_sl/is_local_site filter (its built-in check reads an empty field in 1.7.1), so expect every site to use a seat. This tool checks all of that first and returns an error; FluentCart would otherwise end the request. Activating a site the license already has reuses that activation. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value (url is required, so it cannot be left out).
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -58,7 +58,7 @@ Add a custom (ad-hoc) line item to an order. price is in cents.
 
 ## `fcart_apply_coupon`
 
-Apply a coupon code to order items (validates eligibility, recalculates discounts). Pass code/order context via extra.
+Apply a coupon code to order items (validates eligibility, recalculates discounts). Pass code/order context via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -85,7 +85,7 @@ Link a WordPress user to a FluentCart customer.
 
 ## `fcart_bulk_order_action`
 
-Run a bulk action on orders. action e.g. delete_orders, change_order_status, change_shipping_status, capture_payments. Pass status etc. via extra.
+Run a bulk action on orders. action e.g. delete_orders, change_order_status, change_shipping_status, capture_payments. Pass status etc. via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -135,7 +135,7 @@ Reassign an order to a customer. Pass customer_id for an existing customer, OR e
 
 ## `fcart_create_coupon`
 
-Create a coupon. type: fixed|percentage|free_shipping|buy_x_get_y. amount: cents for fixed, 0-100 for percentage. status/stackable/show_on_checkout are REQUIRED by FluentCart and default to active/no/no. Use extra for conditions (object), priority, start_date/end_date, notes.
+Create a coupon. type: fixed|percentage|free_shipping|buy_x_get_y. amount: cents for fixed, 0-100 for percentage. status/stackable/show_on_checkout are REQUIRED by FluentCart and default to active/no/no. Use extra for conditions (object), priority, start_date/end_date, notes. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -155,7 +155,7 @@ Create a coupon. type: fixed|percentage|free_shipping|buy_x_get_y. amount: cents
 
 ## `fcart_create_customer`
 
-Create a FluentCart customer. email is required; provide first_name+last_name or full_name.
+Create a FluentCart customer. email is required; provide first_name+last_name or full_name. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -172,7 +172,7 @@ Create a FluentCart customer. email is required; provide first_name+last_name or
 
 ## `fcart_create_customer_address`
 
-Add an address to a customer. Required address fields (name, email, address_1, city, country, type=billing|shipping) go in extra.
+Add an address to a customer. Required address fields (name, email, address_1, city, country, type=billing|shipping) go in extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -186,7 +186,7 @@ Add an address to a customer. Required address fields (name, email, address_1, c
 
 ## `fcart_create_order`
 
-Create a FluentCart order. Requires customer_id and an order_items array. Use extra for additional fields.
+Create a FluentCart order. Requires customer_id and an order_items array. Use extra for additional fields. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -202,7 +202,7 @@ Create a FluentCart order. Requires customer_id and an order_items array. Use ex
 
 ## `fcart_create_product`
 
-Create a FluentCart product (a default variation is generated automatically). title maps to post_title. fulfillment_type (digital|physical, default digital) is REQUIRED by FluentCart and is sent as detail.fulfillment_type. Use extra for more fields (e.g. post_status, or a full detail object).
+Create a FluentCart product (a default variation is generated automatically). title maps to post_title. fulfillment_type (digital|physical, default digital) is REQUIRED by FluentCart and is sent as detail.fulfillment_type. Use extra for more fields (e.g. post_status, or a full detail object). A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -217,7 +217,7 @@ Create a FluentCart product (a default variation is generated automatically). ti
 
 ## `fcart_create_product_variant`
 
-Create a product variation. Pass product_id and variation fields via extra.
+Create a product variation. Pass product_id and variation fields via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -678,7 +678,7 @@ List FluentCart subscriptions with optional search, filtering, and pagination (a
 
 ## `fcart_mark_order_paid`
 
-Mark an order as paid (creates/updates a transaction record). Pass transaction reference data via extra.
+Mark an order as paid (creates/updates a transaction record). Pass transaction reference data via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -784,7 +784,7 @@ Mark a customer address as primary.
 
 ## `fcart_update_coupon`
 
-Update a coupon. Provide changed fields via extra. When updating amount, units depend on type: cents for fixed, 0-100 for percentage.
+Update a coupon. Provide changed fields via extra. When updating amount, units depend on type: cents for fixed, 0-100 for percentage. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -798,7 +798,7 @@ Update a coupon. Provide changed fields via extra. When updating amount, units d
 
 ## `fcart_update_customer`
 
-Update a FluentCart customer. email must stay unique. Provide fields to change; use extra for more.
+Update a FluentCart customer. email must stay unique. Provide fields to change; use extra for more. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -816,7 +816,7 @@ Update a FluentCart customer. email must stay unique. Provide fields to change; 
 
 ## `fcart_update_customer_address`
 
-Update a customer address. Pass address_id and changed fields (via extra).
+Update a customer address. Pass address_id and changed fields (via extra). A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -861,7 +861,7 @@ Set a license's status to active, disabled or expired. FluentCart refuses "inact
 
 ## `fcart_update_order`
 
-Update a FluentCart order (POST, not PUT). Subscription orders cannot be edited. Use extra for additional fields.
+Update a FluentCart order (POST, not PUT). Subscription orders cannot be edited. Use extra for additional fields. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -878,7 +878,7 @@ Update a FluentCart order (POST, not PUT). Subscription orders cannot be edited.
 
 ## `fcart_update_order_status`
 
-Change an order's status. action is change_order_status or change_shipping_status; statuses is the new status object.
+Change an order's status. action is change_order_status or change_shipping_status; statuses is the new status object. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -894,7 +894,7 @@ Change an order's status. action is change_order_status or change_shipping_statu
 
 ## `fcart_update_product`
 
-Update a product's details, variants, pricing, and metadata (FluentCart routes this through the pricing endpoint). Pass fields via extra.
+Update a product's details, variants, pricing, and metadata (FluentCart routes this through the pricing endpoint). Pass fields via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -908,7 +908,7 @@ Update a product's details, variants, pricing, and metadata (FluentCart routes t
 
 ## `fcart_update_product_inventory`
 
-Update stock levels for a specific variant. Pass stock fields (e.g. total_stock) via extra.
+Update stock levels for a specific variant. Pass stock fields (e.g. total_stock) via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 
@@ -923,7 +923,7 @@ Update stock levels for a specific variant. Pass stock fields (e.g. total_stock)
 
 ## `fcart_update_product_license_settings`
 
-Save a product's licensing settings. FluentCart replaces the stored settings with what you send, and an omitted manifest/signature pair is cleared, so read fcart_get_product_license_settings first and send the whole settings object back changed. Keys read back masked are refused: re-read with reveal_key:true, or leave license_keys out. Refused for bundle products. Changing version tells FluentCart a release happened. settings must carry enabled and variations: a save without variations wipes every per-variation activation limit and validity.
+Save a product's licensing settings. FluentCart replaces the stored settings with what you send, and an omitted manifest/signature pair is cleared, so read fcart_get_product_license_settings first and send the whole settings object back changed. Refused for bundle products. Changing version tells FluentCart a release happened. settings must carry enabled and variations: a save without variations wipes every per-variation activation limit and validity. A value read back masked ("[redacted by SyteWide MCP]", or a license key masked to its last 4 characters) is refused here, nothing sent: send the real value (re-read with reveal_key:true), or leave license_keys out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `cart`
@@ -938,7 +938,7 @@ Save a product's licensing settings. FluentCart replaces the stored settings wit
 
 ## `fcart_update_product_variant`
 
-Update a product variation. Pass fields via extra.
+Update a product variation. Pass fields via extra. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `cart`
 

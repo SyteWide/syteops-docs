@@ -6,7 +6,7 @@ description: Connect a Google Drive folder to the Review Portal's cloud image li
 
 # Google Drive Integration
 
-**Tier: Extended** — Stores a Google service account key (encrypted) and adds a **Cloud image library** card to the **Images** view of Content Pipelines, where you connect, choose the folder, name the library, switch it on, test and disconnect.
+**Tier: Extended** — Stores a Google service account key (encrypted) and adds a **Cloud Image Library** card to the **Images** view of Content Pipelines, where you connect, choose the folder, name the library, switch it on, test and disconnect.
 
 This integration lets the Review Portal read pictures from one Google Drive folder you choose. **SyteOps only ever reads from your cloud folder. It never creates, changes, moves or deletes anything there**, and the access it asks Google for is read-only. Removing a picture from your WordPress media library never touches the original in Drive.
 
@@ -34,33 +34,33 @@ In [Google Drive](https://drive.google.com/), share the folder with the service 
 
 ### 4. Turn the integration on and connect
 
-In SyteOps, open the **Integrations** tab, switch **Google Drive** on and save. Then open **Content Pipelines → Images** and find the **Cloud image library** card. Open the downloaded file in a text editor, copy everything in it, paste it into the card and choose **Connect**.
+In SyteOps, open the **Integrations** tab, switch **Google Drive** on and save. Then open **Content Pipelines → Images** and find the **Cloud Image Library** card. Open the downloaded file in a text editor, copy everything in it, paste it into the card and choose **Connect**.
 
 SyteOps checks the key with Google before saving it. Once connected, the card shows the service account's email address, so you can copy it for the sharing step, and a short fingerprint that identifies the key without revealing it.
 
 ### 5. Choose the folder
 
-Once connected, the card has a **Folder** row. Choose **Choose folder** to list the folders shared with the service account and pick one. If you would rather not use the list, open the folder in Google Drive, copy its address from the browser, paste it into **or paste a folder link** and choose **Use this folder**.
+Once connected, the card has a **Folder** row. Choose **Choose Folder** to list the folders shared with the service account and pick one. If you would rather not use the list, open the folder in Google Drive, copy its address from the browser, paste it into **or paste a folder link** and choose **Use This Folder**.
 
 SyteOps checks the folder with Google before keeping it, and then shows its name and how many usable pictures it holds at the top level. If the list is empty, or Google cannot open the folder you pasted, the usual cause is that the folder has not been shared with the service account yet: go back to step 3, using the email address the card shows, and try again. If the list stays empty after sharing, open the folder in Google Drive, copy its address and paste it into **or paste a folder link** instead. Only the one folder you choose, and the folders inside it, are ever available.
 
 ### 6. Name the library and switch it on
 
-**Library name** is the label of the button reviewers will click to open the library; it can be up to 40 characters, and "Image library" is used when you leave it blank. **Enable library** turns the library on for reviewers. It cannot work until a connection and a folder exist, and choosing a folder never switches it on by itself. If the switch arrives on without a key or folder (for example after importing settings from another site), the card says it is on but not working yet. It is saved with the rest of the Review Portal settings, so choose **Save settings** after changing it.
+**Library name** is the label of the button reviewers will click to open the library; it can be up to 40 characters, and "Image library" is used when you leave it blank. **Enable library** turns the library on for reviewers. It cannot work until a connection and a folder exist, and choosing a folder never switches it on by itself. If the switch arrives on without a key or folder (for example after importing settings from another site), the card says it is on but not working yet. It is saved with the rest of the Review Portal settings, so choose **Save Settings** after changing it.
 
 ### 7. Test the connection
 
-The connect, disconnect and folder controls on this card are marked **Applies immediately**: they act as soon as you use them and do not wait for **Save settings**. Only the library name and the **Enable library** switch are saved with **Save settings**.
+The connect, disconnect and folder controls on this card are marked **Applies immediately**: they act as soon as you use them and do not wait for **Save Settings**. Only the library name and the **Enable library** switch are saved with **Save Settings**.
 
-Choose **Test connection** at any time. Each test asks Google again, so it shows a problem if the key has since been deleted or disabled. With a folder chosen it also confirms the folder can be read and shows its name and picture count; if the folder has been unshared since, the card says it is no longer shared. **Disconnect** removes the key and the chosen folder from your site and switches the library off.
+Choose **Test Connection** at any time. Each test asks Google again, so it shows a problem if the key has since been deleted or disabled. With a folder chosen it also confirms the folder can be read and shows its name and picture count; if the folder has been unshared since, the card says it is no longer shared. **Disconnect** removes the key and the chosen folder from your site and switches the library off.
 
-If the card says the stored key can no longer be read on this site (this can happen after the site is cloned or moved to a new server), paste the key again, or choose **Remove stored key**.
+If the card says the stored key can no longer be read on this site (this can happen after the site is cloned or moved to a new server), paste the key again, or choose **Remove Stored Key**.
 
 ## How reviewers use the library
 
 Once the library is switched on, reviewers who may change pictures see a button named after your library (for example **Client photos**) in the Review Portal. It is in **Image Details**, beside **Media Library**, and it appears for a picture in an article, for the featured image and for a picture on a page.
 
-- **Browse.** The library opens on the folder you chose. Folders are listed first; click one to go in, and use the trail at the top to go back. **Load more** brings the next pictures of a large folder, and the round arrow asks your cloud folder for a fresh list.
+- **Browse.** The library opens on the folder you chose. Folders are listed first; click one to go in, and use the trail at the top to go back. **Load More** brings the next pictures of a large folder, and the round arrow asks your cloud folder for a fresh list.
 - **Look closer.** Hover a picture to see it larger. With the keyboard, Tab to a picture's **Use** button and the larger picture appears; press Escape to close it. On a phone or tablet, tap the picture to open it larger and tap it again, or anywhere else, to close it.
 - **Use it.** Choose **Use** under a picture. SyteOps copies it into your media library and puts it in place: on the picture you clicked, as the featured image, or as the replacement on a page. A large picture can take a little while to copy, and only one picture is copied at a time. In the article, the new picture's own description (alt text) replaces the old picture's; if it has none, the description is cleared and you are asked to write one.
 - **Nothing is copied twice.** A picture that was already copied in is reused, on any post or page, and the panel says so. If the picture is later changed in your cloud folder, the changed version is copied as a new picture.

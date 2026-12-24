@@ -8,7 +8,7 @@ description: Manage API operations for the review resource.
 
 # `review`
 
-17 operation(s). All run through `POST /syteops/v1/manage/dispatch` (reads may use the documented GET form).
+22 operation(s). All run through `POST /syteops/v1/manage/dispatch` (reads may use the documented GET form).
 
 ## `agent_report`
 
@@ -76,6 +76,173 @@ data: &#123;post_id, status, scheduled, scheduled_readable, permalink, emailed, 
   "action": "approve",
   "params": {
     "post_id": 0,
+    "confirm": true
+  },
+  "confirm": true
+}
+```
+
+## `bundles_delete`
+
+Delete one page bundle. Its review link stops working and its pages leave reviewers' bundle lists; the posts stay. This cannot be undone.
+
+**🔴 Destructive**  
+**Access:** SyteOps Admin or API key, plus `confirm: true`.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `bundle_id` | string | yes | The bundle id. |
+| `confirm` | boolean | no |  |
+
+
+**Returns**
+
+data: &#123;bundle_id, losses[]} (losses as in bundles_preview)
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "bundles_delete",
+  "params": {
+    "bundle_id": "string",
+    "confirm": true
+  },
+  "confirm": true
+}
+```
+
+## `bundles_get`
+
+One Review Portal page bundle. 404 bundle_not_found when there is no such bundle.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `bundle_id` | string | yes | The bundle id from bundles_list (cpack_...). |
+
+
+**Returns**
+
+data: &#123;bundle} as in bundles_list
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "bundles_get",
+  "params": {
+    "bundle_id": "string"
+  }
+}
+```
+
+## `bundles_list`
+
+Every Review Portal page bundle, oldest first, with its pages in order and its reviewers. last_sent is null when no send is recorded; sends made before this version were not recorded.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+_No parameters._
+
+
+**Returns**
+
+data: &#123;bundles[], total, max_items}; a bundle is &#123;bundle_id, title, note, items[] &#123;post_id, title, post_type, post_status}, reviewers[] &#123;user_id, display_name, roles[]}, created, last_sent} (times are ISO 8601 UTC or null)
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "bundles_list",
+  "params": {}
+}
+```
+
+## `bundles_preview`
+
+Read-only. What bundles_update (do: update, with the same fields) or bundles_delete (do: delete) would take off each reviewer's My Portal. Changes nothing.
+
+**Access:** SyteOps Admin or API key.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `bundle_id` | string | yes | The bundle id. |
+| `do` | string | yes | update or delete. |
+| `title` | string | no | As in bundles_update. |
+| `note` | string | no | As in bundles_update. |
+| `items` | array | no | As in bundles_update. |
+| `reviewers` | array | no | As in bundles_update. |
+
+
+**Returns**
+
+data: &#123;bundle_id, do, losses[] &#123;user_id, display_name, posts[] &#123;post_id, title, post_status, still_has_access}}}; the posts this bundle stops giving them (a scheduled post was never in their My Portal list); still_has_access true means they review or watch that post anyway
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "bundles_preview",
+  "params": {
+    "bundle_id": "string",
+    "do": "string",
+    "title": "string",
+    "note": "string",
+    "items": [],
+    "reviewers": []
+  }
+}
+```
+
+## `bundles_update`
+
+Change one page bundle. Send only the fields to change. items replaces the whole ordered page list (add, remove and reorder; 1 to 20; to remove the bundle use bundles_delete). reviewers replaces the whole list. A listed person gets the pages on My Portal and may comment on them. No email is sent. 422 invalid_title, invalid_items, too_many_items, user_not_selectable or nothing_to_change.
+
+**🔴 Destructive**  
+**Access:** SyteOps Admin or API key, plus `confirm: true`.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `bundle_id` | string | yes | The bundle id. |
+| `title` | string | no | The bundle name; not empty. |
+| `note` | string | no | Note for reviewers, at most 1000 characters; "" clears it. |
+| `items` | array | no | JSON list of post ids in order. |
+| `reviewers` | array | no | JSON list of WordPress user ids. |
+| `confirm` | boolean | no |  |
+
+
+**Returns**
+
+data: &#123;bundle, losses[]} (the bundle as stored; losses as in bundles_preview); 409 busy: try again
+
+**Request**
+
+```json
+{
+  "resource": "review",
+  "action": "bundles_update",
+  "params": {
+    "bundle_id": "string",
+    "title": "string",
+    "note": "string",
+    "items": [],
+    "reviewers": [],
     "confirm": true
   },
   "confirm": true

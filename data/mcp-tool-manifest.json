@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
     "generated_from": "sytewide-mcp",
-    "mcp_version": "0.57.3",
+    "mcp_version": "0.57.22",
     "profiles": {
         "full": {
             "label": "Full (all tools)",
@@ -984,7 +984,7 @@
         {
             "name": "faff_create_creative",
             "provider": "fluent-affiliate",
-            "description": "Create an affiliate creative (banner/text/html link).",
+            "description": "Create an affiliate creative (banner/text/html link). A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2322,7 +2322,7 @@
         {
             "name": "faff_update_creative",
             "provider": "fluent-affiliate",
-            "description": "Update an affiliate creative.",
+            "description": "Update an affiliate creative. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2555,7 +2555,7 @@
         {
             "name": "faff_update_referral_config",
             "provider": "fluent-affiliate",
-            "description": "Update the referral/commission program config. Pass the full config object (fetch with faff_get_referral_config first to round-trip).",
+            "description": "Update the referral/commission program config. Pass the full config object (fetch with faff_get_referral_config first to round-trip). A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2627,7 +2627,7 @@
         {
             "name": "fbook_create_booking",
             "provider": "fluent-booking",
-            "description": "Book an appointment on a host's behalf. Emails attendees after creation. event_time is interpreted in the supplied timezone. The event must be published/active regardless of ignore_availability — ignore_availability only bypasses the slot-availability check, not the event-active check. Use extra to pass additional fields not listed in the schema.",
+            "description": "Book an appointment on a host's behalf. Emails attendees after creation. event_time is interpreted in the supplied timezone. The event must be published/active regardless of ignore_availability — ignore_availability only bypasses the slot-availability check, not the event-active check. Use extra to pass additional fields not listed in the schema. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2725,7 +2725,7 @@
         {
             "name": "fbook_create_calendar",
             "provider": "fluent-booking",
-            "description": "Create a FluentBooking calendar (host). Body is wrapped under a top-level \"calendar\" key. Required slot keys: duration (≥5), event_type, availability_type, schedule_type, title (plus weekly_schedules/location_settings as needed). Use the \"calendar\" escape object to merge additional fields last.",
+            "description": "Create a FluentBooking calendar (host). Body is wrapped under a top-level \"calendar\" key. Required slot keys: duration (≥5), event_type, availability_type, schedule_type, title (plus weekly_schedules/location_settings as needed). Use the \"calendar\" escape object to merge additional fields last. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2766,7 +2766,7 @@
         {
             "name": "fbook_create_event",
             "provider": "fluent-booking",
-            "description": "Create a FluentBooking event type (meeting type) on a calendar. Body is FLAT (not wrapped). Required settings keys: schedule_type and weekly_schedules. Use \"extra\" to merge additional fields first.",
+            "description": "Create a FluentBooking event type (meeting type) on a calendar. Body is FLAT (not wrapped). Required settings keys: schedule_type and weekly_schedules. Use \"extra\" to merge additional fields first. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -3423,7 +3423,7 @@
         {
             "name": "fbook_update_event_details",
             "provider": "fluent-booking",
-            "description": "Update a FluentBooking event type's details (POST to /details endpoint). Body is FLAT. title and duration are always required by the API (it is a full-details save, not a partial patch). For group events, max_book_per_slot and is_display_spots are also required. Use \"extra\" to merge additional fields first.",
+            "description": "Update a FluentBooking event type's details (POST to /details endpoint). Body is FLAT. title and duration are always required by the API (it is a full-details save, not a partial patch). For group events, max_book_per_slot and is_display_spots are also required. Use \"extra\" to merge additional fields first. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -3945,7 +3945,7 @@
         {
             "name": "fc_create_webhook",
             "provider": "fluent-community",
-            "description": "Create a FluentCommunity webhook (provisional body keys; verified at deploy).",
+            "description": "Create a FluentCommunity webhook (provisional body keys; verified at deploy). A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5639,7 +5639,7 @@
         {
             "name": "fcart_activate_license_site",
             "provider": "fluent-cart",
-            "description": "Activate a license on a site URL, as the FluentCart admin does. The license must be exactly \"active\" (an \"inactive\" license is refused: set it active with fcart_update_license_status first), not expired, and have an activation left. FluentCart exempts a \"local\" site from the seat limit only through its fluent_cart_sl/is_local_site filter (its built-in check reads an empty field in 1.7.1), so expect every site to use a seat. This tool checks all of that first and returns an error; FluentCart would otherwise end the request. Activating a site the license already has reuses that activation.",
+            "description": "Activate a license on a site URL, as the FluentCart admin does. The license must be exactly \"active\" (an \"inactive\" license is refused: set it active with fcart_update_license_status first), not expired, and have an activation left. FluentCart exempts a \"local\" site from the seat limit only through its fluent_cart_sl/is_local_site filter (its built-in check reads an empty field in 1.7.1), so expect every site to use a seat. This tool checks all of that first and returns an error; FluentCart would otherwise end the request. Activating a site the license already has reuses that activation. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value (url is required, so it cannot be left out).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5712,7 +5712,7 @@
         {
             "name": "fcart_apply_coupon",
             "provider": "fluent-cart",
-            "description": "Apply a coupon code to order items (validates eligibility, recalculates discounts). Pass code/order context via extra.",
+            "description": "Apply a coupon code to order items (validates eligibility, recalculates discounts). Pass code/order context via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5761,7 +5761,7 @@
         {
             "name": "fcart_bulk_order_action",
             "provider": "fluent-cart",
-            "description": "Run a bulk action on orders. action e.g. delete_orders, change_order_status, change_shipping_status, capture_payments. Pass status etc. via extra.",
+            "description": "Run a bulk action on orders. action e.g. delete_orders, change_order_status, change_shipping_status, capture_payments. Pass status etc. via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5878,7 +5878,7 @@
         {
             "name": "fcart_create_coupon",
             "provider": "fluent-cart",
-            "description": "Create a coupon. type: fixed|percentage|free_shipping|buy_x_get_y. amount: cents for fixed, 0-100 for percentage. status/stackable/show_on_checkout are REQUIRED by FluentCart and default to active/no/no. Use extra for conditions (object), priority, start_date/end_date, notes.",
+            "description": "Create a coupon. type: fixed|percentage|free_shipping|buy_x_get_y. amount: cents for fixed, 0-100 for percentage. status/stackable/show_on_checkout are REQUIRED by FluentCart and default to active/no/no. Use extra for conditions (object), priority, start_date/end_date, notes. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5931,7 +5931,7 @@
         {
             "name": "fcart_create_customer",
             "provider": "fluent-cart",
-            "description": "Create a FluentCart customer. email is required; provide first_name+last_name or full_name.",
+            "description": "Create a FluentCart customer. email is required; provide first_name+last_name or full_name. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5967,7 +5967,7 @@
         {
             "name": "fcart_create_customer_address",
             "provider": "fluent-cart",
-            "description": "Add an address to a customer. Required address fields (name, email, address_1, city, country, type=billing|shipping) go in extra.",
+            "description": "Add an address to a customer. Required address fields (name, email, address_1, city, country, type=billing|shipping) go in extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5994,7 +5994,7 @@
         {
             "name": "fcart_create_order",
             "provider": "fluent-cart",
-            "description": "Create a FluentCart order. Requires customer_id and an order_items array. Use extra for additional fields.",
+            "description": "Create a FluentCart order. Requires customer_id and an order_items array. Use extra for additional fields. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -6034,7 +6034,7 @@
         {
             "name": "fcart_create_product",
             "provider": "fluent-cart",
-            "description": "Create a FluentCart product (a default variation is generated automatically). title maps to post_title. fulfillment_type (digital|physical, default digital) is REQUIRED by FluentCart and is sent as detail.fulfillment_type. Use extra for more fields (e.g. post_status, or a full detail object).",
+            "description": "Create a FluentCart product (a default variation is generated automatically). title maps to post_title. fulfillment_type (digital|physical, default digital) is REQUIRED by FluentCart and is sent as detail.fulfillment_type. Use extra for more fields (e.g. post_status, or a full detail object). A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -6066,7 +6066,7 @@
         {
             "name": "fcart_create_product_variant",
             "provider": "fluent-cart",
-            "description": "Create a product variation. Pass product_id and variation fields via extra.",
+            "description": "Create a product variation. Pass product_id and variation fields via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -6997,7 +6997,7 @@
         {
             "name": "fcart_mark_order_paid",
             "provider": "fluent-cart",
-            "description": "Mark an order as paid (creates/updates a transaction record). Pass transaction reference data via extra.",
+            "description": "Mark an order as paid (creates/updates a transaction record). Pass transaction reference data via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7243,7 +7243,7 @@
         {
             "name": "fcart_update_coupon",
             "provider": "fluent-cart",
-            "description": "Update a coupon. Provide changed fields via extra. When updating amount, units depend on type: cents for fixed, 0-100 for percentage.",
+            "description": "Update a coupon. Provide changed fields via extra. When updating amount, units depend on type: cents for fixed, 0-100 for percentage. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7270,7 +7270,7 @@
         {
             "name": "fcart_update_customer",
             "provider": "fluent-cart",
-            "description": "Update a FluentCart customer. email must stay unique. Provide fields to change; use extra for more.",
+            "description": "Update a FluentCart customer. email must stay unique. Provide fields to change; use extra for more. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7309,7 +7309,7 @@
         {
             "name": "fcart_update_customer_address",
             "provider": "fluent-cart",
-            "description": "Update a customer address. Pass address_id and changed fields (via extra).",
+            "description": "Update a customer address. Pass address_id and changed fields (via extra). A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7414,7 +7414,7 @@
         {
             "name": "fcart_update_order",
             "provider": "fluent-cart",
-            "description": "Update a FluentCart order (POST, not PUT). Subscription orders cannot be edited. Use extra for additional fields.",
+            "description": "Update a FluentCart order (POST, not PUT). Subscription orders cannot be edited. Use extra for additional fields. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7454,7 +7454,7 @@
         {
             "name": "fcart_update_order_status",
             "provider": "fluent-cart",
-            "description": "Change an order's status. action is change_order_status or change_shipping_status; statuses is the new status object.",
+            "description": "Change an order's status. action is change_order_status or change_shipping_status; statuses is the new status object. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7491,7 +7491,7 @@
         {
             "name": "fcart_update_product",
             "provider": "fluent-cart",
-            "description": "Update a product's details, variants, pricing, and metadata (FluentCart routes this through the pricing endpoint). Pass fields via extra.",
+            "description": "Update a product's details, variants, pricing, and metadata (FluentCart routes this through the pricing endpoint). Pass fields via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7518,7 +7518,7 @@
         {
             "name": "fcart_update_product_inventory",
             "provider": "fluent-cart",
-            "description": "Update stock levels for a specific variant. Pass stock fields (e.g. total_stock) via extra.",
+            "description": "Update stock levels for a specific variant. Pass stock fields (e.g. total_stock) via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7549,7 +7549,7 @@
         {
             "name": "fcart_update_product_license_settings",
             "provider": "fluent-cart",
-            "description": "Save a product's licensing settings. FluentCart replaces the stored settings with what you send, and an omitted manifest/signature pair is cleared, so read fcart_get_product_license_settings first and send the whole settings object back changed. Keys read back masked are refused: re-read with reveal_key:true, or leave license_keys out. Refused for bundle products. Changing version tells FluentCart a release happened. settings must carry enabled and variations: a save without variations wipes every per-variation activation limit and validity.",
+            "description": "Save a product's licensing settings. FluentCart replaces the stored settings with what you send, and an omitted manifest/signature pair is cleared, so read fcart_get_product_license_settings first and send the whole settings object back changed. Refused for bundle products. Changing version tells FluentCart a release happened. settings must carry enabled and variations: a save without variations wipes every per-variation activation limit and validity. A value read back masked (\"[redacted by SyteWide MCP]\", or a license key masked to its last 4 characters) is refused here, nothing sent: send the real value (re-read with reveal_key:true), or leave license_keys out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7582,7 +7582,7 @@
         {
             "name": "fcart_update_product_variant",
             "provider": "fluent-cart",
-            "description": "Update a product variation. Pass fields via extra.",
+            "description": "Update a product variation. Pass fields via extra. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7776,7 +7776,7 @@
         {
             "name": "fcrm_create_company",
             "provider": "fluent-crm",
-            "description": "Create a FluentCRM company. \"name\" is required. owner_id is a WP user ID.",
+            "description": "Create a FluentCRM company. \"name\" is required. owner_id is a WP user ID. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -9345,7 +9345,7 @@
         {
             "name": "fcrm_save_company_custom_fields",
             "provider": "fluent-crm",
-            "description": "Save the FluentCRM company custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_company_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed.",
+            "description": "Save the FluentCRM company custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_company_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value (a field left out is removed).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -9376,7 +9376,7 @@
         {
             "name": "fcrm_save_contact_custom_fields",
             "provider": "fluent-crm",
-            "description": "Save the FluentCRM contact custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_contact_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed.",
+            "description": "Save the FluentCRM contact custom-field schema. WARNING: this REPLACES the full set — fetch the current fields with fcrm_get_contact_custom_fields, merge your changes, and pass the complete merged list. Anything omitted is removed. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value (a field left out is removed).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -9618,7 +9618,7 @@
         {
             "name": "fcrm_update_company",
             "provider": "fluent-crm",
-            "description": "Update a FluentCRM company by ID. Pass any subset of fields to change.",
+            "description": "Update a FluentCRM company by ID. Pass any subset of fields to change. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -10050,7 +10050,7 @@
         {
             "name": "fflow_create_workflow",
             "provider": "flowmattic",
-            "description": "Author a new FlowMattic workflow from a trigger + ordered actions (each naming an app/action slug from fflow_list_apps with a config object). Validates required fields (use fflow_describe_action); unknown fields pass through with a warning. Provide an optional \"key\" for idempotent re-runs (fleet-safe): the same key on the same site always reaches the same workflow, and a new keyed workflow's id is mixed with a per-site secret so its webhook address cannot be computed from the key (an existing workflow keeps its id); omit for a one-off. Ships disabled (status off) by default; pass status:\"on\" to create AND activate it (this also registers the trigger — schedule/polling cron, plugin-action hooks), or activate later with fflow_set_workflow_status. The result's \"registration\" field reports what was registered; schedule_cron_failed or polling_cron_failed means the cron event did not stick, so re-run fflow_set_workflow_status with status on. Note: a webhook-triggered workflow created with status:on begins accepting unauthenticated POSTs at its capture URL immediately. WARNING: a webhook/capture trigger without webhook_security \"Yes\" (exactly) has NO authentication: anyone who can reach its address starts a run, so a workflow that writes must set webhook_security \"Yes\" with webhook_auth_method \"key\" or \"signature\"; the reply warns every time it is not set, and more strongly when signature settings were sent without it. \"key\" (the default, and any method other than \"signature\") is a per-workflow shared key. On FlowMattic 7.3.2 an EMPTY key means NO check: the trigger is open to anyone even with webhook_security \"Yes\" (7.3.2 code reading, not reproduced live; FlowMattic 7.0 code refuses every request when the key is absent but also checks nothing when it is an empty string). So SyteWide MCP issues the key itself: 32 characters (0-9a-zA-Z, a secure random draw), written only to workflow_settings.workflow_auth_key and the trigger step's webhook-auth-key; a keyed create of an existing workflow keeps its stored key (never rotated). The key is never returned, previewed or logged: the reply's \"shared_key\" says issued, kept or none, and the operator reads the key in the FlowMattic editor (the trigger's Authentication Key) to give to the sender (Authorization: Bearer <key>, or Basic auth with user flowmattic). Do not send webhook-auth-key or workflow_auth_key, at any depth (refused). The workflow is written off and switched on only after the key reads back at the level FlowMattic 7.3.2 checks (code reading: the step's settings block over its root, an empty webhook-auth-key wins); if it is not there the call fails and says whether the workflow is confirmed off. fflow_trigger_workflow sends no key, so the sender must trigger a key-mode workflow. With \"signature\" (FlowMattic 7.3.x), webhook_signature_secret is required (not blank) and, for the custom provider (the default), webhook_signature_header; the provider is a lower-case name, webhook_signature_algo sha1|sha256|sha512, webhook_signature_encoding hex|base64. Otherwise the signature fields are optional and not checked. The secret is stored in the workflow and never returned (previews and fflow_get_workflow mask it; refusals name the field only). A step's connect_id is saved as text at the step root and under actionAppArgs (where FlowMattic's editor and custom-app runner read it); the result's \"connects\" reads each one back from the saved workflow ({step, connect_id, saved, known}) and warns when it is missing or not a saved connection. Caller text in a filter step or a joined condition is not a safe input check (FlowMattic 7.3.1 code reading, not verified live): see \"Writing safe input checks\" in the FlowMattic authoring guide.",
+            "description": "Author a new FlowMattic workflow from a trigger + ordered actions (each naming an app/action slug from fflow_list_apps with a config object). Validates required fields (use fflow_describe_action); unknown fields pass through with a warning. A webhook/capture trigger's webhook_response defaults to \"No\" when omitted (FlowMattic 7.3.2 requires it; the reply says so). A keyed create that reaches a workflow with extra triggers (the FlowMattic 7.2+ \"triggers\" list) is refused, since the rewrite would drop them. Provide an optional \"key\" for idempotent re-runs (fleet-safe): the same key on the same site always reaches the same workflow, and a new keyed workflow's id is mixed with a per-site secret so its webhook address cannot be computed from the key (an existing workflow keeps its id); omit for a one-off. Ships disabled (status off) by default; pass status:\"on\" to create AND activate it (this also registers the trigger — schedule/polling cron, plugin-action hooks), or activate later with fflow_set_workflow_status. The result's \"registration\" field reports what was registered; schedule_cron_failed or polling_cron_failed means the cron event did not stick, so re-run fflow_set_workflow_status with status on. Note: a webhook-triggered workflow created with status:on begins accepting unauthenticated POSTs at its capture URL immediately. WARNING: a webhook/capture trigger without webhook_security \"Yes\" (exactly) has NO authentication: anyone who can reach its address starts a run, so a workflow that writes must set webhook_security \"Yes\" with webhook_auth_method \"key\" or \"signature\"; the reply warns every time it is not set, and more strongly when signature settings were sent without it. \"key\" (the default, and any method other than \"signature\") is a per-workflow shared key. On FlowMattic 7.3.2 an EMPTY key means NO check: the trigger is open to anyone even with webhook_security \"Yes\" (7.3.2 code reading, not reproduced live; FlowMattic 7.0 code refuses every request when the key is absent but also checks nothing when it is an empty string). So SyteWide MCP issues the key itself: 32 characters (0-9a-zA-Z, a secure random draw), written only to workflow_settings.workflow_auth_key and the trigger step's webhook-auth-key; a keyed create of an existing workflow keeps its stored key (never rotated). The key is never returned, previewed or logged: the reply's \"shared_key\" says issued, kept or none, and the operator reads the key in the FlowMattic editor (the trigger's Authentication Key) to give to the sender (Authorization: Bearer <key>, or Basic auth with user flowmattic). Do not send webhook-auth-key or workflow_auth_key, at any depth (refused). The workflow is written off and switched on only after the key reads back at the level FlowMattic 7.3.2 checks (code reading: the step's settings block over its root, an empty webhook-auth-key wins); if it is not there the call fails and says whether the workflow is confirmed off. fflow_trigger_workflow sends no key, so the sender must trigger a key-mode workflow. With \"signature\" (FlowMattic 7.3.x), webhook_signature_secret is required (not blank) and, for the custom provider (the default), webhook_signature_header; the provider is a lower-case name, webhook_signature_algo sha1|sha256|sha512, webhook_signature_encoding hex|base64. Otherwise the signature fields are optional and not checked. The secret is stored in the workflow and never returned (previews and fflow_get_workflow mask it; refusals name the field only). A step's connect_id is saved as text at the step root and under actionAppArgs (where FlowMattic's editor and custom-app runner read it); the result's \"connects\" reads each one back from the saved workflow ({step, connect_id, saved, known}) and warns when it is missing or not a saved connection. Caller text in a filter step or a joined condition is not a safe input check (FlowMattic 7.3.1 code reading, not verified live): see \"Writing safe input checks\" in the FlowMattic authoring guide.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -10275,7 +10275,7 @@
         {
             "name": "fflow_get_workflow",
             "provider": "flowmattic",
-            "description": "Read one saved FlowMattic workflow by \"id\" or \"key\" (logical key or FlowMattic workflow_id): title, status, folder, key, guessable_id (true when the id is the pre-0.52.1 formula of its key or of a bundled template key, so its webhook address can be computed from the key name; \"unknown\" for a sytewide-prefixed id with no key stamp), builder version, and its steps in order, each with app, action, connect_id (the id only, from the first of fields, actionAppArgs or the step root that holds one; apps differ in which they read, so connect_id_conflict is true when those hold different ids or a fields/actionAppArgs block lacks it) and config. \"warnings\" flags a webhook trigger with no authentication, and one saved with webhook_security \"Yes\", the shared-key method and an empty key, which is OPEN on FlowMattic 7.3.x (read as 7.3.2 reads it, from code: the step's settings block over its root, and an empty webhook-auth-key wins over workflow_auth_key; where 7.3.2's visual (v2) builder keeps every setting is not reproduced live, so an OPEN warning there may be a false positive, never a false negative). Read-only. Credentials are masked as [redacted by SyteWide MCP]: credential-named fields (tokens, secrets, passwords, auth headers, *_key), credential query parameters and any credential-shaped value, so a long id can read masked too. Sample data from the editor's test runs (capturedData, captureResponse, capturedResponses, responses, webhook_capture, measured) is left out at every depth and its paths listed under \"omitted\"; key names shaped like a credential or an email read masked too. Output is bounded: at most 100 steps and 64 KB, and a step config over 8 KB is summarized as its keys (\"truncated\": true when steps were cut).",
+            "description": "Read one saved FlowMattic workflow by \"id\" or \"key\" (logical key or FlowMattic workflow_id): title, status, folder, key, guessable_id (true when the id is the pre-0.52.1 formula of its key or of a bundled template key, so its webhook address can be computed from the key name; \"unknown\" for a sytewide-prefixed id with no key stamp), builder version, and its steps in order, each with app, action, connect_id (the id only, from the first of fields, actionAppArgs or the step root that holds one; apps differ in which they read, so connect_id_conflict is true when those hold different ids or a fields/actionAppArgs block lacks it) and config; \"extra_triggers\" lists the FlowMattic 7.2+ extra triggers (the workflow-level \"triggers\" list), each with trigger (its position), app, action, webhook_security, webhook_auth_method, open (FlowMattic checks nothing) and its config masked as a step's. \"warnings\" flags a webhook trigger (main or extra, by number) with no authentication, and one saved with webhook_security \"Yes\", the shared-key method and an empty key, which is OPEN on FlowMattic 7.3.x (read as 7.3.2 reads it, from code: the step's settings block over its root, and an empty webhook-auth-key wins over workflow_auth_key; where 7.3.2's visual (v2) builder keeps every setting is not reproduced live, so an OPEN warning there may be a false positive, never a false negative). Read-only. Credentials are masked as [redacted by SyteWide MCP]: credential-named fields (tokens, secrets, passwords, auth headers, *_key), credential query parameters and any credential-shaped value, so a long id can read masked too. Sample data from the editor's test runs (capturedData, captureResponse, capturedResponses, responses, webhook_capture, measured) is left out at every depth and its paths listed under \"omitted\"; key names shaped like a credential or an email read masked too. Output is bounded: at most 100 steps and 64 KB for the steps, plus at most 20 extra triggers, and a step or extra-trigger config over 8 KB is summarized as its keys (\"truncated\": true when steps were cut). \"extra_triggers_readable\" is false when the stored steps or the triggers list cannot be read (never shown as no extra triggers).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -10397,7 +10397,7 @@
         {
             "name": "fflow_list_workflows",
             "provider": "flowmattic",
-            "description": "List FlowMattic workflows on this site: id (numeric), workflow_id (FlowMattic string id), title, status (active/inactive), trigger application (e.g. \"webhook\"), the derived webhook capture URL, folder (FlowMattic v7 workflow folder, \"\" if none), the SyteWide logical_key + version (when the workflow was provisioned by SyteWide), and guessable_id: true when a workflow still has the pre-0.52.1 id computed from its key name alone (its key stamp, or a bundled template key, which is public), so anyone who can guess the key can compute its webhook address; \"unknown\" for a sytewide-prefixed id with no key stamp. Nothing changes an id automatically: rebuild an authored one under a new key and delete the old one; remove a provisioned template and provision it again. Use this to find a workflow to trigger or remove.",
+            "description": "List FlowMattic workflows on this site: id (numeric), workflow_id (FlowMattic string id), title, status (active/inactive), trigger application (e.g. \"webhook\"), the derived webhook capture URL, folder (FlowMattic v7 workflow folder, \"\" if none), the SyteWide logical_key + version (when the workflow was provisioned by SyteWide), extra_triggers (the FlowMattic 7.2+ extra triggers: trigger position, app, action, webhook_security, webhook_auth_method, open; never their settings) with extra_triggers_readable (false when the steps or the triggers list cannot be read, so an empty list is then not \"none\"), and guessable_id: true when a workflow still has the pre-0.52.1 id computed from its key name alone (its key stamp, or a bundled template key, which is public), so anyone who can guess the key can compute its webhook address; \"unknown\" for a sytewide-prefixed id with no key stamp. Nothing changes an id automatically: rebuild an authored one under a new key and delete the old one; remove a provisioned template and provision it again. Use this to find a workflow to trigger or remove.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -10666,7 +10666,7 @@
         {
             "name": "fflow_update_workflow",
             "provider": "flowmattic",
-            "description": "Re-author an existing FlowMattic workflow by \"id\" or \"key\" — including hand-built ones. The prior version is auto-backed-up first. The trigger is rewritten whole and a stored webhook secret cannot be read back, so resend webhook_security and the signature settings. The shared key (webhook_security \"Yes\" without the signature method) is carried over from the stored workflow server side, never rotated and never returned, or issued when the workflow has none (\"shared_key\": kept or issued); when the stored workflow or its key cannot be read, nothing is written. A saved key-mode trigger with an empty key (OPEN on FlowMattic 7.3.x) is warned, here and in fflow_get_workflow. An update that turns webhook authentication off is warned loudly (warning only: this tool has no confirm step). If the workflow was built in FlowMattic's visual (v2) canvas, the rewrite emits a v1 flat graph: it still runs and re-lays-out when reopened, but loses saved canvas positioning (a warning is returned). The result includes a \"previous\" snapshot (before/after) and, as for fflow_create_workflow, \"connects\": each step's connect_id read back from the saved workflow.",
+            "description": "Re-author an existing FlowMattic workflow by \"id\" or \"key\" — including hand-built ones. The prior version is auto-backed-up first. The trigger is rewritten whole and a stored webhook secret cannot be read back, so resend webhook_security and the signature settings; a webhook/capture trigger's webhook_response defaults to \"No\" when omitted (FlowMattic 7.3.2 requires it). A workflow with extra triggers (the FlowMattic 7.2+ \"triggers\" list beside its steps) is refused and nothing is written: the v1 rewrite would drop them, so edit it in the FlowMattic editor. The shared key (webhook_security \"Yes\" without the signature method) is carried over from the stored workflow server side, never rotated and never returned, or issued when the workflow has none (\"shared_key\": kept or issued); when the stored workflow or its key cannot be read, nothing is written. A saved key-mode trigger with an empty key (OPEN on FlowMattic 7.3.x) is warned, here and in fflow_get_workflow. An update that turns webhook authentication off is warned loudly (warning only: this tool has no confirm step). If the workflow was built in FlowMattic's visual (v2) canvas, the rewrite emits a v1 flat graph: it still runs and re-lays-out when reopened, but loses saved canvas positioning (a warning is returned). The result includes a \"previous\" snapshot (before/after) and, as for fflow_create_workflow, \"connects\": each step's connect_id read back from the saved workflow.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -11256,7 +11256,7 @@
         {
             "name": "fform_update_form",
             "provider": "fluent-forms",
-            "description": "Update an existing Fluent Form. title is required by the API. form_fields must be a JSON-encoded STRING (e.g. '{\"fields\":[],\"submitButton\":{}}') — passing an array breaks the server's json_decode. To update only the title, omit form_fields.",
+            "description": "Update an existing Fluent Form. title is required by the API. form_fields must be a JSON-encoded STRING (e.g. '{\"fields\":[],\"submitButton\":{}}') — passing an array breaks the server's json_decode. To update only the title, omit form_fields. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave form_fields out, which keeps the stored fields.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -11293,7 +11293,7 @@
         {
             "name": "fform_update_form_settings",
             "provider": "fluent-forms",
-            "description": "Update the general settings for a Fluent Form. Both form_settings and advanced_validation_settings must be JSON-encoded STRINGS. form_settings is required and must contain a valid \"confirmation\" object or the API returns 422. advanced_validation_settings is optional.",
+            "description": "Update the general settings for a Fluent Form. Both form_settings and advanced_validation_settings must be JSON-encoded STRINGS. form_settings is required and must contain a valid \"confirmation\" object or the API returns 422. advanced_validation_settings is optional. A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -11669,7 +11669,7 @@
         {
             "name": "fsupport_create_ticket",
             "provider": "fluent-support",
-            "description": "Create a Fluent Support ticket. Requires title + content. Supply customer_id for an existing customer, OR new_customer{email,first_name} to create one (set create_wp_user to also make a WP user, which then requires new_customer.username).",
+            "description": "Create a Fluent Support ticket. Requires title + content. Supply customer_id for an existing customer, OR new_customer{email,first_name} to create one (set create_wp_user to also make a WP user, which then requires new_customer.username). A value read back masked (\"[redacted by SyteWide MCP]\") is refused here, nothing sent: send the real value, or leave that field out.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -12808,7 +12808,7 @@
         {
             "name": "list_plugins",
             "provider": "wp-plugins",
-            "description": "List installed plugins and their active/inactive status.",
+            "description": "List installed plugins and their active/inactive status. Each row is only plugin, name, version, status, network_only, requires_wp, requires_php and textdomain (no URL); an error answers its HTTP status and code only.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -13555,7 +13555,7 @@
         {
             "name": "syteops_dispatch",
             "provider": "syteops",
-            "description": "Invoke any SyteOps Manage operation. Pass resource + action (see syteops_manifest) and params per that operation's schema. Destructive operations (the manifest marks them) require confirm:true. The dedicated secret-slot writes (crm.set_secret, ai.set_key, any action ending set_secret or set_key, and any operation that takes one of its own secret_keys as a param) are refused, so stored API keys are set from a terminal or the SyteOps admin, not as an MCP tool input. leads.create and leads.delete_confirmed are refused too: use syteops_leads_create and the syteops_leads_delete_preview / _confirm pair, whose gates dispatch would skip. leads.set_name is refused as well, preview included: use syteops_leads_set_name, which previews by default and renames only with dry_run:false and confirm:true. The legacy leads.delete (use the preview / _confirm pair) and leads.tracked_link_rename (use syteops_tracked_link_rename, which previews) are refused whatever the params. kitchen.settings_set (SyteOps 1.7.175+) is sent only with params.values holding nothing but the 13 plain Kitchen ids (board, lists, milestones, labels; prefer syteops_kitchen_settings_set, which previews and verifies): sync_enabled, inbound_enabled, workspace, actor_user_id, the Kitchen address, the token and the webhook secret are refused here, set by the owner by hand on the Kitchen card; kitchen.settings_get and settings_set replies are reduced to what syteops_kitchen_settings_get answers (0.52.7: also the card switches and mode, the card times, the checklist as words and booleans, and the last refused delivery's time and reason code), and their errors to the code. integrations.enable and integrations.disable with slug kitchen (any casing or spacing) are refused: the owner switches Kitchen by hand. site.fm_input_scrub_set (SyteOps 1.7.199+) with enabled anything but a JSON true (false, 0, \"0\", \"off\", null, \"true\" and the like, a key spelled another way included) is refused whatever the confirm: the owner switches the FlowMattic input scrub off by hand; turning it on (enabled: true), reset_count and site.fm_input_scrub_get are sent as usual. variables.catalog, variables.get and variables.set replies answer a credential value (a SyteOps API variable, a credential-shaped name, description or value) as \"[redacted by SyteWide MCP]\", and only their documented keys. content_sources replies mask credentials in forward_url, static fm_variables values and the stored sample, and withhold a new webhook secret (create, import). content_sources.rotate_secret and an import with overwrite are refused (a working secret would die and the new one be withheld): rotate or overwrite in the SyteOps admin (Admin > Content Pipelines > Content Sources), where the new secret is shown once. variables.set holding that marker in any casing is refused, and so is variables.set without a value (missing or null); nothing is sent for either. Without a value SyteOps would store an empty value and empty the FlowMattic variable; send \"\" to clear one on purpose. leads.callback_action with do spam or do test also requires confirm:true here, on the operator's go (do test, SyteOps 1.7.156+, marks every lead of that caller a test; its confirm is sent on, as SyteOps requires it). leads.set_test {ids, test, confirm} (SyteOps 1.7.156+): a mark (test true) without confirm is an error, confirmation_required, that carries data {test, preview: [{id, result, row_closed, kept_rt_spam}]} and writes nothing; show the preview to the operator and send confirm:true only on their go. An unmark (test false) needs no confirm. users.create or users.update carrying email (blank or unchanged included) also requires confirm:true, because that address decides who receives call emails, and so does carrying ringtonic_email, email_personal or email_alternate (leave them out when not changing). Other calls that decide who receives SyteOps email need confirm:true here too (params.confirm a JSON true), unchanged values included: users.delete; roles.assign, unassign, create, update and delete (SyteOps rewrites FlowMattic's recipient copies from roles); mailboxes.set; leads.settings_set carrying recipient_emails, email_reply_to, call_email_admin, call_email_default, call_email_lines, call_email_lines_autobind, call_test_inbox, the callbacks summary, reminder or weekly slots, a copy switch (call_email_admin_copy, callbacks_reminder_copy_enabled), or a held form entries setting (form_hold_inbox, form_hold_enabled, form_hold_forms, form_hold_bar: a held submission's mail goes only to that inbox), or call_email_unlisted (admin sends an unlisted line's team mail to the call admin alone), or form_email_reply_to or form_test_route_all_mail (SyteOps 1.7.223+: where replies to form emails go; whether every email of a recognized form's test submission goes to the test inbox alone). Lead setup (SyteOps 1.7.223+; prefer the typed syteops_leads_setup_status, _setup_apply, _goal_create, _goal_update, _form_map_set and the other new syteops_leads_* tools): leads.setup_apply, goal_create, goal_update, form_map_set, call_lines_bind and rt_contact_resend take confirm only as a JSON boolean (a confirm of \"yes\", \"true\" or 1, top level or in params, is refused); leads.form_map_set needs confirm:true (a JSON true) on every call (any call can change where replies to that form's team emails go while form_email_reply_to is on: map replaces the whole map, enabled:true switches a stored one back on, clear drops it); an absent or false confirm is refused and nothing is sent. leads.call_lines_bind (SyteOps with the call line binding only; it changes which people a private line's call emails go to) and leads.rt_contact_resend {id, confirm} (it sends one lead's contact details to RingTonic again; id a whole number of 1 or more) also need confirm:true as a JSON true, and the replies of them, leads.privacy_status and review.notify_status keep only their documented fields. The replies of the ten setup ops (setup_status, internal_status, form_refuse_status, recipients_list, goals_list, forms_list and the four writes) keep only their documented fields, with addresses, links and phone numbers in owner text masked. Held form entries (SyteOps 1.7.173+): leads.held_list is read-only (ids, form title, reason, score, bar, times, state, who acted, lead id; never a field value or contact detail, and only those keys pass here; SyteOps 1.7.205+ also form_hold, the hold's site bar, switches, counts and times, only its 18 documented fields; and history[], at most 1000 rows). leads.held_release (sends the held submission on once: Fluent emails including the visitor's auto-reply, form integrations, Leads, RingTonic) and leads.held_delete (deletes the Fluent entry for good) are refused here while the site has leads.held_list: use syteops_leads_held_preview, then syteops_leads_held_release or syteops_leads_held_delete with its single-use token. Only on a SyteOps without held_list do they go through here, with confirm:true (a JSON true) after the operator saw the row and said so; neither takes a dry run. email.brand_preview {kinds?} is read-only: one sample email per kind as HTML, made-up data in the site's look, sends nothing (the HTML is large: pass kinds). Feature switches (SyteOps 1.7.231+; prefer the typed syteops_switches_list and syteops_switches_set): switches.set needs confirm:true as a JSON true on every call here (a confirm of \"yes\", \"true\" or 1, top level or in params, is refused), enabled a real JSON true or false, and switch exactly one of the 20 ids; switches.list takes switch only; both replies keep only their documented fields. switches.set with enabled false for rest_restriction, auth_hardening or debug_log_guard is refused (dashboard_only): the owner turns those off in the SyteOps dashboard; on is allowed. Blank call words after N days (SyteOps 1.7.232+; prefer syteops_leads_retention_preview): leads.retention_preview {days?} is read-only, counts only, days a whole number of 30 to 3650 (else refused here, nothing sent), and its reply keeps only its documented fields; leads.settings_set with retention_blank_words_enabled (a JSON boolean) or retention_blank_words_days (a JSON whole number, 0 or 30 to 3650) is type-checked here, and true or any days above 0 needs params.confirm true: once on, it blanks old call words for good. Returns {ok, changed, data} on success. SyteOps 1.6.982+: users.create and users.update take email_photos, that person's own choice of article photos in their review emails: JSON true or '1' (show), false or '0' (hide), or '' (follow the site default, see syteops_review_email_options_get). Send it exactly so: \"false\", \"true\", 2 or null is 422 invalid_params and nothing is written. SyteOps 1.6.804+: modules get_config and update_config reach only the syteops_banners bucket (other modules 403 config_not_exposed; update_config 422 unknown_config_key or invalid_config_value; Leads uses leads.settings_get and settings_set). 409 busy is retryable. SyteOps 1.7.093+: Spam is a reason on the Unqualified status, never a sixth status. leads.set_status takes an optional reason: spam marks the lead spam (status unqualified or left out; any other status is 422 invalid_reason_status) and an empty string removes the mark, leaving the lead Unqualified (with status left out changes nothing on a lead that is not Unqualified; with status unqualified moves it there); any other word is 422 invalid_reason. Send reason and not_spam inside params; anywhere else, or spelled another way, is refused here. not_spam is accepted and changes nothing; sent with a reason it is 422 reason_conflict. Without reason, a move to another status removes a mark and unqualified keeps it. Also 409 test_lead, busy, state_changed. The reply's data.reason is the lead's reason after the call. A mark or its removal made with leads.set_status is recorded as inbound and is not pushed to RingTonic. On an older site, asking for Spam (this, or leads.callback_action do spam) answers an error saying site too old for Spam (needs SyteOps 1.7.093), never success: nothing is sent when the site's manifest shows it; if only the reply shows it, a status sent with the call may already have applied. Call setup (SyteOps 1.7.147+): call settings name shared mailboxes as m:<id>. mailboxes.list (addresses masked, like t***@example.com), mailboxes.set {id? (the id from mailboxes.list, without m:; omit to add), label, email, tag? (left out keeps it, an empty string clears it)}: label and email are required on every set, a change included, and email must be the full real address from the operator, never the masked one from mailboxes.list, which SyteOps would store, losing that mailbox\\'s emails. mailboxes.delete {id} is refused with in_use while a setting names the mailbox. leads.test_callers_set {add?: whole phone numbers, remove?: last-4 strings} changes the test-caller list and answers counts only: never repeat the numbers, in a confirm prompt either. All these writes need confirm:true, sent only after the operator approved. This tool has NO dry run of its own: a top-level dry_run is refused and nothing runs, and sytewide_bulk refuses a dry run of it before any call. A params.dry_run is sent only where the operation's manifest declares dry_run (see params).",
+            "description": "Invoke any SyteOps Manage operation. Pass resource + action (see syteops_manifest) and params per that operation's schema. Destructive operations (the manifest marks them) require confirm:true. The dedicated secret-slot writes (crm.set_secret, ai.set_key, any action ending set_secret or set_key, and any operation that takes one of its own secret_keys as a param) are refused, so stored API keys are set from a terminal or the SyteOps admin, not as an MCP tool input. leads.create and leads.delete_confirmed are refused too: use syteops_leads_create and the syteops_leads_delete_preview / _confirm pair, whose gates dispatch would skip. leads.set_name is refused as well, preview included: use syteops_leads_set_name, which previews by default and renames only with dry_run:false and confirm:true. The legacy leads.delete (use the preview / _confirm pair) and leads.tracked_link_rename (use syteops_tracked_link_rename, which previews) are refused whatever the params. kitchen.settings_set (SyteOps 1.7.175+) is sent only with params.values holding nothing but the 13 plain Kitchen ids (board, lists, milestones, labels; prefer syteops_kitchen_settings_set, which previews and verifies): sync_enabled, inbound_enabled, workspace, actor_user_id, the Kitchen address, the token and the webhook secret are refused here, set by the owner by hand on the Kitchen card; kitchen.settings_get and settings_set replies are reduced to what syteops_kitchen_settings_get answers (0.52.7: also the card switches and mode, the card times, the checklist as words and booleans, and the last refused delivery's time and reason code), and their errors to the code. integrations.enable and integrations.disable with slug kitchen (any casing or spacing) are refused: the owner switches Kitchen by hand. site.fm_input_scrub_set (SyteOps 1.7.199+) with enabled anything but a JSON true (false, 0, \"0\", \"off\", null, \"true\" and the like, a key spelled another way included) is refused whatever the confirm: the owner switches the FlowMattic input scrub off by hand; turning it on (enabled: true), reset_count and site.fm_input_scrub_get are sent as usual. variables.catalog, variables.get and variables.set replies answer a credential value (a SyteOps API variable, a credential-shaped name, description or value) as \"[redacted by SyteWide MCP]\", and only their documented keys. content_sources replies mask credentials in forward_url, static fm_variables values and the stored sample, and withhold a new webhook secret (create, import). content_sources.rotate_secret and an import with overwrite are refused (a working secret would die and the new one be withheld): rotate or overwrite in the SyteOps admin (Admin > Content Pipelines > Content Sources), where the new secret is shown once. So is content_sources.create or update with a non-empty secret (0.57.6). review.reviewers_add, review.watchers_add, and content_sources.create or update carrying default_reviewers or default_ccs (unchanged included) need confirm:true as a JSON true: they decide who receives Review Portal emails. variables.set holding that marker in any casing is refused, and so is variables.set without a value (missing or null); nothing is sent for either. Without a value SyteOps would store an empty value and empty the FlowMattic variable; send \"\" to clear one on purpose. leads.callback_action with do spam, test, done, not_lead or reopen also requires confirm:true here (a JSON true, top level or params.confirm), on the operator's go (done, not_lead and reopen can move leads' status, which is sent to RingTonic when that integration is on; their confirm is this plugin's own and is not sent on; do test, SyteOps 1.7.156+, marks every lead of that caller a test; its confirm is sent on, as SyteOps requires it). leads.set_test {ids, test, confirm} (SyteOps 1.7.156+): a mark (test true) without confirm is an error, confirmation_required, that carries data {test, preview: [{id, result, row_closed, kept_rt_spam}]} and writes nothing; show the preview to the operator and send confirm:true only on their go. An unmark (test false) needs no confirm. users.create or users.update carrying email (blank or unchanged included) also requires confirm:true, because that address decides who receives call emails, and so does carrying ringtonic_email, email_personal or email_alternate (leave them out when not changing). Other calls that decide who receives SyteOps email need confirm:true here too (params.confirm a JSON true), unchanged values included: users.delete; roles.assign, unassign, create, update and delete (SyteOps rewrites FlowMattic's recipient copies from roles); mailboxes.set; leads.settings_set carrying recipient_emails, email_reply_to, call_email_admin, call_email_default, call_email_lines, call_email_lines_autobind, call_test_inbox, the callbacks summary, reminder or weekly slots, a copy switch (call_email_admin_copy, callbacks_reminder_copy_enabled), or a held form entries setting (form_hold_inbox, form_hold_enabled, form_hold_forms, form_hold_bar: a held submission's mail goes only to that inbox), or call_email_unlisted (exactly default, admin or ignore, else refused here: admin sends an unlisted line's team mail to the call admin alone, ignore (SyteOps 1.7.242+): no lead and no call email for a call on a campaign with no line row (SyteOps refuses it unless call emails are Live and a line row exists); every value), or form_email_reply_to or form_test_route_all_mail (SyteOps 1.7.223+: where replies to form emails go; whether every email of a recognized form's test submission goes to the test inbox alone). Lead setup (SyteOps 1.7.223+; prefer the typed syteops_leads_setup_status, _setup_apply, _goal_create, _goal_update, _form_map_set and the other new syteops_leads_* tools): leads.setup_apply, goal_create, goal_update, form_map_set, call_lines_bind and rt_contact_resend take confirm only as a JSON boolean (a confirm of \"yes\", \"true\" or 1, top level or in params, is refused); leads.form_map_set needs confirm:true (a JSON true) on every call (any call can change where replies to that form's team emails go while form_email_reply_to is on: map replaces the whole map, enabled:true switches a stored one back on, clear drops it); an absent or false confirm is refused and nothing is sent. leads.call_lines_bind (SyteOps with the call line binding only; it changes which people a private line's call emails go to) and leads.rt_contact_resend {id, confirm} (it sends one lead's contact details to RingTonic again; id a whole number of 1 or more) also need confirm:true as a JSON true, and the replies of them, leads.privacy_status and review.notify_status keep only their documented fields. The replies of the ten setup ops (setup_status, internal_status, form_refuse_status, recipients_list, goals_list, forms_list and the four writes) keep only their documented fields, with addresses, links and phone numbers in owner text masked. Held form entries (SyteOps 1.7.173+): leads.held_list is read-only (ids, form title, reason, score, bar, times, state, who acted, lead id; never a field value or contact detail, and only those keys pass here; SyteOps 1.7.205+ also form_hold, the hold's site bar, switches, counts and times, only its 18 documented fields; and history[], at most 1000 rows). leads.held_release (sends the held submission on once: Fluent emails including the visitor's auto-reply, form integrations, Leads, RingTonic) and leads.held_delete (deletes the Fluent entry for good) are refused here while the site has leads.held_list: use syteops_leads_held_preview, then syteops_leads_held_release or syteops_leads_held_delete with its single-use token. Only on a SyteOps without held_list do they go through here, with confirm:true (a JSON true) after the operator saw the row and said so; neither takes a dry run. email.brand_preview {kinds?} is read-only: one sample email per kind as HTML, made-up data in the site's look, sends nothing (the HTML is large: pass kinds). Feature switches (SyteOps 1.7.231+; prefer the typed syteops_switches_list and syteops_switches_set): switches.set needs confirm:true as a JSON true on every call here (a confirm of \"yes\", \"true\" or 1, top level or in params, is refused), enabled a real JSON true or false, and switch exactly one of the ids in syteops_switches_set; switches.list takes switch only; both replies keep only their documented fields. SyteOps 1.8.012+: leads.rt_catchup (sends earlier calls\\' statuses to RingTonic; a dry run unless params.dry_run is a JSON false and confirm a JSON true). Newsletters (SyteOps 1.8.017+; drafts only: nothing schedules one or sends it to a list): newsletter.preview {id} gives a hash; newsletter.approve {id, hash, confirm} approves that exact version; newsletter.create_draft {id, confirm, hash?, second_draft?} makes a draft in the mailing service. Pass the hash back unchanged and send either confirm only after the operator approved that version. newsletter.settings_set carrying from_email, reply_to or allowed_lists needs confirm:true (a JSON true), unchanged values included: they decide the sender, where replies go and which lists a draft may target. SyteOps 1.8.018+: newsletter.test {id, user_ids, confirm} sends email, a test of that saved newsletter to 1 to 10 of the site's own people (WordPress user ids, never addresses). newsletter.design_get {} reads the site's email design; newsletter.design_set {html, confirm} saves it (up to 250 KB; an empty string restores the built-in one) and cancels the approvals it changes. After design_set compare received.sha256 and bytes with your source (shasum -a 256): a long HTML retyped into a call can differ. For a large design prefer wp syteops newsletters design set --file=<path> on the server. Send either confirm only after the operator approved. sendy.settings_set, leads.rt_catchup, newsletter.approve, newsletter.create_draft, newsletter.design_set, newsletter.test, and leads.settings_set carrying ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send or hot_warm_crm_send take confirm only as a JSON boolean: a string or number is refused before anything is sent. switches.set with enabled false for rest_restriction, auth_hardening or debug_log_guard is refused (dashboard_only): the owner turns those off in the SyteOps dashboard; on is allowed. Blank call words after N days (SyteOps 1.7.232+; prefer syteops_leads_retention_preview): leads.retention_preview {days?} is read-only, counts only, days a whole number of 30 to 3650 (else refused here, nothing sent), and its reply keeps only its documented fields; leads.settings_set with retention_blank_words_enabled (a JSON boolean) or retention_blank_words_days (a JSON whole number, 0 or 30 to 3650) is type-checked here, and true or any days above 0 needs params.confirm true: once on, it blanks old call words for good. Returns {ok, changed, data} on success. SyteOps 1.6.982+: users.create and users.update take email_photos, that person's own choice of article photos in their review emails: JSON true or '1' (show), false or '0' (hide), or '' (follow the site default, see syteops_review_email_options_get). Send it exactly so: \"false\", \"true\", 2 or null is 422 invalid_params and nothing is written. SyteOps 1.6.804+: modules get_config and update_config reach only the syteops_banners bucket (other modules 403 config_not_exposed; update_config 422 unknown_config_key or invalid_config_value; Leads uses leads.settings_get and settings_set). 409 busy is retryable. SyteOps 1.7.093+: Spam is a reason on the Unqualified status, never a sixth status. leads.set_status takes an optional reason: spam marks the lead spam (status unqualified or left out; any other status is 422 invalid_reason_status) and an empty string removes the mark, leaving the lead Unqualified (with status left out changes nothing on a lead that is not Unqualified; with status unqualified moves it there); any other word is 422 invalid_reason. Send reason and not_spam inside params; anywhere else, or spelled another way, is refused here. not_spam is accepted and changes nothing; sent with a reason it is 422 reason_conflict. Without reason, a move to another status removes a mark and unqualified keeps it. Also 409 test_lead, busy, state_changed. The reply's data.reason is the lead's reason after the call. leads.set_status needs confirm:true as a JSON true (top level or params.confirm; \"yes\", \"true\" and 1 are refused), sent only after the operator confirmed it, because a status change or Spam mark made with it is sent to RingTonic when that integration is on, like one made in the admin; this confirm is this plugin's own and is not sent on to SyteOps, and syteops_leads_set_status takes it too. Optional params.expect (the status you last saw; SyteOps 1.8.036+) is 409 stale when the stored status differs and 422 invalid_expect when it is not a status; a site whose manifest lacks it is refused here, nothing sent. On an older site, asking for Spam (this, or leads.callback_action do spam) answers an error saying site too old for Spam (needs SyteOps 1.7.093), never success: nothing is sent when the site's manifest shows it; if only the reply shows it, a status sent with the call may already have applied. Call setup (SyteOps 1.7.147+): call settings name shared mailboxes as m:<id>. mailboxes.list (addresses masked, like t***@example.com), mailboxes.set {id? (the id from mailboxes.list, without m:; omit to add), label, email, tag? (left out keeps it, an empty string clears it)}: label and email are required on every set, a change included, and email must be the full real address from the operator, never the masked one from mailboxes.list, which SyteOps would store, losing that mailbox\\'s emails. mailboxes.delete {id} is refused with in_use while a setting names the mailbox. leads.test_callers_set {add?: whole phone numbers, remove?: last-4 strings} changes the test-caller list and answers counts only: never repeat the numbers, in a confirm prompt either. All these writes need confirm:true, sent only after the operator approved. This tool has NO dry run of its own: a top-level dry_run is refused and nothing runs, and sytewide_bulk refuses a dry run of it before any call. A params.dry_run is sent only where the operation's manifest declares dry_run (see params).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -13573,7 +13573,7 @@
                     },
                     "confirm": {
                         "type": "boolean",
-                        "description": "Set true to authorize a destructive operation (the manifest marks which actions are destructive), a pipelines.run dry run, a callback Spam or Test, a leads.set_test mark, mailboxes.set / mailboxes.delete, leads.test_callers_set, users.delete, any roles write (assign, unassign, create, update, delete), a leads.settings_set carrying a recipient key (call_email_lines_autobind, form_hold_inbox, form_hold_enabled, form_hold_forms, form_hold_bar, call_email_unlisted, form_email_reply_to and form_test_route_all_mail included), any leads.form_map_set (every call), leads.call_lines_bind, leads.rt_contact_resend, any switches.set, leads.held_release or leads.held_delete, or a users.create / users.update carrying email, ringtonic_email, email_personal or email_alternate (blank or unchanged included). Read as a yes/no here, except for leads.setup_apply, goal_create, goal_update, form_map_set, call_lines_bind and rt_contact_resend, which take only a JSON boolean; params.confirm must be a JSON true."
+                        "description": "Set true to authorize a destructive operation (the manifest marks which actions are destructive), a pipelines.run dry run, a callback Spam or Test, a leads.set_test mark, mailboxes.set / mailboxes.delete, leads.test_callers_set, users.delete, any roles write (assign, unassign, create, update, delete), a leads.settings_set carrying a recipient key (call_email_lines_autobind, form_hold_inbox, form_hold_enabled, form_hold_forms, form_hold_bar, call_email_unlisted, form_email_reply_to and form_test_route_all_mail included), any leads.form_map_set (every call), leads.call_lines_bind, leads.rt_contact_resend, any switches.set, leads.held_release or leads.held_delete, or a users.create / users.update carrying email, ringtonic_email, email_personal or email_alternate (blank or unchanged included). Read as a yes/no here, except for leads.setup_apply, goal_create, goal_update, form_map_set, call_lines_bind and rt_contact_resend, which take only a JSON boolean, and the calls above that decide who receives email (users.delete, roles writes, mailboxes.set, a recipient key, a user slot's address), which count only a JSON true (\"yes\", \"true\" or 1 is refused); params.confirm must be a JSON true."
                     }
                 },
                 "required": [
@@ -13608,14 +13608,14 @@
         {
             "name": "syteops_email_look_set",
             "provider": "syteops",
-            "description": "Change the Email look, the branding of every email SyteOps sends (lead, callback, alert, call, review, welcome, document emails) (SyteOps email.look_set {values}; SyteOps 1.7.165+). Partial: only the keys sent change; null clears one (\"\" clears a text or number). enabled false switches the look off and keeps the saved values. layout classic (default) or card. accent and footer_bar are #rrggbb. keep_colors true keeps colors as entered. logo_dark_plate true puts a white plate behind the logo in dark mode. plugin_footer false hides the plugin footer. SyteOps 1.7.227+: form_credit, form_credit_dark_css and form_mobile_fixes (JSON booleans, off by default) change only a Fluent Forms email: the credit cell becomes the footer text and wordmark on a white plate (white in dark mode too), and phone numbers stop growing on iPhone. form_credit_text (plain text, {year} allowed, at most 300 bytes, no tags; \"\" or null clears) replaces footer_text in those form emails. Keys and JSON types are checked here before anything is sent (unknown key, layout or type: refused); SyteOps then refuses the whole write for an unusable value (image and link addresses must be https; an image must be .jpg, .png, .gif or .webp). Changes no recipient. Returns {look}. 422 invalid_params; 500 write_failed.",
+            "description": "Change the Email look, the branding of every email SyteOps sends (lead, call, review and other emails) (SyteOps email.look_set {values}; SyteOps 1.7.165+). Partial: only the keys sent change; null clears one (\"\" clears a text or number). enabled false switches the look off and keeps the saved values. layout classic (default) or card. accent and footer_bar are #rrggbb. keep_colors true keeps colors as entered. logo_dark_plate true puts a white plate behind the logo in dark mode. plugin_footer false hides the plugin footer. SyteOps 1.7.227+: form_credit, form_credit_dark_css and form_mobile_fixes (JSON booleans, off by default) change only a Fluent Forms email: the credit cell becomes the footer text and wordmark on a white plate (white in dark mode too), and phone numbers stop growing on iPhone. form_credit_text (plain text, {year} allowed, at most 300 bytes, no tags; \"\" or null clears) replaces footer_text in those form emails. form_credit_color (#rrggbb, blank uses muted) colors it. Keys and JSON types are checked here first (unknown key, layout or type: refused); SyteOps then refuses the whole write for an unusable value (image and link addresses must be https; an image must be .jpg, .png, .gif or .webp). Changes no recipient. Returns {look}.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "values": {
                         "type": "object",
                         "minProperties": 1,
-                        "description": "The keys to change: enabled, layout, logo_url, logo_width, logo_dark_plate, primary, primary_text, primary_hover, link, keep_colors, ink, muted, rule, surface, font_stack, footer_text, accent, footer_bar, footer_wordmark_url, footer_wordmark_alt, footer_wordmark_height, footer_wordmark_width, footer_wordmark_href, plugin_footer, form_credit, form_credit_dark_css, form_mobile_fixes, form_credit_text."
+                        "description": "The keys to change: enabled, layout, logo_url, logo_width, logo_dark_plate, primary, primary_text, primary_hover, link, keep_colors, ink, muted, rule, surface, font_stack, footer_text, accent, footer_bar, footer_wordmark_url, footer_wordmark_alt, footer_wordmark_height, footer_wordmark_width, footer_wordmark_href, plugin_footer, form_credit, form_credit_dark_css, form_mobile_fixes, form_credit_text, form_credit_color."
                     }
                 },
                 "required": [
@@ -13761,7 +13761,7 @@
         {
             "name": "syteops_leads_callback_action",
             "provider": "syteops",
-            "description": "Mark a callback done, not a lead, spam or a test, or reopen a closed one (SyteOps leads.callback_action; SyteOps 1.6.764+; spam 1.7.093+; test 1.7.156+, see do). It records the person (people slug) and time. The verb param is do, not action (refused as unknown). Safe to repeat: a callback already in that state, already closed by someone else, or not closed when you reopen it, changes nothing and answers ok, changed:false, already:true, with who and when. Name the person with actor (a people slug held by the current holder of its Users slot, else 422 actor_not_current) or as_user_id, not both (422 actor_required); through MCP omit both to act as yourself, the SyteOps Admin (422 actor_unresolved when you have no people-registry entry). 409 contact_details_not_full unless contact details are stored in Full; 409 in_flight while the same request is landing (retry shortly); 409 state_changed when it moved meanwhile; 403 actor_not_permitted when that person may not act; 404 not_found; 422 invalid_action. Returns {id, action, status, already, message, by, by_label (already only), at}. do spam needs confirm:true (JSON true, on the operator's go, else refused). It closes the callback as not a lead and marks the caller's leads spam in batches, never moving Qualified and Customer leads. Spam is a reason on the Unqualified status, never a sixth status. It adds spam {marked, kept[], remaining, failed} and notice: report them. The rest runs by itself a minute later, or at once on another do spam. reopen undoes this callback's marks. Unlike leads.set_status marks, these are not recorded as inbound, so where the site pushes statuses, Unqualified can reach RingTonic. With the setting callbacks_spam_blocks_new_leads (default off), the number's calls make no lead. Older site: site too old for Spam (needs SyteOps 1.7.093), nothing sent. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.",
+            "description": "Mark a callback done, not a lead, spam or a test, or reopen a closed one (SyteOps leads.callback_action; SyteOps 1.6.764+; spam 1.7.093+; test 1.7.156+, see do). It records the person (people slug) and time. The verb param is do, not action (refused as unknown). Safe to repeat: a callback already in that state, already closed by someone else, or not closed when you reopen it, changes nothing and answers ok, changed:false, already:true, with who and when. Name the person with actor (a people slug held by the current holder of its Users slot, else 422 actor_not_current) or as_user_id, not both (422 actor_required); through MCP omit both to act as yourself, the SyteOps Admin (422 actor_unresolved when you have no people-registry entry). 409 contact_details_not_full unless contact details are stored in Full; 409 in_flight while the same request is landing; 409 state_changed when it moved meanwhile; 403 actor_not_permitted when that person may not act; 404 not_found (also a row hidden from the acting account by the never-rang rule); 422 invalid_action. Returns {id, action, status, already, message, by, by_label (already only), at}. do spam needs confirm:true (JSON true, on the operator's go); so do done, not_lead and reopen, which can move leads' status (RingTonic gets it if that integration is on). Spam closes the callback as not a lead and marks the caller's leads spam in batches, never moving Qualified and Customer leads. Spam is a reason on the Unqualified status, never a sixth status. It adds spam {marked, kept[], remaining, failed} and notice: report them. The rest runs by itself a minute later, or at once on another do spam. reopen undoes this callback's marks. Like admin status changes, these marks are sent to RingTonic where the site pushes statuses. With the setting callbacks_spam_blocks_new_leads (default off), the number's calls make no lead. Older site: site too old for Spam (needs SyteOps 1.7.093), nothing sent. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -13792,7 +13792,7 @@
                     },
                     "confirm": {
                         "type": "boolean",
-                        "description": "Required (JSON true) for do spam and do test, sent after the operator confirmed it: each marks every lead of this caller. It is sent to SyteOps only with do test (SyteOps requires it there); ignored and never sent for any other do."
+                        "description": "Required (JSON true) for do spam, test, done, not_lead and reopen, sent after the operator confirmed it: spam and test mark every lead of this caller; the others can move leads' status, which is sent to RingTonic when that integration is on. It is sent to SyteOps only with do test (SyteOps requires it there); ignored and never sent for any other do."
                     }
                 },
                 "required": [
@@ -13811,7 +13811,7 @@
         {
             "name": "syteops_leads_callback_get",
             "provider": "syteops",
-            "description": "Read-only. One callback with its 50 newest events (leads.callbacks_get, SyteOps 1.6.764+). With SyteOps 1.7.229 or later, connected tools (an API key, an Application Password or the MCP bridge) read callbacks as Masked whatever the contact-details setting: the list has no caller name; a get has no phone, name, summaries, caller-ID name, AI reason, transcript quotes or AI suggestions, and ai is empty. Signed-in people in wp-admin and the portal are unchanged. An older SyteOps still returns them while contact details are Full. Log nothing identifying. 404 not_found. events[]: {kind, actor, at, payload}. Kinds: person actions, contact events, system_expired (1.6.786+); outbound_ and inbound_ completed, missed, recording, transcription, outbound_placed (missed: canceled = rep never pressed 1; no-answer; busy; inbound never changes status); contact_edited (1.6.780+; field names only); ai_read, ai_status, ai_dismissed (1.6.781+). Calls add event, duration, call_log_uuid, started_at, transcription_confidence. payload.api_key and payload.recording are booleans (an API key authorized it, never which key; never a recording link). Never a transcript. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.",
+            "description": "Read-only. One callback with its 50 newest events (leads.callbacks_get, SyteOps 1.6.764+). With SyteOps 1.7.229 or later, connected tools (an API key, an Application Password or the MCP bridge) read callbacks as Masked whatever the contact-details setting: the list has no caller name; a get has no phone, name, summaries, caller-ID name, AI reason, transcript quotes or AI suggestions, and ai is empty. Signed-in people in wp-admin and the portal are unchanged. An older SyteOps still returns them while contact details are Full. Log nothing identifying. 404 not_found (also a row hidden from the acting account by the never-rang rule). events[]: {kind, actor, at, payload}. Kinds: person actions, contact events, system_expired (1.6.786+); outbound_ and inbound_ completed, missed, recording, transcription, outbound_placed (missed: canceled = rep never pressed 1; no-answer; busy; inbound never changes status); contact_edited (1.6.780+; field names only); ai_read, ai_status, ai_dismissed (1.6.781+). Calls add event, duration, call_log_uuid, started_at, transcription_confidence. payload.api_key and payload.recording are booleans (an API key authorized it, never which key; never a recording link). Never a transcript. 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -13836,7 +13836,7 @@
         {
             "name": "syteops_leads_callbacks",
             "provider": "syteops",
-            "description": "Read-only. Leads callback list: people to call back, one row per number, oldest first (leads.callbacks_list, SyteOps 1.6.764+). Default: open rows (open, returned, follow_up); closed (done, not_lead, expired) and held rows need status. Bad status: 422 invalid_status; page over 10000: 422 invalid_page. With SyteOps 1.7.229 or later, connected tools (an API key, an Application Password or the MCP bridge) read callbacks as Masked whatever the contact-details setting: the list has no caller name; a get has no phone, name, summaries, caller-ID name, AI reason, transcript quotes or AI suggestions, and ai is empty. Signed-in people in wp-admin and the portal are unchanged. An older SyteOps still returns them while contact details are Full. Returns {items[], total, page, per_page, status}; item {id, phone_masked, status, reason, display_name, carry_since, follow_up_date, follow_up_owner, closed_by, closed_at, last_lead_id, created_at, updated_at, expires_on (1.6.786+; 16th week, weekly list on)}. 1.7.093+ items add spam (marked Spam now), spam_withheld and spam_withheld_last (calls withheld since the last Spam press, and its time; kept on reopen). 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.",
+            "description": "Read-only. Leads callback list: people to call back, one row per number, oldest first (leads.callbacks_list, SyteOps 1.6.764+). Default: open rows (open, returned, follow_up); closed (done, not_lead, expired) and held rows need status. Bad status: 422 invalid_status; page over 10000: 422 invalid_page. Rows the never-rang rule hides from the acting account are left out of the list and total. With SyteOps 1.7.229 or later, connected tools (an API key, an Application Password or the MCP bridge) read callbacks as Masked whatever the contact-details setting: the list has no caller name; a get has no phone, name, summaries, caller-ID name, AI reason, transcript quotes or AI suggestions, and ai is empty. Signed-in people in wp-admin and the portal are unchanged. An older SyteOps still returns them while contact details are Full. Returns {items[], total, page, per_page, status}; item {id, phone_masked, status, reason, display_name, carry_since, follow_up_date, follow_up_owner, closed_by, closed_at, last_lead_id, created_at, updated_at, expires_on (1.6.786+; 16th week, weekly list on)}. 1.7.093+ items add spam (marked Spam now), spam_withheld and spam_withheld_last (calls withheld since the last Spam press, and its time; kept on reopen). 409 callbacks_disabled while the RingTonic integration is off; 409 module_unavailable when Lead Attribution or callbacks are not loaded.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -13943,7 +13943,7 @@
         {
             "name": "syteops_leads_delete_confirm",
             "provider": "syteops",
-            "description": "DESTRUCTIVE and permanent: deletes the leads a syteops_leads_delete_preview showed, and everything SyteOps keeps for them (SyteOps leads.delete_confirmed; SyteOps 1.6.954+). There is no undo. Call it ONLY after the operator has seen that preview's counts and told you in chat to delete, and with the RingTonic choice the operator gave; never decide it yourself. It takes the preview's confirm_token, exactly the preview's ids, ringtonic and confirm:true. The token is accepted only from a syteops_leads_delete_preview made by this same WordPress user on this site in the last 10 minutes, and only ONCE: whatever the answer, a second call with it is refused. Never retry this tool after an error: report the error, the results and the warnings to the operator, and on their say-so start again with a new preview. ringtonic has no default: soft_delete sends RingTonic's delete first (a SOFT delete: the contact leaves the contact list and its page, but RingTonic keeps a copy that is still matched by phone and is restored by the next contact push for the same person; an erasure request must also be raised with RingTonic); leave keeps the RingTonic contact. A lead without a RingTonic contact ignores the choice (outcome no_contact). Any refusal deletes nothing: 409 token_invalid (another id set, a change since the preview, another caller), token_expired, blocked, ringtonic_uuid_unknown (only the legacy contact id is known: use leave), ringtonic_unavailable, 404 not_found, 422 ringtonic_choice_required. Leads go in ascending id order, RingTonic first per lead; a failure stops the batch at that lead and the leads after it are not_attempted, while the ones before it stay deleted: 409 delete_in_progress or lead_changed, 502 ringtonic_failed (that lead untouched), 500 delete_failed (that lead untouched) or delete_partial (part of its data went). The answer always carries deleted[], results[] {id, status: deleted, failed, partial or not_attempted, removed counts, ringtonic {choice, outcome, http}}, audit_recorded, warnings[] and ringtonic_note: pass every warning and the ringtonic_note on to the operator. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is refused by syteops_dispatch.",
+            "description": "DESTRUCTIVE and permanent: deletes the leads a syteops_leads_delete_preview showed, and everything SyteOps keeps for them (SyteOps leads.delete_confirmed; SyteOps 1.6.954+). There is no undo. Call it ONLY after the operator has seen that preview's counts and told you in chat to delete, and with the RingTonic choice the operator gave; never decide it yourself. It takes the preview's confirm_token, exactly the preview's ids, ringtonic and confirm:true. The token is accepted only from a syteops_leads_delete_preview made by this same WordPress user on this site in the last 10 minutes, and only ONCE: whatever the answer, a second call with it is refused. Never retry this tool after an error: report the error, the results and the warnings to the operator, and on their say-so start again with a new preview. ringtonic has no default: soft_delete sends RingTonic's delete first (a SOFT delete: the contact leaves the contact list and its page, but RingTonic keeps a copy that is still matched by phone and is restored by the next contact push for the same person; an erasure request must also be raised with RingTonic); leave keeps the RingTonic contact. A lead without a RingTonic contact ignores the choice (outcome no_contact). Any refusal deletes nothing: 409 token_invalid (another id set, a change since the preview, another caller), token_expired, blocked, ringtonic_uuid_unknown (only the legacy contact id is known: use leave), ringtonic_unavailable, 404 not_found, 422 ringtonic_choice_required. Leads go in ascending id order, RingTonic first per lead; a failure stops the batch at that lead and the leads after it are not_attempted, while the ones before it stay deleted: 409 delete_in_progress or lead_changed, 502 ringtonic_failed (that lead untouched), 500 delete_failed (that lead untouched) or delete_partial (part of its data went). The answer always carries deleted[], results[] {id, status: deleted, failed, partial or not_attempted, removed counts, ringtonic {choice, outcome, http}}, audit_recorded, warnings[] and ringtonic_note: pass every warning and the ringtonic_note on to the operator. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is refused by syteops_dispatch. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -13992,7 +13992,7 @@
         {
             "name": "syteops_leads_delete_preview",
             "provider": "syteops",
-            "description": "Read-only. Shows what a PERMANENT delete of 1 to 25 leads would remove, so the operator can decide (SyteOps leads.delete_preview; SyteOps 1.6.954+). Changes nothing and never contacts RingTonic. Per lead: a label (status, created date, a source word), the counts of every kind of stored data (events, click_rows, callbacks, callback_events, calls, transcripts, attachments, meta, options, cron, pending_outbox, and the *_shared / *_with_batch counts of rows that are kept or go with another lead of the batch), the RingTonic contact (linked, uuid_known) and what each RingTonic choice would do (on_soft_delete: delete, refused_uuid_unknown, refused_not_configured or nothing; on_leave: kept or nothing), and blockers (not_found, held_for_review, contact_write_in_flight, ringtonic_push_in_flight, email_in_flight, call_in_flight, ai_read_in_flight). No names, emails, phones or messages: use the leads read tools for identity. When nothing blocks it returns deletable:true, a confirm_token and expires_at (10 minutes). AFTER THIS CALL: show the operator the per-lead counts, blockers and RingTonic plan, and ask whether to delete and which RingTonic choice to use (soft_delete or leave). Call syteops_leads_delete_confirm only when the operator says so in chat; never on your own judgment. RingTonic's delete is soft: the contact leaves the list but stays findable by phone and comes back on the next contact push for that person. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is refused by syteops_dispatch.",
+            "description": "Read-only. Shows what a PERMANENT delete of 1 to 25 leads would remove, so the operator can decide (SyteOps leads.delete_preview; SyteOps 1.6.954+). Changes nothing and never contacts RingTonic. Per lead: a label (status, created date, a source word), the counts of every kind of stored data (events, click_rows, callbacks, callback_events, calls, transcripts, attachments, meta, options, cron, pending_outbox, and the *_shared / *_with_batch counts of rows that are kept or go with another lead of the batch), the RingTonic contact (linked, uuid_known) and what each RingTonic choice would do (on_soft_delete: delete, refused_uuid_unknown, refused_not_configured or nothing; on_leave: kept or nothing), and blockers (not_found, held_for_review, contact_write_in_flight, ringtonic_push_in_flight, email_in_flight, call_in_flight, ai_read_in_flight). No names, emails, phones or messages: use the leads read tools for identity. When nothing blocks it returns deletable:true, a confirm_token and expires_at (10 minutes). AFTER THIS CALL: show the operator the per-lead counts, blockers and RingTonic plan, and ask whether to delete and which RingTonic choice to use (soft_delete or leave). Call syteops_leads_delete_confirm only when the operator says so in chat; never on your own judgment. RingTonic's delete is soft: the contact leaves the list but stays findable by phone and comes back on the next contact push for that person. Needs a SyteOps Admin (403 forbidden otherwise); 409 module_unavailable while Lead Attribution is off. The legacy leads.delete (one lead, no preview, no token, no RingTonic choice) is refused by syteops_dispatch. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14022,7 +14022,7 @@
         {
             "name": "syteops_leads_export",
             "provider": "syteops",
-            "description": "Read-only. The lead ledger as rows, newest first (SyteOps leads.export; SyteOps 1.4.000+). Each row is the leads_list item plus attribution {landing, referrer, utm_*, click ids, first_landing, originating_post, link_owner, link_kind, link_id, ft_via} (the utm values are free text from the link that was clicked): no name, email or phone field. On a SyteOps that cuts them (1.7.230+), a connected tool gets landing, referrer, first_landing and originating_post without their query string and fragment, as leads.get does (the UTM tags and click ids stay in their own fields); a signed-in person gets them as stored. status_reason (SyteOps 1.7.093+, absent on older) is spam on an Unqualified lead marked spam, else empty. This tool returns at most 200 rows; SyteOps itself returns at most its export cap (2000 unless the site lowers it) and, from SyteOps 1.7.075, says when it cut; SyteOps 1.7.078+ also leaves test leads out unless include_test is JSON true. Returns {rows[], count (rows returned here), returned_by_syteops, truncated, truncated_by[] (tool_cap, syteops_cut when SyteOps says it cut, or syteops_limit when an older SyteOps that does not say returned 2000 rows), note}. When truncated is true the set MAY BE INCOMPLETE: narrow it with since and read again. Use syteops_leads_list to page through leads instead. 409 module_unavailable when Lead Attribution is not loaded.",
+            "description": "Read-only. The lead ledger as rows, newest first (SyteOps leads.export; SyteOps 1.4.000+). Each row is the leads_list item plus attribution {landing, referrer, utm_*, click ids, first_landing, originating_post, link_owner, link_kind, link_id, ft_via} (the utm values are free text from the link that was clicked): no name, email or phone field. On a SyteOps that cuts them (1.7.230+), a connected tool gets landing, referrer, first_landing and originating_post without their query string and fragment, as leads.get does (the UTM tags and click ids stay in their own fields); a signed-in person gets them as stored. status_reason (SyteOps 1.7.093+, absent on older) is spam on an Unqualified lead marked spam, else empty. This tool returns at most 200 rows; SyteOps itself returns at most its export cap (2000 unless the site lowers it) and, from SyteOps 1.7.075, says when it cut; SyteOps 1.7.078+ also leaves test leads out unless include_test is JSON true. Returns {rows[], count (rows returned here), returned_by_syteops, truncated, truncated_by[] (tool_cap, syteops_cut when SyteOps says it cut, or syteops_limit when an older SyteOps that does not say returned 2000 rows), note}. When truncated is true the set MAY BE INCOMPLETE: narrow it with since and read again. Use syteops_leads_list to page through leads instead. 409 module_unavailable when Lead Attribution is not loaded. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14147,7 +14147,7 @@
         {
             "name": "syteops_leads_get",
             "provider": "syteops",
-            "description": "Read-only. One lead with its attribution, event timeline and hash-chain status (SyteOps leads.get; SyteOps 1.4.000+). Returns {id, ref, source, campaign, status, event_count, first_seen, rt_contact_id, attribution{}, events[], chain{ok, count, broken_at, reason}, event_details_included, event_details_missing (only when include_event_details is true and an event row exists)}: no name, email or phone field. From SyteOps 1.7.093 it also has status_reason (absent on older SyteOps): spam on an Unqualified lead marked spam (a reason on Unqualified, never a sixth status), else empty. By default each event leaves out payload, visitor_id and ip_hash, because SyteOps returns them unfiltered: payload holds client-supplied page-goal text (phone, label, href, selector, form_id) and a call event's ids; visitor_id is a browser id kept in a one-year cookie; ip_hash is a per-site hash of the visitor's IP address. All three are pseudonymous, and a web goal's payload text is not validated, so it can hold personal data. Send include_event_details:true only when you need them for this lead, and do not copy them into logs or tickets. A SyteOps that withholds them from connected tools (an API key, an Application Password or MCP) sends no payload and no ip_hash whatever include_event_details says, and returns every page and referrer address without its query string and fragment (the utm fields and click ids stay in their own fields): event_details_included is then false, or true with event_details_missing naming what no event row carries. The events always keep id, session_id, goal_type, page_url (its query keeps only utm and click-id parameters), referrer, the utm fields and click ids, device, created_at and the chain hashes; attribution utm values are free text from the link that was clicked. id is the lead id (a WordPress post id) from syteops_leads_list. 404 not_found; 409 module_unavailable when Lead Attribution is not loaded. syteops_dispatch with leads.get returns the events unfiltered by this plugin (SyteOps itself may leave fields out for a connected tool). 409 module_unavailable when Lead Attribution is not loaded.",
+            "description": "Read-only. One lead with its attribution, event timeline and hash-chain status (SyteOps leads.get; SyteOps 1.4.000+). Returns {id, ref, source, campaign, status, event_count, first_seen, rt_contact_id, attribution{}, events[], chain{ok, count, broken_at, reason}, event_details_included, event_details_missing (only when include_event_details is true and an event row exists)}: no name, email or phone field. From SyteOps 1.7.093 it also has status_reason (absent on older SyteOps): spam on an Unqualified lead marked spam (a reason on Unqualified, never a sixth status), else empty. By default each event leaves out payload, visitor_id and ip_hash, because SyteOps returns them unfiltered: payload holds client-supplied page-goal text (phone, label, href, selector, form_id) and a call event's ids; visitor_id is a browser id kept in a one-year cookie; ip_hash is a per-site hash of the visitor's IP address. All three are pseudonymous, and a web goal's payload text is not validated, so it can hold personal data. Send include_event_details:true only when you need them for this lead, and do not copy them into logs or tickets. A SyteOps that withholds them from connected tools (an API key, an Application Password or MCP) sends no payload and no ip_hash whatever include_event_details says, and returns every page and referrer address without its query string and fragment (the utm fields and click ids stay in their own fields): event_details_included is then false, or true with event_details_missing naming what no event row carries. The events always keep id, session_id, goal_type, page_url (its query keeps only utm and click-id parameters), referrer, the utm fields and click ids, device, created_at and the chain hashes; attribution utm values are free text from the link that was clicked. id is the lead id (a WordPress post id) from syteops_leads_list. 404 not_found; 409 module_unavailable when Lead Attribution is not loaded. syteops_dispatch with leads.get returns the events unfiltered by this plugin (SyteOps itself may leave fields out for a connected tool). 409 module_unavailable when Lead Attribution is not loaded. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14452,7 +14452,7 @@
         {
             "name": "syteops_leads_list",
             "provider": "syteops",
-            "description": "Read-only. A page of captured leads, newest first (SyteOps leads.list; SyteOps 1.4.000+, and page needs 1.6.764+). Each item is {id, ref, source, campaign, status, event_count, first_seen, rt_contact_id}: no name, email or phone. From SyteOps 1.7.093 an item also has status_reason (absent on older SyteOps): spam on an Unqualified lead marked spam, else empty. Spam is a reason on the Unqualified status, never a sixth status. rt_contact_id is RingTonic's contact id (empty when the lead has none; SyteOps 1.5.080+). Items also carry, absent on older SyteOps: score (a whole number, or null when the lead was never scored, never 0; 1.7.075+), tier (the tier slug, or null when unscored or without a tier; 1.7.075+), tier_manual (true only when the tier was set by hand with leads.set_tier, which a re-score keeps; 1.7.076+), test (true only on a test lead, so false unless include_test; 1.7.078+) and test_marked ({at, by, via} on a lead marked a test later, else null; 1.7.156+). From 1.7.088 the reply has schema 2 and items add deal_value_cents (whole cents, or null when no deal value was set), deal_currency (null exactly when deal_value_cents is) and last_status_change_at (ISO 8601 UTC, or null). Returns {schema, items[], total, page, per_page}. per_page is clamped to 1 to 200 (default 25); page is 1 to 10000 (above is 422 invalid_page). source matches a lead's source exactly. since is a date or datetime compared with the lead's creation time (UTC), inclusive. Test leads are left out of items and total unless include_test is JSON true. 409 module_unavailable when Lead Attribution is not loaded.",
+            "description": "Read-only. A page of captured leads, newest first (SyteOps leads.list; SyteOps 1.4.000+, and page needs 1.6.764+). Each item is {id, ref, source, campaign, status, event_count, first_seen, rt_contact_id}: no name, email or phone. From SyteOps 1.7.093 an item also has status_reason (absent on older SyteOps): spam on an Unqualified lead marked spam, else empty. Spam is a reason on the Unqualified status, never a sixth status. rt_contact_id is RingTonic's contact id (empty when the lead has none; SyteOps 1.5.080+). Items also carry, absent on older SyteOps: score (a whole number, or null when the lead was never scored, never 0; 1.7.075+), tier (the tier slug, or null when unscored or without a tier; 1.7.075+), tier_manual (true only when the tier was set by hand with leads.set_tier, which a re-score keeps; 1.7.076+), test (true only on a test lead, so false unless include_test; 1.7.078+) and test_marked ({at, by, via} on a lead marked a test later, else null; 1.7.156+). From 1.7.088 the reply has schema 2 and items add deal_value_cents (whole cents, or null when no deal value was set), deal_currency (null exactly when deal_value_cents is) and last_status_change_at (ISO 8601 UTC, or null). Returns {schema, items[], total, page, per_page}. per_page is clamped to 1 to 200 (default 25); page is 1 to 10000 (above is 422 invalid_page). source matches a lead's source exactly. since is a date or datetime compared with the lead's creation time (UTC), inclusive. Test leads are left out of items and total unless include_test is JSON true. 409 module_unavailable when Lead Attribution is not loaded. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14604,7 +14604,7 @@
         {
             "name": "syteops_leads_set_name",
             "provider": "syteops",
-            "description": "Rename a lead in the SyteOps New leads list (status New, not held, not a test lead): SyteOps leads.set_name, SyteOps 1.7.107+, refused on an older or unreadable version or when its manifest entry lacks dry_run or expect_name. SyteOps stores the name as one a person confirmed (a caller-ID or AI name never replaces it), updates RingTonic's contact shortly after when RingTonic is on, and sends contact_updated to the webhooks that already got the lead. PREVIEWS BY DEFAULT: SyteOps checks everything and answers would_save or unchanged, writing and sending nothing. A rename needs dry_run:false AND confirm:true (JSON booleans), only on the operator's go; otherwise it is refused and nothing is sent. A name typed into a repo session passes through the AI provider; when that matters, rename the lead on the SyteOps private page (New leads, Edit name). No read tool here returns a lead's name, so expect_name comes from the operator. Returns {lead, result (would_save, saved or unchanged), dry_run, name}. Errors: 404 not_found; 409 not_in_new_leads, name_changed, busy, contact_details_not_full (pii_mode must be full), module_unavailable; 422 name_required, name_too_long, invalid_name, invalid_params.",
+            "description": "Rename a lead in the SyteOps New leads list (status New, not held, not a test lead): SyteOps leads.set_name, SyteOps 1.7.107+, refused on an older or unreadable version or when its manifest entry lacks dry_run or expect_name. SyteOps stores the name as one a person confirmed (a caller-ID or AI name never replaces it), updates RingTonic's contact shortly after when RingTonic is on, and sends contact_updated to the webhooks that already got the lead. PREVIEWS BY DEFAULT: SyteOps checks everything and answers would_save or unchanged, writing and sending nothing. A rename needs dry_run:false AND confirm:true (JSON booleans), only on the operator's go; otherwise it is refused and nothing is sent. A name typed into a repo session passes through the AI provider; when that matters, rename the lead on the SyteOps private page (New leads, Edit name). No read tool here returns a lead's name, so expect_name comes from the operator. Returns {lead, result (would_save, saved or unchanged), dry_run, name}. Errors: 404 not_found; 409 not_in_new_leads, name_changed, busy, contact_details_not_full (pii_mode must be full), module_unavailable; 422 name_required, name_too_long, invalid_name, invalid_params. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14647,7 +14647,7 @@
         {
             "name": "syteops_leads_set_status",
             "provider": "syteops",
-            "description": "Set one lead's pipeline status: new, contacted, qualified, unqualified or customer (SyteOps leads.set_status; SyteOps 1.4.000+, reason 1.7.093+). Recorded as inbound, so it is not pushed to RingTonic. reason spam marks the lead spam (status unqualified or left out; another status is 422 invalid_reason_status) and reason \"\" removes the mark, leaving it Unqualified; spam is a reason on Unqualified, never a sixth status. Without reason, a move to another status removes a spam mark and unqualified keeps it. not_spam is accepted and changes nothing (with a reason it is 422 reason_conflict). value_cents (whole cents) and currency (ISO 4217, default the site's deal currency) also set the deal value. On an older site asking for spam is refused: site too old for Spam (needs SyteOps 1.7.093). Errors: 404 not_found; 409 test_lead (a test lead cannot be marked spam), busy, state_changed; 422 invalid_status, invalid_reason. Returns {id, status, label, reason, deal_value_cents?, deal_currency?}. 409 module_unavailable when Lead Attribution is not loaded.",
+            "description": "Set one lead's pipeline status: new, contacted, qualified, unqualified or customer (SyteOps leads.set_status; SyteOps 1.4.000+, reason 1.7.093+). Needs confirm:true (a JSON true), sent only on the operator's go: the change is sent to RingTonic when that integration is on; pass expect (the status you last saw; SyteOps 1.8.036+) to avoid overwriting a newer one. reason spam marks the lead spam (status unqualified or left out; another status is 422 invalid_reason_status) and reason \"\" removes the mark, leaving it Unqualified; spam is a reason on Unqualified, never a sixth status. Without reason, a move to another status removes a spam mark and unqualified keeps it. not_spam is accepted and changes nothing (with a reason it is 422 reason_conflict). value_cents (whole cents) and currency (ISO 4217, default the site's deal currency) also set the deal value. On an older site asking for spam is refused: site too old for Spam (needs SyteOps 1.7.093). Errors: 404 not_found; 409 test_lead (a test lead cannot be marked spam), busy, state_changed, stale (expect differs from the stored status); 422 invalid_status, invalid_reason, invalid_expect. Returns {id, status, label, reason, deal_value_cents?, deal_currency?}. 409 module_unavailable when Lead Attribution is not loaded. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14679,6 +14679,10 @@
                         "type": "boolean",
                         "description": "Accepted; changes nothing."
                     },
+                    "expect": {
+                        "type": "string",
+                        "description": "The status you last saw (\"\" for a lead with no status). If the lead holds another one, nothing changes: 409 stale."
+                    },
                     "value_cents": {
                         "type": "integer",
                         "minimum": 0,
@@ -14687,10 +14691,15 @@
                     "currency": {
                         "type": "string",
                         "description": "ISO 4217 code, for example USD (default: the site's deal currency)."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "Required (true): a JSON true, sent only after the operator confirmed the change (\"true\", 1 and false are refused, nothing sent). The status change is sent to RingTonic when that integration is on. Not sent to SyteOps."
                     }
                 },
                 "required": [
-                    "id"
+                    "id",
+                    "confirm"
                 ]
             },
             "destructive": false,
@@ -14704,7 +14713,7 @@
         {
             "name": "syteops_leads_set_tier",
             "provider": "syteops",
-            "description": "Set one lead's tier by hand to one of the site's configured tiers (for example to park a vetted lead as Cold), or give it back to scoring with tier auto (SyteOps leads.set_tier; SyteOps 1.7.076+). A hand-set tier is kept: a re-score still updates the score but never the tier, and sends no tier change to the CRM or automation webhook. An unknown tier is 422 invalid_tier, which lists the valid slugs; 404 not_found. Returns {id, tier, tier_label, tier_manual}; changed is false when the lead already held that tier by hand. 409 module_unavailable when Lead Attribution is not loaded.",
+            "description": "Set one lead's tier by hand to one of the site's configured tiers (for example to park a vetted lead as Cold), or give it back to scoring with tier auto (SyteOps leads.set_tier; SyteOps 1.7.076+). A hand-set tier is kept: a re-score still updates the score but never the tier, and sends no tier change to the CRM or automation webhook. An unknown tier is 422 invalid_tier, which lists the valid slugs; 404 not_found. Returns {id, tier, tier_label, tier_manual}; changed is false when the lead already held that tier by hand. 409 module_unavailable when Lead Attribution is not loaded. SyteOps 1.8.038+: a lead whose linked callbacks are all hidden from the caller (never-rang or Likely Spam, only while call emails are not Off) is left out of lists and exports and answers like a missing one by id (404 not_found; found:false on delete_preview). An API key counts as outside every audience.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14764,11 +14773,11 @@
                 "properties": {
                     "settings": {
                         "type": "object",
-                        "description": "A non-empty object of {setting: value}, all applied or none. Read syteops_leads_settings_get first for the keys, their types and which are writable. Lists and maps are JSON values. Call email keys (SyteOps 1.7.147+: call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_admin, call_email_admin_copy, call_email_default, call_email_lines, call_test_inbox) name people by reference only, a Users slot (u:001) or a shared mailbox (m:<id>), never an address. call_email_lines replaces the whole list of line rows {uuid, name, label, tell, to, lead, direct} and one inexact row refuses it all: send rows exactly as syteops_leads_settings_get returns them, each with tell. call_test_numbers is screen only: use leads.test_callers_set. SyteOps 1.7.225 to 1.7.228 settings, checked here before anything is sent (a wrong JSON type is refused): US phone formatting on chosen form fields (form_phone_format_enabled, a JSON boolean; form_phone_format_fields, rows {form_id, fields}); six per-form rules, each a JSON boolean switch with its rows (form_allow_values_enabled / form_allow_values, form_pass_mark_enabled / form_pass_marks, form_autocomplete_enabled / form_autocomplete_fields, form_check_enabled / form_checks, form_privacy_enabled / form_privacy_lines, form_call_button_enabled / form_call_buttons); form_email_safe_mailto (a JSON boolean); SyteOps 1.7.235 (checked here, nothing sent when refused): form_email_safe_links (a JSON boolean, off by default: form notification tel: and address links are rebuilt from the submitted values) and published_phone_number (the site's one public phone number: a string SyteOps can dial: 10 digits not starting with 0 or 1, 11 digits starting with 1, or + and a country code with 8 to 15 digits not starting with 0 (+ with exactly 10 digits not starting with 1 is refused); at most 40 characters; \"\" clears it; no confirm; a refusal never repeats the number); SyteOps 1.7.237 (checked here, nothing sent when refused): three more JSON booleans, all off by default, no confirm, kept by an import: form_email_tidy_empty_message (drops the empty Message row from a form notification), form_call_buttons_use_published_number (a form_call_buttons row with no number takes published_phone_number) and form_markup_parity (the privacy line and call button markup of the hotelloans form layout). A form_call_buttons row is {form_id, number, dial, text}: number may be left out (3 to 30 characters of digits and + ( ) . - and spaces, at least 3 digits, when sent; null and \"\" are refused); dial needs a number (3 to 20 digits, a leading + allowed); text holds {number} once (at most 80 characters, no < or >); one row per form, at most 50 rows; a refusal never repeats a value. An older SyteOps answers unknown_setting for the three switches, and refuses the whole write for a row with no number (that needs SyteOps 1.7.237+). GA4-named events (ga4_events_enabled, a JSON boolean; ga4_event_form_start, ga4_event_form_submit, ga4_event_phone_tap, GA4 event names as text, \"\" clears one; ga4_events_transport gtag or datalayer; ga4_events_yield_to, a list of element ids). SyteOps asks confirm:true (409 confirmation_required) to turn on the phone format, the allow list, the checks or the GA4 events, to add a field or rule to them while on, and to move GA4 to datalayer while no consent signal is wired. None of them decides who receives an email. The consent fallback of 1.7.228 is not a setting. On a SyteOps that has it, call_email_lines_autobind (a JSON boolean, checked here; default off) gives each unbound call email line row the campaign id seen for its name, at the call that shows the id; it needs confirm:true for either value. Six internal_* keys are write-only: internal_param, internal_cookie, internal_cookie_value, internal_header, internal_header_value and internal_drop_cookie_name. A read shows each as \"\" (empty) or \"[set]\" (saved). \"[set]\" means unchanged (a sent \"[set]\" is taken out before the call). Send a new value to change one, or \"\" clears it. A value that is not a string is refused here, nothing sent. internal_drop_cookie_value is a secret SyteOps refuses (secret_setting); set it in the SyteOps Leads screen or with `wp syteops leads setting set internal_drop_cookie_value -`. The switches internal_skip_marked, internal_signal_cookie and internal_cookie_drops_form_lead are ordinary settings. internal_user_agents is printed in the consent config of every public page, so a private test-runner marker belongs in the drop cookie (masked), not in the user-agent list. Blank call words after N days (SyteOps 1.7.232; OFF on every site): retention_blank_words_enabled, a JSON boolean, and retention_blank_words_days, a JSON whole number (0 none, or 30 to 3650), checked here. Turning it on, or any number above 0, needs confirm:true (SyteOps asks its own too): once on, it blanks old call words for good. See syteops_leads_retention_preview."
+                        "description": "A non-empty object of {setting: value}, all applied or none. Read syteops_leads_settings_get first for the keys, their types and which are writable. Lists and maps are JSON values. Call email keys (SyteOps 1.7.147+: call_email_mode, call_email_voicemail, call_email_missed, call_email_answered, call_email_admin, call_email_admin_copy, call_email_default, call_email_lines, call_test_inbox) name people by reference only, a Users slot (u:001) or a shared mailbox (m:<id>), never an address. call_email_lines replaces the whole list of line rows {uuid, name, label, tell, to, lead, direct} and one inexact row refuses it all: send rows exactly as syteops_leads_settings_get returns them, each with tell. call_test_numbers is screen only: use leads.test_callers_set. SyteOps 1.7.225 to 1.7.228 settings, checked here before anything is sent (a wrong JSON type is refused): US phone formatting on chosen form fields (form_phone_format_enabled, a JSON boolean; form_phone_format_fields, rows {form_id, fields}); six per-form rules, each a JSON boolean switch with its rows (form_allow_values_enabled / form_allow_values, form_pass_mark_enabled / form_pass_marks, form_autocomplete_enabled / form_autocomplete_fields, form_check_enabled / form_checks, form_privacy_enabled / form_privacy_lines, form_call_button_enabled / form_call_buttons); form_email_safe_mailto (a JSON boolean); SyteOps 1.7.235 (checked here, nothing sent when refused): form_email_safe_links (a JSON boolean, off by default: form notification tel: and address links are rebuilt from the submitted values) and published_phone_number (the site's one public phone number: a string SyteOps can dial: 10 digits not starting with 0 or 1, 11 digits starting with 1, or + and a country code with 8 to 15 digits not starting with 0 (+ with exactly 10 digits not starting with 1 is refused); at most 40 characters; \"\" clears it; no confirm; a refusal never repeats the number); SyteOps 1.7.237 (checked here, nothing sent when refused): three more JSON booleans, all off by default, no confirm, kept by an import: form_email_tidy_empty_message (drops the empty Message row from a form notification), form_call_buttons_use_published_number (a form_call_buttons row with no number takes published_phone_number) and form_markup_parity (the privacy line and call button markup of the hotelloans form layout). SyteOps 1.7.243 (checked here): callbacks_qualify_control, a JSON boolean, on by default (whether a Callbacks row and its lead panel may set the lead's status); no confirm. A form_call_buttons row is {form_id, number, dial, text}: number may be left out (3 to 30 characters of digits and + ( ) . - and spaces, at least 3 digits, when sent; null and \"\" are refused); dial needs a number (3 to 20 digits, a leading + allowed); text holds {number} once (at most 80 characters, no < or >); one row per form, at most 50 rows; a refusal never repeats a value. An older SyteOps answers unknown_setting for the three switches, and refuses the whole write for a row with no number (that needs SyteOps 1.7.237+). GA4-named events (ga4_events_enabled, a JSON boolean; ga4_event_form_start, ga4_event_form_submit, ga4_event_phone_tap, GA4 event names as text, \"\" clears one; ga4_events_transport gtag or datalayer; ga4_events_yield_to, a list of element ids). SyteOps asks confirm:true (409 confirmation_required) to turn on the phone format, the allow list, the checks or the GA4 events, to add a field or rule to them while on, and to move GA4 to datalayer while no consent signal is wired. None of them decides who receives an email. The consent fallback of 1.7.228 is not a setting. On a SyteOps that has it, call_email_lines_autobind (a JSON boolean, checked here; default off) gives each unbound call email line row the campaign id seen for its name, at the call that shows the id; it needs confirm:true for either value. Six internal_* keys are write-only: internal_param, internal_cookie, internal_cookie_value, internal_header, internal_header_value and internal_drop_cookie_name. A read shows each as \"\" (empty) or \"[set]\" (saved). \"[set]\" means unchanged (a sent \"[set]\" is taken out before the call). Send a new value to change one, or \"\" clears it. A value that is not a string is refused here, nothing sent. internal_drop_cookie_value is a secret SyteOps refuses (secret_setting); set it in the SyteOps Leads screen or with `wp syteops leads setting set internal_drop_cookie_value -`. The switches internal_skip_marked, internal_signal_cookie and internal_cookie_drops_form_lead are ordinary settings. internal_user_agents is printed in the consent config of every public page, so a private test-runner marker belongs in the drop cookie (masked), not in the user-agent list. Blank call words after N days (SyteOps 1.7.232; OFF on every site): retention_blank_words_enabled, a JSON boolean, and retention_blank_words_days, a JSON whole number (0 none, or 30 to 3650), checked here. Turning it on, or any number above 0, needs confirm:true (SyteOps asks its own too): once on, it blanks old call words for good. See syteops_leads_retention_preview. SyteOps 1.8.013 (checked here, nothing sent when refused): qualification_crm_send (a JSON boolean, on by default: while scoring is on, each scored lead's score, tier and answers go to the CRM and automation webhooks that are set; off, a scored lead and its later edits are not sent) and hot_warm_crm_send (a JSON boolean, off by default: while the Hot and Warm rule is on and scoring is off, each labeled lead, with its tier and no score, goes there). Turning either on needs confirm:true; confirm for them is taken only as a JSON boolean. hot_warm_more_rules (default [], no confirm) is a JSON list, the whole list of Hot and Warm rules for more forms: at most 9 entries {rule: {form_id, answered_fields, unanswered_values, text_field, patterns, ignore_case, max_chars, deal_field, tag_field, tag}, subject: {feeds, never_feeds, anchor}}; [] clears; SyteOps refuses two rules for one form, the first rule's form included. SyteOps 1.8.014 and 1.8.015 (JSON booleans, off by default, checked here): repeat_caller_links (the switch repeat_caller: Repeat Caller badge and Same person panel; no confirm) and ringtonic_call_status_inbound (a newer Qualified or Not qualified set on a call in RingTonic moves its lead; turning it on needs confirm:true, taken only as a JSON boolean). SyteOps 1.8.016: form_call_button_style (a JSON boolean, off by default, no confirm: a centered outline look for the form call button in the brand colors; the switch of the same name)."
                     },
                     "confirm": {
                         "type": "boolean",
-                        "description": "A JSON true, on the operator's go, whenever settings carries a key that decides who receives: recipient_emails, email_reply_to, call_email_admin, call_email_default, call_email_lines, call_email_lines_autobind (either value), call_test_inbox, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, a copy switch (call_email_admin_copy, callbacks_reminder_copy_enabled), or a held form entries setting (form_hold_inbox, form_hold_enabled, form_hold_forms, SyteOps 1.7.172+; form_hold_bar, 1.7.205+: the mail of a held submission goes only to that inbox), or call_email_unlisted (SyteOps 1.7.200+: admin sends an unlisted line's team mail to the call admin alone; either value), or form_email_reply_to (SyteOps 1.7.223+: replies to a form's team emails go to the address in the field mapped as contact_email; either value) or form_test_route_all_mail (SyteOps 1.7.223+: every email of a signed test submission of a recognized form, Fluent Forms, Contact Form 7, WPForms, Gravity Forms or one the site's code names, goes to the test inbox alone; either value) (refused here otherwise, even unchanged, and nothing is sent). Also a JSON true for retention_blank_words_enabled true or retention_blank_words_days above 0 (SyteOps 1.7.232+: once on it blanks old call words for good); switching it off or days 0 needs none. Otherwise true only when this call changes a key that syteops_leads_settings_get marks confirm (check keys{k}.confirm first): pii_mode, ringtonic_store_call_summary or a data-egress key (crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to; SyteOps 1.6.786+ also callbacks_summary_slots, callbacks_reminders_enabled, callbacks_reminder_slots, callbacks_weekly_slots; SyteOps 1.6.804+ also the off-site switches automation_webhook_enabled, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push; SyteOps 1.6.967+ also the AI deal summary switch callbacks_deal_summary_enabled; SyteOps 1.7.147+ also the call_email_* keys and call_test_inbox) and the operator approved it; false otherwise."
+                        "description": "A JSON true, on the operator's go, whenever settings carries a key that decides who receives: recipient_emails, email_reply_to, call_email_admin, call_email_default, call_email_lines, call_email_lines_autobind (either value), call_test_inbox, callbacks_summary_slots, callbacks_reminder_slots, callbacks_weekly_slots, a copy switch (call_email_admin_copy, callbacks_reminder_copy_enabled), or a held form entries setting (form_hold_inbox, form_hold_enabled, form_hold_forms, SyteOps 1.7.172+; form_hold_bar, 1.7.205+: the mail of a held submission goes only to that inbox), or call_email_unlisted (SyteOps 1.7.200+: exactly default, admin or ignore, checked here: admin sends an unlisted line's team mail to the call admin alone, ignore (1.7.242+): no lead and no call email for a call on a campaign with no line row (SyteOps refuses it unless call emails are Live and a line row exists); every value), or form_email_reply_to (SyteOps 1.7.223+: replies to a form's team emails go to the address in the field mapped as contact_email; either value) or form_test_route_all_mail (SyteOps 1.7.223+: every email of a signed test submission of a recognized form, Fluent Forms, Contact Form 7, WPForms, Gravity Forms or one the site's code names, goes to the test inbox alone; either value) (refused here otherwise, even unchanged, and nothing is sent). Also a JSON true for retention_blank_words_enabled true or retention_blank_words_days above 0 (SyteOps 1.7.232+: once on it blanks old call words for good); switching it off or days 0 needs none. Otherwise true only when this call changes a key that syteops_leads_settings_get marks confirm (check keys{k}.confirm first): pii_mode, ringtonic_store_call_summary or a data-egress key (crm_webhook_url, automation_webhook_url, recipient_emails, email_reply_to; SyteOps 1.6.786+ also callbacks_summary_slots, callbacks_reminders_enabled, callbacks_reminder_slots, callbacks_weekly_slots; SyteOps 1.6.804+ also the off-site switches automation_webhook_enabled, crm_webhook_enabled, email_instant_enabled, email_periodic_enabled, ringtonic_contact_forms, ringtonic_contact_field_names, ringtonic_contact_internal=push; SyteOps 1.6.967+ also the AI deal summary switch callbacks_deal_summary_enabled; SyteOps 1.7.147+ also the call_email_* keys and call_test_inbox; SyteOps 1.8.013+ also turning on qualification_crm_send or hot_warm_crm_send; 1.8.015+ also turning on ringtonic_call_status_inbound) and the operator approved it; false otherwise."
                     }
                 },
                 "required": [
@@ -15634,6 +15643,189 @@
             ]
         },
         {
+            "name": "syteops_review_bundles_delete",
+            "provider": "syteops",
+            "description": "DESTRUCTIVE: deletes one Page Bundle (SyteOps review.bundles_delete). This cannot be undone: its review link stops working and its reviewers lose what the bundle put on their My Portal (the posts stay). Preview with syteops_review_bundles_preview (do delete). No email is sent. Needs confirm:true. Returns {bundle_id, losses[]}; an unknown id is 404 bundle_not_found; 409 busy means try again. Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "bundle_id": {
+                        "type": "string",
+                        "description": "Bundle id (cpack_...) from syteops_review_bundles_list."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "Required (true): JSON true, on the operator's go: the bundle is deleted."
+                    }
+                },
+                "required": [
+                    "bundle_id",
+                    "confirm"
+                ]
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "always": false,
+            "profiles": [
+                "full",
+                "syteops"
+            ]
+        },
+        {
+            "name": "syteops_review_bundles_get",
+            "provider": "syteops",
+            "description": "Read-only. One Page Bundle (SyteOps review.bundles_get), as {bundle} shaped as in syteops_review_bundles_list. An unknown id is 404 bundle_not_found. Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "bundle_id": {
+                        "type": "string",
+                        "description": "Bundle id (cpack_...) from syteops_review_bundles_list."
+                    }
+                },
+                "required": [
+                    "bundle_id"
+                ]
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "always": false,
+            "profiles": [
+                "full",
+                "syteops"
+            ]
+        },
+        {
+            "name": "syteops_review_bundles_list",
+            "provider": "syteops",
+            "description": "Read-only. Every Review Portal Page Bundle (SyteOps review.bundles_list). Returns {bundles[], total, max_items}; a bundle is {bundle_id, title, note, items[] in order ({post_id, title, post_type, post_status}), reviewers[] ({user_id, display_name, roles[]}), created, last_sent}; last_sent null means no send is recorded (sends made before SyteOps had these operations are not recorded). Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "always": false,
+            "profiles": [
+                "full",
+                "syteops"
+            ]
+        },
+        {
+            "name": "syteops_review_bundles_preview",
+            "provider": "syteops",
+            "description": "Read-only. What an update or delete of one Page Bundle would take off people's My Portal (SyteOps review.bundles_preview). do is update (send the fields you intend to set, as for the update) or delete. Returns {bundle_id, do, losses[]}; a loss is {user_id, display_name, posts[] ({post_id, title, post_status, still_has_access})}: posts this bundle stops putting on that person's My Portal; still_has_access true means they keep it through their own review or watcher access. Show the losses to the operator before writing. Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "bundle_id": {
+                        "type": "string",
+                        "description": "Bundle id (cpack_...) from syteops_review_bundles_list."
+                    },
+                    "do": {
+                        "type": "string",
+                        "enum": [
+                            "update",
+                            "delete"
+                        ],
+                        "description": "The write to preview: update or delete."
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "As in syteops_review_bundles_update."
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "As in syteops_review_bundles_update."
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "description": "The whole ordered list of post ids in the bundle (1 to 20; to empty a bundle, delete it)."
+                    },
+                    "reviewers": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "description": "The whole list of reviewer WordPress user ids."
+                    }
+                },
+                "required": [
+                    "bundle_id",
+                    "do"
+                ]
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "always": false,
+            "profiles": [
+                "full",
+                "syteops"
+            ]
+        },
+        {
+            "name": "syteops_review_bundles_update",
+            "provider": "syteops",
+            "description": "DESTRUCTIVE: changes one Page Bundle (SyteOps review.bundles_update): title, note, items and reviewers; a field left out is unchanged and note \"\" clears it. items is the WHOLE ordered post-id list (add, remove and reorder by sending the list you want; 1 to 20) and reviewers is the WHOLE user-id list, so read the bundle first. A person listed in reviewers gets the pages on My Portal and may comment on them; people can also lose pages: preview with syteops_review_bundles_preview. No email is sent, and there is no send operation. Needs confirm:true. Returns {bundle, losses[]}. Errors: 404 bundle_not_found; 422 nothing_to_change, invalid_title, invalid_items, too_many_items or user_not_selectable; 409 busy (try again); 500 write_failed. Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "bundle_id": {
+                        "type": "string",
+                        "description": "Bundle id (cpack_...) from syteops_review_bundles_list."
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "New bundle name."
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "New bundle note; \"\" clears it."
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "description": "The whole ordered list of post ids in the bundle (1 to 20; to empty a bundle, delete it)."
+                    },
+                    "reviewers": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "description": "The whole list of reviewer WordPress user ids."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "Required (true): JSON true, on the operator's go: it changes what reviewers see on My Portal."
+                    }
+                },
+                "required": [
+                    "bundle_id",
+                    "confirm"
+                ]
+            },
+            "destructive": false,
+            "capability": "manage_options",
+            "always": false,
+            "profiles": [
+                "full",
+                "syteops"
+            ]
+        },
+        {
             "name": "syteops_review_comment_add",
             "provider": "syteops",
             "description": "Add a review note as one person through the Review Portal's own writer (SyteOps review.comments_add; SyteOps 1.6.758+). Send exactly one target: parent_id (a reply to a top-level note; notify and resolve apply), attachment_id or image_url (a note on a picture), or element (a note pinned to a page element; element alone may add view_notes {px: text}, up to 7, held until the author walks to that width, 1.6.886+). None is 422 target_required, more than one is 422 ambiguous_target; for an article-level note use syteops_review_request_changes. The note is marked as added via API. Through MCP omit as_user_id to act as yourself (the SyteOps Admin); pass it only to act on behalf of that user (SyteOps's own REST API key must send it; MCP need not). That person must be able to comment (403 forbidden); resolve needs edit rights. Returns {post_id, as_user_id, kind, entry}; a reply adds {resolve, notified, notify}; view_notes_queued appears only when view_notes was sent. Returns 409 module_unavailable when the Review Portal is not loaded.",
@@ -15947,7 +16139,7 @@
         {
             "name": "syteops_review_reviewer_add",
             "provider": "syteops",
-            "description": "Add a reviewer to one post (SyteOps review.reviewers_add; SyteOps 1.6.758+). This grants that person edit rights on the post through the Review Portal, and publish rights too unless who_can_publish is author_approver (then only the author or an administrator can publish), and emails them; the review link gets a fresh expiry. user_id must be a SyteOps user linked to a WordPress account (422 user_not_selectable; 404 user_not_found). A post never sent for review is 409 not_review_managed. A watcher added as a reviewer stops being a watcher. Someone already listed is ok with changed:false and is not emailed again. Returns {post_id, user_id, emailed, notify: {outcome: sent|queued|failed|off|none, partial} (an object from SyteOps 1.6.804+, a bare string before), reviewers[], watchers[]}. Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "description": "Add a reviewer to one post (SyteOps review.reviewers_add; SyteOps 1.6.758+). This grants that person edit rights on the post through the Review Portal, and publish rights too unless who_can_publish is author_approver (then only the author or an administrator can publish), and emails them; the review link gets a fresh expiry. user_id must be a SyteOps user linked to a WordPress account (422 user_not_selectable; 404 user_not_found). A post never sent for review is 409 not_review_managed. A watcher added as a reviewer stops being a watcher. Someone already listed is ok with changed:false and is not emailed again. Returns {post_id, user_id, emailed, notify: {outcome: sent|queued|failed|off|none, partial} (an object from SyteOps 1.6.804+, a bare string before), reviewers[], watchers[]}. Needs confirm:true as a JSON true (0.57.6): it adds a recipient of Review Portal emails. Returns 409 module_unavailable when the Review Portal is not loaded.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -15958,6 +16150,10 @@
                     "user_id": {
                         "type": "integer",
                         "description": "User ID of a SyteOps user linked to a WordPress account."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "A JSON true, sent only after the operator confirmed it, when the call adds or names who receives Review Portal emails (\"true\", 1 and false are refused, nothing sent). Not sent to SyteOps."
                     }
                 },
                 "required": [
@@ -16029,7 +16225,7 @@
         {
             "name": "syteops_review_watcher_add",
             "provider": "syteops",
-            "description": "Add a watcher to one post (SyteOps review.watchers_add; SyteOps 1.6.758+): they may open it, comment and get its routine review emails, but cannot edit or publish. user_id must be a SyteOps user linked to a WordPress account (422 user_not_selectable). A post never sent for review is 409 not_review_managed; a reviewer of the post is 409 already_reviewer. Someone already watching is ok with changed:false. No email is sent. Returns {post_id, user_id, reviewers[], watchers[]}. Returns 409 module_unavailable when the Review Portal is not loaded.",
+            "description": "Add a watcher to one post (SyteOps review.watchers_add; SyteOps 1.6.758+): they may open it, comment and get its routine review emails, but cannot edit or publish. user_id must be a SyteOps user linked to a WordPress account (422 user_not_selectable). A post never sent for review is 409 not_review_managed; a reviewer of the post is 409 already_reviewer. Someone already watching is ok with changed:false. No email is sent now. Returns {post_id, user_id, reviewers[], watchers[]}. Needs confirm:true as a JSON true (0.57.6): it adds a recipient of Review Portal emails. Returns 409 module_unavailable when the Review Portal is not loaded.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -16040,6 +16236,10 @@
                     "user_id": {
                         "type": "integer",
                         "description": "User ID of a SyteOps user linked to a WordPress account."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "A JSON true, sent only after the operator confirmed it, when the call adds or names who receives Review Portal emails (\"true\", 1 and false are refused, nothing sent). Not sent to SyteOps."
                     }
                 },
                 "required": [
@@ -16374,7 +16574,7 @@
         {
             "name": "syteops_source_create",
             "provider": "syteops",
-            "description": "Create a content source (SyteOps content_sources.create); SyteOps generates its id and slug. Unless you pass a secret or auth_mode:'none', it generates a webhook secret (secret_source 'generated'). A new webhook secret is withheld here (data.secret reads \"[redacted by SyteWide MCP]\" and data.secret_withheld says why): the operator gets one with Rotate secret on the source in the SyteOps admin (Admin > Content Pipelines > Content Sources), shown once there. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. The slug comes from name and cannot be changed later. A supplied secret or forward_secret is write-only.",
+            "description": "Create a content source (SyteOps content_sources.create); SyteOps generates its id and slug. Unless auth_mode is 'none', it generates a webhook secret (secret_source 'generated'); a non-empty secret of your own is refused here, nothing sent (0.57.6). A new webhook secret is withheld here (data.secret reads \"[redacted by SyteWide MCP]\" and data.secret_withheld says why): the operator gets one with Rotate secret on the source in the SyteOps admin (Admin > Content Pipelines > Content Sources), shown once there. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. The slug comes from name and cannot be changed later. A supplied forward_secret is write-only.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -16388,7 +16588,7 @@
                     },
                     "secret": {
                         "type": "string",
-                        "description": "Write-only verification secret, e.g. a provider-owned key. Never echoed back."
+                        "description": "Inbound verification secret. Only an empty string (keeps the stored one) is sent: a non-empty value is refused here, nothing sent (0.57.6); rotate it in the SyteOps admin (Admin > Content Pipelines > Content Sources)."
                     },
                     "default_author_id": {
                         "type": "integer",
@@ -16760,7 +16960,7 @@
         {
             "name": "syteops_source_update",
             "provider": "syteops",
-            "description": "Update editable fields on a content source (SyteOps content_sources.update); only the fields you send change. The slug, new_cpt and the internal idempotency key are not editable. A non-empty secret or forward_secret overwrites the stored one (write-only, never returned); an empty value leaves it unchanged. Returns the source without secrets. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.",
+            "description": "Update editable fields on a content source (SyteOps content_sources.update); only the fields you send change. The slug, new_cpt and the internal idempotency key are not editable. A non-empty secret is refused, nothing sent (0.57.6): rotate it in the SyteOps admin (Admin > Content Pipelines > Content Sources). A non-empty forward_secret overwrites the stored one (write-only, never returned); an empty value leaves either unchanged. default_reviewers or default_ccs (they receive the review emails of every post the source makes) need confirm:true as a JSON true, even unchanged. Returns the source without secrets. Credentials are masked: inside forward_url, in static fm_variables values (by the variable's key or a token inside the value) and in the stored sample. Sending a masked value back in a write is refused. 409 busy (SyteOps 1.6.804+; was 500 write_failed): another pipelines change is in progress, so retry.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -16804,7 +17004,7 @@
                     },
                     "secret": {
                         "type": "string",
-                        "description": "Write-only verification secret, e.g. a provider-owned key. Never echoed back."
+                        "description": "Inbound verification secret. Only an empty string (keeps the stored one) is sent: a non-empty value is refused here, nothing sent (0.57.6); rotate it in the SyteOps admin (Admin > Content Pipelines > Content Sources)."
                     },
                     "enabled": {
                         "type": "boolean",
@@ -16893,6 +17093,10 @@
                     "image_modify": {
                         "type": "object",
                         "description": "Portal image-modify mapping (tokens only)."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "A JSON true, sent only after the operator confirmed it, when the call adds or names who receives Review Portal emails (\"true\", 1 and false are refused, nothing sent). Not sent to SyteOps."
                     }
                 },
                 "required": [
@@ -16910,7 +17114,7 @@
         {
             "name": "syteops_switches_list",
             "provider": "syteops",
-            "description": "Read-only. The feature on/off switches (SyteOps switches.list, 1.7.231+; only on a SyteOps that has it). Review Portal: nine review_* ids (new draft, draft updated, published or scheduled, source held, auto-defer limit and reviewer notes, publishing reminder, scheduling, soft lock). Social Publishing: social_publish. Documents: documents, documents_notifications. Site Code: site_code_header, _body, _posts_top, _posts_bottom. Also rest_restriction, auth_hardening, debug_log_guard, rest_logging. Optional switch: one id. Each row: {id, area, label, state (on, off or unknown: a state that could not be read is unknown, never off), enabled (the EFFECTIVE state: a Review Portal flag nobody saved reads on; null when unknown), stored (true, false, or null when nothing is stored), default, confirm (on, off, both or none: the direction SyteOps itself asks to confirm), off_refused_over_connected_tools (this plugin's rule: true for rest_restriction, auth_hardening, debug_log_guard: OFF refused over MCP, use the SyteOps dashboard), off_over_connected_tools (SyteOps' own flag as sent, opposite sense: true = OFF allowed over a connected tool; absent unless a boolean), effect, note (for example kept on by a filter)}. Never returns saved Site Code text. Only these fields pass.",
+            "description": "Read-only. The feature on/off switches (SyteOps switches.list, 1.7.231+; only on a SyteOps that has it). Review Portal: nine review_* ids (draft, update, publish, held, defer and note mail, reminder, scheduling, soft lock). Social Publishing: social_publish. Documents: documents, documents_notifications. visitor_check_email (emails the site admin). Site Code: site_code_header, _body, _posts_top, _posts_bottom. Also sendy_signup and sendy_signup_email_check (the newsletter sign-up and its Reoon email check), sendy_signup_verified_field (marks checked sign-ups verified in Sendy), newsletters (drafts in the mailing service and test emails to own people; never to a list), callbacks_call_total (Callbacks: \"Called N times in total\"), ringtonic_call_status_sync (RingTonic call status in step with the lead), ringtonic_call_status_inbound (a call's status in RingTonic may move its lead), repeat_caller (Repeat Caller badge and Same person), form_call_button_style (form call button look), qualification_crm_send and hot_warm_crm_send (whether a scored lead, or a Hot and Warm labeled lead, is sent to the CRM and automation webhooks), rest_restriction, auth_hardening, debug_log_guard, rest_logging. Optional switch: one id. Each row: {id, area, label, state (on, off or unknown: a state that could not be read is unknown, never off), enabled (the EFFECTIVE state: a Review Portal flag nobody saved reads on; null when unknown), stored (true, false, or null when nothing is stored), default, confirm (on, off, both or none: the direction SyteOps itself asks to confirm), off_refused_over_connected_tools (this plugin's rule: true for rest_restriction, auth_hardening, debug_log_guard: OFF refused over MCP, use the SyteOps dashboard), off_over_connected_tools (SyteOps' own flag as sent, opposite sense: true = OFF allowed over a connected tool; absent unless a boolean), effect, note (for example kept on by a filter)}. Never returns saved Site Code text.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -16929,16 +17133,28 @@
                             "social_publish",
                             "documents",
                             "documents_notifications",
+                            "visitor_check_email",
                             "site_code_header",
                             "site_code_body",
                             "site_code_posts_top",
                             "site_code_posts_bottom",
+                            "sendy_signup",
+                            "sendy_signup_email_check",
+                            "sendy_signup_verified_field",
+                            "newsletters",
+                            "callbacks_call_total",
+                            "ringtonic_call_status_sync",
+                            "ringtonic_call_status_inbound",
+                            "qualification_crm_send",
+                            "hot_warm_crm_send",
+                            "form_call_button_style",
+                            "repeat_caller",
                             "rest_restriction",
                             "auth_hardening",
                             "debug_log_guard",
                             "rest_logging"
                         ],
-                        "description": "One switch id, spelled exactly. Omit for all 20."
+                        "description": "One switch id, spelled exactly. Omit for all 32."
                     }
                 }
             },
@@ -16953,7 +17169,7 @@
         {
             "name": "syteops_switches_set",
             "provider": "syteops",
-            "description": "Switch one feature on or off (SyteOps switches.set, 1.7.231+; only where SyteOps has it). Review Portal: review_notify_on_receive, _update, _publish, _held, _defer, _image_feedback, review_reminder, review_allow_scheduling, review_soft_lock. social_publish. documents, documents_notifications. site_code_header, site_code_body, site_code_posts_top, site_code_posts_bottom (never reads or writes the code text). rest_restriction (on can break outside REST callers that do not sign in, such as FlowMattic's own MCP server; either way it clears Block All), auth_hardening, debug_log_guard, rest_logging (on also stores this tool's later calls: user, IP, sanitized body, 30 days). OFF is refused (dashboard_only) for rest_restriction, auth_hardening and debug_log_guard: the owner does that in the SyteOps dashboard; ON is allowed. enabled must be a JSON true or false. confirm:true (a JSON true) on every call, only after the operator approved; no dry run: read syteops_switches_list first. A state already stored (else the default) writes nothing, even when the effective state differs (changed false): read note. After a site_code_* or social_publish change run syteops_cache_purge. Returns {switch: the row read back}. 409 module_unavailable, 422 unknown_switch or invalid_enabled, 500 write_failed.",
+            "description": "Switch one feature on or off (SyteOps switches.set, 1.7.231+). The ids are the closed list in the switch parameter; read syteops_switches_list first: it gives each one's state and effect text, which says what changes. Some send data or mail off the site (review mail switches, social_publish, sendy_signup, sendy_signup_email_check, sendy_signup_verified_field, ringtonic_call_status_sync, qualification_crm_send, hot_warm_crm_send, newsletters: drafts and test emails, never to a list; visitor_check_email: mail to the site admin). ringtonic_call_status_inbound lets RingTonic change lead statuses. sendy_signup_email_check: turning it on sends each sign-up's email address to Reoon, a third-party verifier; only after the privacy policy names the service, a data processing agreement with Reoon exists, and the owner says yes for this site. Security: rest_restriction (on can break callers that do not sign in, such as FlowMattic's MCP server; either way clears Block All), auth_hardening, debug_log_guard, rest_logging (on also stores this tool's later calls: user, IP, sanitized body, 30 days). OFF is refused (dashboard_only) for rest_restriction, auth_hardening and debug_log_guard: use the SyteOps dashboard; ON is allowed. confirm:true (a JSON true) on every call, after the operator approved; no dry run. A state already stored (else the default) writes nothing, even when the effective state differs (changed false): read note. site_code_* never reads or writes the code text. After a site_code_*, social_publish or form_call_button_style change run syteops_cache_purge. Returns {switch: the row}.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -16972,10 +17188,22 @@
                             "social_publish",
                             "documents",
                             "documents_notifications",
+                            "visitor_check_email",
                             "site_code_header",
                             "site_code_body",
                             "site_code_posts_top",
                             "site_code_posts_bottom",
+                            "sendy_signup",
+                            "sendy_signup_email_check",
+                            "sendy_signup_verified_field",
+                            "newsletters",
+                            "callbacks_call_total",
+                            "ringtonic_call_status_sync",
+                            "ringtonic_call_status_inbound",
+                            "qualification_crm_send",
+                            "hot_warm_crm_send",
+                            "form_call_button_style",
+                            "repeat_caller",
                             "rest_restriction",
                             "auth_hardening",
                             "debug_log_guard",
@@ -16989,7 +17217,7 @@
                     },
                     "confirm": {
                         "type": "boolean",
-                        "description": "Required (true): this changes the live site (mail, outbound posts, front-end code, a security control). Send it only after the operator approved this change."
+                        "description": "Required (true): this changes the live site (mail, outbound posts, front-end code, a security control; for sendy_signup_email_check on, each sign-up's email address goes to Reoon). Send it only after the operator approved this change."
                     }
                 },
                 "required": [
@@ -17547,7 +17775,7 @@
         {
             "name": "update_plugin",
             "provider": "wp-plugins",
-            "description": "Update an installed plugin to its latest version via the WordPress upgrader (there is no core REST route for plugin updates). Pass the plugin file path including .php, e.g. akismet/akismet.php.",
+            "description": "Update an installed plugin to its latest version via the WordPress upgrader (there is no core REST route for plugin updates). Pass the plugin file path including .php, e.g. akismet/akismet.php. The reply is only plugin, status (updated, up_to_date, failed, not_found), updated, old_version, new_version and, on a failure, a fixed error code: never the upgrader messages, a package URL or a download link.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -17730,7 +17958,7 @@
         {
             "name": "wc_analytics_request",
             "provider": "woocommerce",
-            "description": "Call any WooCommerce Analytics REST route (scoped to /wc-analytics). GET runs immediately; POST/PUT/PATCH/DELETE require \"confirm\": true. \"dry_run\": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_analytics_list_routes to discover available paths.",
+            "description": "Call any WooCommerce Analytics REST route (scoped to /wc-analytics). GET runs immediately; POST/PUT/PATCH/DELETE require \"confirm\": true. \"dry_run\": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_analytics_list_routes to discover available paths. A write of an email recipient setting (an email's recipient, cc or bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address or woocommerce_email_reply_to_enabled), batch routes included, needs confirm as a JSON true.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -17919,7 +18147,7 @@
         {
             "name": "wc_request",
             "provider": "woocommerce",
-            "description": "Call any WooCommerce REST route (scoped to /wc/v3). GET runs immediately; POST/PUT/PATCH/DELETE require \"confirm\": true. \"dry_run\": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_list_routes to discover available paths. It never changes a customer's email (a customer is a WordPress user), dry run included: use update_user with confirm: true.",
+            "description": "Call any WooCommerce REST route (scoped to /wc/v3). GET runs immediately; POST/PUT/PATCH/DELETE require \"confirm\": true. \"dry_run\": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_list_routes to discover available paths. It never changes a customer's email (a customer is a WordPress user), dry run included: use update_user with confirm: true. A write of an email recipient setting (an email's recipient, cc or bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address or woocommerce_email_reply_to_enabled), batch routes included, needs confirm as a JSON true.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -18057,7 +18285,7 @@
         {
             "name": "wc_update_setting",
             "provider": "woocommerce",
-            "description": "Set one WooCommerce setting. Options are addressed by group AND option id (e.g. group \"general\", option_id \"woocommerce_currency\") — read the group first with wc_get_settings_group to get the exact id and the value shape it expects. Changes take effect on the live storefront immediately.",
+            "description": "Set one WooCommerce setting. Options are addressed by group AND option id (e.g. group \"general\", option_id \"woocommerce_currency\") — read the group first with wc_get_settings_group to get the exact id and the value shape it expects. Changes take effect on the live storefront immediately. An email recipient setting (an email's recipient, cc or bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address or woocommerce_email_reply_to_enabled) needs confirm:true as a JSON true.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -18071,6 +18299,10 @@
                     },
                     "value": {
                         "description": "New value. Type must match what the option expects (string, boolean, or array) — check wc_get_settings_group."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "A JSON true, sent only after the operator confirmed it, for an email recipient setting (recipient, cc, bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address, woocommerce_email_reply_to_enabled): it decides who receives the store's emails or where replies go. Not sent to WooCommerce."
                     },
                     "dry_run": {
                         "type": "boolean",
@@ -18177,7 +18409,7 @@
         {
             "name": "wp_request",
             "provider": "wp-rest",
-            "description": "Call any WordPress REST REST route (scoped to /wp/v2). GET runs immediately; POST/PUT/PATCH/DELETE require \"confirm\": true. \"dry_run\": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wp_list_routes to discover available paths. It never changes an existing user's email, dry run included: use update_user with confirm: true. It never changes the site admin email (/wp/v2/settings email) or creates an application password, dry run included: the operator does those in WordPress. Replies never carry a post password (it reads as the redaction marker; sending that back is refused).",
+            "description": "Call any WordPress REST REST route (scoped to /wp/v2). GET runs immediately; POST/PUT/PATCH/DELETE require \"confirm\": true. \"dry_run\": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wp_list_routes to discover available paths. It never changes an existing user's email, dry run included: use update_user with confirm: true. It never changes the site admin email (/wp/v2/settings email) or creates an application password, dry run included: the operator does those in WordPress. Replies never carry a post password (it reads as the redaction marker; sending that back is refused). /wp/v2/plugins is refused: use the plugin tools.",
             "inputSchema": {
                 "type": "object",
                 "properties": {

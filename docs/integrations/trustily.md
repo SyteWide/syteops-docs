@@ -8,21 +8,21 @@ description: Enable the Trustily toggle and save your Trustily page URL so SyteO
 
 **Tier: Basic** — Toggle-only integration with a single stored URL. Marks Trustily as the reputation provider for your operation and keeps your Trustily page URL centralized.
 
-The Trustily integration in SyteOps is a **toggle** — enabling it signals that your operation uses Trustily for reputation and trust signals. When enabled, the Trustily page URL you save on the General tab is available as a FlowMattic variable and a canonical reference inside SyteOps.
+The Trustily integration in SyteOps is a **toggle** — enabling it signals that your operation uses Trustily for reputation and trust signals. When enabled, the Trustily page URL you save on the Site tab is available as a FlowMattic variable and a canonical reference inside SyteOps.
 
 ## What the toggle does
 
 - Marks Trustily as the active reputation provider in SyteOps.
-- Unlocks the **Trustily Page URL** field (stored as `company_trustily_page_url` on the General tab).
+- Unlocks the **Trustily Page URL** field (stored as `company_trustily_page_url` on the Site tab).
 - Keeps the URL available to FlowMattic as a variable for link insertion, email signatures, or public widgets.
 
 ## Setup
 
 1. Sign in to your Trustily workspace and copy the public URL for your reputation page.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **Trustily** in the **Branding & Reputation** category.
-4. Toggle it **ON** and click **Save Changes**.
-5. Open the **General** tab, paste the URL into **Trustily Page URL**, and save.
+3. Find **Trustily** in the **Site & Brand** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
+5. Open the **Site** tab, paste the URL into **Trustily Page URL**, and save.
 
 Trustily is a SaaS service — there's no WordPress plugin to install, so turning the toggle on is enough.
 

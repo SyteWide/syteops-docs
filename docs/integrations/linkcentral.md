@@ -35,17 +35,17 @@ Your managed links are also available in the [Review Portal](../features/review-
 ### 1. Enable the Integration
 
 1. Navigate to the **Integrations** tab in SyteOps settings
-2. Find **LinkCentral** in the SEO & Content category
+2. Find **LinkCentral** in the SEO & Analytics category
 3. Toggle it **ON**
-4. Click **Save Changes**
+4. Click **Save Integrations settings**
 
 ### 2. Configure Settings
 
-1. Go to the **System / API** tab
+1. Go to the **Systems/API** tab
 2. Scroll to the **LinkCentral Auto-Linking** card
 3. Open the **API & FlowMattic** section (at the bottom of the card) and set your **API Token** — this is a password that FlowMattic will use to authenticate when calling the endpoint. Choose any strong random string (e.g., generate one with a password manager)
 4. Adjust the linking settings to your preference (see Settings Reference below)
-5. Click **Save Changes**
+5. Click **Save Systems/API settings**
 
 The **API & FlowMattic** section also shows the **Process Links Endpoint** URL. Copy this — you'll need it for the FlowMattic step.
 
@@ -89,7 +89,7 @@ The integration works with any FlowMattic workflow that creates or updates posts
 | **First Occurrence Only** | On | When enabled, each keyword is linked only once (the first time it appears). |
 | **Open Links in New Tab** | Off | When enabled, auto-inserted links open in a new browser tab. |
 | **Cross-Link Mode** | Heuristic | Choose between taxonomy-based matching (free, fast) or AI-enhanced scoring (requires an AI provider). |
-| **Min Word Gap** | 50 | Minimum number of words between consecutive auto-inserted links. Prevents link clustering. |
+| **Min Word Gap** | 50 | Minimum number of words between consecutive auto-inserted links (any whole number from 10 to 200). Prevents link clustering. |
 | **Keyword Matching Mode** | Exact match | How SyteOps finds keyword phrases in your post: **Exact match** links only when the keyword text appears as whole words. **AI semantic match** asks your configured LinkCentral AI to map each library keyword to a phrase that actually appears in the article (useful when wording differs). **Fallback** tries exact matching first, then uses AI only if no keyword links were inserted. AI modes need a valid AI provider and model for LinkCentral (same as cross-link AI). |
 | **Max Internal Links per Page** | 12 | The most links to your own site a page body may hold, counting the ones you wrote and the ones SyteOps added. SyteOps adds no link that would go past it, and never removes a link of yours to get under it. Links to other sites do not count. Set to 0 for no limit. |
 | **Min Inbound Links per Article** | 2 | Every published article should keep at least this many links pointing at it from other posts. SyteOps keeps its own earlier link to an article when taking it away would leave that article below this number, and favors articles below it when it chooses what to link. Set to 0 to turn this off. |
@@ -106,7 +106,7 @@ Links in your LinkCentral library need keywords before the auto-linker can inser
 
 ### Running Bulk Enrichment
 
-1. Go to the **System / API** tab in SyteOps settings
+1. Go to the **Systems/API** tab in SyteOps settings
 2. Scroll to the **LinkCentral** card — the **Keyword Status & Actions** section is open by default and shows your library at a glance: how many links are **Enriched**, **Missing** keywords, and **Flagged** for review
 3. Click **Enrich Keywords with AI** to start enriching all eligible links
 
@@ -119,13 +119,13 @@ When enrichment is complete, a summary shows how many links were enriched and li
 For one-off refreshes or to test different models before committing them to your full library, you can enrich a single link from the link's edit screen in LinkCentral:
 
 1. Open any LinkCentral link (Links → Library → click a link)
-2. In the SyteOps **Enrich Single Link** panel, click **Enrich Now** to run with the defaults saved on the System / API tab, **or** expand the override controls first
+2. In the SyteOps **Enrich Single Link** panel, click **Enrich Now** to run with the defaults saved on the Systems/API tab, **or** expand the override controls first
 3. Override controls available per run:
    - **Provider / Model (override)** — choose a different AI provider or model for just this link (useful when comparing models side-by-side). The override dropdown is filtered to models the provider can actually serve, and for the Context AI step it is locked to Perplexity-capable providers (Perplexity, OpenRouter).
    - **Max Tokens (override)** — override the provider's max-output tokens for this run. A shortcut action sets the value to the model's maximum when the model exposes one.
 4. Click **Enrich Now** and watch the per-step feedback; the run uses the overrides for that link only
 
-Overrides are not persisted — the next run of bulk enrichment uses the values saved on the System / API tab. Use single-link enrichment to evaluate a model before rolling it out to your whole library.
+Overrides are not persisted — the next run of bulk enrichment uses the values saved on the Systems/API tab. Use single-link enrichment to evaluate a model before rolling it out to your whole library.
 
 Single-link enrichment is also what powers **Process All Flagged Keywords**, so the same override values apply when you reprocess flagged links in bulk (below).
 
@@ -164,7 +164,7 @@ These settings live in the **Enrichment Settings** section of the LinkCentral ca
 
 ### Saving settings vs running enrichment
 
-You can change enrichment providers, models, batch size, context layers, and other controls on the System / API tab and run **Enrich Keywords with AI** right away. The plugin uses the values currently shown on that page for the enrichment run, even if you have not clicked **Save Changes** on the main SyteOps settings form. Click **Save Changes** when you want those values stored for the next time you load the settings screen.
+You can change enrichment providers, models, batch size, context layers, and other controls on the Systems/API tab and run **Enrich Keywords with AI** right away. The plugin uses the values currently shown on that page for the enrichment run, even if you have not saved the settings page. Click **Save Systems/API settings** when you want those values stored for the next time you load the settings screen.
 
 How enrichment methods work:
 
@@ -275,7 +275,7 @@ Uses your configured AI provider to score candidate posts for relevance and gene
 SyteOps supports five AI providers for cross-link scoring: **OpenAI**, **Anthropic**, **OpenRouter** (recommended), **Gemini**, and **Perplexity**. OpenRouter is recommended because it gives you access to models from all providers with a single API key.
 
 **Requirements:**
-- At least one AI provider API key configured in the **System / API** tab
+- At least one AI provider API key configured in the **Systems/API** tab
 - An AI provider and model selected for the **Cross-Link AI** area (open the **AI Providers** section in the LinkCentral card, or click **Configure AI Provider** in the card header)
 
 If the AI provider is unavailable (API error, rate limit, missing key, etc.), the integration automatically falls back to heuristic mode.
@@ -309,10 +309,10 @@ LinkCentral doesn't have any published links with keywords configured. Open Link
 The LinkCentral toggle is off. Go to the Integrations tab, enable LinkCentral, and save.
 
 **"Unauthorized" or "Invalid token" (401 error)**
-The API token in your FlowMattic step doesn't match the one saved in SyteOps settings. Copy the exact token from your SyteOps System / API tab into your FlowMattic Bearer Token field.
+The API token in your FlowMattic step doesn't match the one saved in SyteOps settings. Copy the exact token from your SyteOps Systems/API tab into your FlowMattic Bearer Token field.
 
 **"API token not configured" (401 error)**
-No API token has been saved in SyteOps yet. Go to the System / API tab, enter a token in the LinkCentral card, and save.
+No API token has been saved in SyteOps yet. Go to the Systems/API tab, enter a token in the LinkCentral card, and save.
 
 **Links not appearing in the post**
 - Verify the post is in draft, publish, pending, or future status

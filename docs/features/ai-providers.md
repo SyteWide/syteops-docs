@@ -24,20 +24,20 @@ Several SyteOps features call AI models — LinkCentral keyword enrichment and c
 
 ## Where API keys live
 
-1. Open the **System / API** tab in SyteOps settings
+1. Open the **Systems/API** tab in SyteOps settings
 2. Find the **API Keys** tile
 3. Paste each provider's key into the matching field
-4. Click **Save Changes**
+4. Click **Save Systems/API settings**
 
 All five keys are encrypted at rest. They are never displayed in plaintext after save — you see a masked value.
 
-**Test a saved key:** each tile has a **Test key** button (shown once a key is saved). It makes a quick live call to the provider and reports back — "Key valid — N models available", or the provider's error message if the key is rejected. Useful for providers that don't expose a balance you can sanity-check against.
+**Test a saved key:** each tile has a **Test Key** button (shown once a key is saved). It makes a quick live call to the provider and reports back — "Key valid — N models available", or the provider's error message if the key is rejected. Useful for providers that don't expose a balance you can sanity-check against.
 
 ### SyteHero image AI (fal)
 
 Below the provider tiles, an **Image AI** group holds one more tile: **SyteHero image AI (fal)**. SyteHero generates and modifies pictures through fal, and normally holds that key itself. Turn **Manage this key here** on and SyteOps holds it instead — you paste the fal key once, on this card, and SyteHero borrows it.
 
-This tile does not need FlowMattic. On a site without FlowMattic the System / API tab still shows it, on its own and with its own quick-navigation pill named after the tile, so you can set, change or clear the key and switch management off; the rest of the AI API keys stay hidden until FlowMattic is installed.
+This tile does not need FlowMattic. On a site without FlowMattic the Systems/API tab still shows it, on its own and with its own quick-navigation pill named after the tile, so you can set, change or clear the key and switch management off; the rest of the AI API keys stay hidden until FlowMattic is installed.
 
 **Update SyteHero to version 1.0.139 or newer before you turn the toggle on.** An older SyteHero does not know to ask, so the toggle would simply do nothing while its own key controls stayed live. Nothing breaks either way — SyteHero falls back to whatever key it already has — but the setting will not take effect until it is updated.
 
@@ -57,7 +57,7 @@ The key is encrypted at rest, never shown again after save ("Leave blank to keep
 
 ### Other service keys
 
-Some services SyteOps talks to are not AI providers, so their keys live further down the same **System / API** tab, with the other service credentials rather than in the API Keys tile:
+Some services SyteOps talks to are not AI providers, so their keys live further down the same **Systems/API** tab, with the other service credentials rather than in the API Keys tile:
 
 - **Erlin API Key** — for [Erlin AI](https://erlin.ai), an AI-search visibility service. Generate the key in Erlin under **Settings → Accounts → MCP**; it begins with `ek_live_`. The field simply stores the key — nothing in SyteOps contacts Erlin yet.
 
@@ -101,19 +101,19 @@ The Content Pipelines → AI Models view carries one **AI Models** card, one row
 - **Answer-engine analysis** (GEO) — AI readiness analysis that scores how well a post is positioned for AI answer engines. See [Content Pipelines](./content-pipelines.md).
 - **Ingest field mapping** (Ingest) — proposes how an inbound content-source payload maps to your post fields when you set up a new content source. See [Content Pipelines](./content-pipelines.md).
 - **Social posts** (Social) — AI-generated social posts from your published content. Its provider/model/max-tokens fields render on this card and save with it; the Social Publishing view keeps its own voice profiles, destinations, and enable toggle.
-- **Image alt & captions** (Image SEO, carries a **Vision** badge) — **Generate SEO with AI** in the Review Portal. It writes an image's alt text, title, and caption from the picture itself rather than the surrounding words. It uses that provider's key on **System / API**, not SyteHero (SyteHero is **Modify with AI**). This area must point at a model that accepts image input; a text-only model is refused rather than asked to guess, so a provider that cannot take an image shows disabled here. See [Review & Publish Your Post](./review-and-publish-your-post.md).
-- **Agent prompts** — turns a page reviewer's notes into an implementation prompt. A **Default approval mode** setting (Propose only, Approve each change or Approved batch; Approve each change by default) chooses which mode the portal card starts on. A per-site preamble template (with a **Restore default** option) sits beside it, in its own card just below.
+- **Image alt & captions** (Image SEO, carries a **Vision** badge) — **Generate SEO with AI** in the Review Portal. It writes an image's alt text, title, and caption from the picture itself rather than the surrounding words. It uses that provider's key on **Systems/API**, not SyteHero (SyteHero is **Modify with AI**). This area must point at a model that accepts image input; a text-only model is refused rather than asked to guess, so a provider that cannot take an image shows disabled here. See [Review & Publish Your Post](./review-and-publish-your-post.md).
+- **Agent prompts** — turns a page reviewer's notes into an implementation prompt. A **Default approval mode** setting (Propose only, Approve each change or Approved batch; Approve each change by default) chooses which mode the portal card starts on. A per-site preamble template (with a **Restore Default** option) sits beside it, in its own card just below.
 
 Two more rows are status-only, with no controls of their own:
 
-- **Lead scoring** — shown when the Leads module is active. Links straight to the Leads page, where its own AI provider/model fields live (used for **Auto-map with AI**).
-- **LinkCentral** — shown when the LinkCentral integration is on, as three rows (Cross-Link AI, Keyword AI, Context AI). Each links to the [LinkCentral integration page](../integrations/linkcentral.md)'s Enrichment Settings on **System / API**, where its own controls live.
+- **Lead Scoring** — shown when the Leads module is active. Links straight to the Leads page, where its own AI provider/model fields live (used for **Auto-map with AI**).
+- **LinkCentral** — shown when the LinkCentral integration is on, as three rows (Cross-Link AI, Keyword AI, Context AI). Each links to the [LinkCentral integration page](../integrations/linkcentral.md)'s Enrichment Settings on **Systems/API**, where its own controls live.
 
 ### Reading and using a row
 
 Each row shows:
 
-- **A readiness pill, with a tooltip naming the provider it is about** — **Ready** (a provider is chosen, explicitly or inherited, and that provider has an API key on **System / API**), **Needs key** (a provider is chosen but that provider's key is missing — or, for Image SEO, the resolved model lost image capability), or **Not configured** (nothing resolves at all — only happens when no provider anywhere on the site holds a key). This applies to the LinkCentral rows too, reading their own provider choice the same way every other row does.
+- **A readiness pill, with a tooltip naming the provider it is about** — **Ready** (a provider is chosen, explicitly or inherited, and that provider has an API key on **Systems/API**), **Needs key** (a provider is chosen but that provider's key is missing — or, for Image SEO, the resolved model lost image capability), or **Not configured** (nothing resolves at all — only happens when no provider anywhere on the site holds a key). This applies to the LinkCentral rows too, reading their own provider choice the same way every other row does.
 - **A "Powers: …" line** — one sentence naming what the area actually does.
 - **"Uses site default (Provider · Model)"** — shown whenever the row has no explicit provider of its own, with the resolved pair that will actually run. An **Override** toggle sits beside it.
 
@@ -121,11 +121,11 @@ Turn **Override** on to reveal the provider and model selects and pick your own.
 
 An **Advanced** disclosure under each row holds **Max tokens** — a per-area setting, editable independent of Override. To use a model that isn't in the fetched list, choose **Custom** in the model select (still inside the main row, not inside Advanced) and type the exact model ID.
 
-The card's header links to **API keys & site default**, on **System / API**, for the keys and the site-default provider setting themselves. On a site without FlowMattic that section is not shown, so the card instead points to the **Systems / API** tab, where FlowMattic can be installed.
+The card's header links to **API keys & site default**, on **Systems/API**, for the keys and the site-default provider setting themselves. On a site without FlowMattic that section is not shown, so the card instead points to the **Systems/API** tab, where FlowMattic can be installed.
 
 ### Image generation & modify (SyteHero)
 
-At the foot of the same card sits a read-only **Image generation & modify (SyteHero)** row. It reports whether SyteHero is installed and active, whether its image-AI key is configured, and — once you've checked it from the balance popup or the Review Portal's own image tools — its cached credit balance. When available, the row also names **this month's image-generation spend** — something like "This month: $12.50 · 3 generations (fal list price)" — SyteHero's own local record, not a live vendor read, so it appears with no extra click. If any of that spend is an estimate rather than an exact figure, the row says "fal prices & estimates" instead of "fal list price". Once SyteHero confirms a picture's ACTUAL billed charge with fal (rather than its own list-price estimate), a fully-confirmed month instead says "fal billed", and a month with some confirmed and some not says "fal billed + list prices"; if a generation went through with no price on record at all, the row says so ("N not priced") rather than understating the total. When SyteHero can also read your fal TEAM's total usage, the row appends "fal team total this month: $X" — the whole team's spend across every site sharing that key, alongside this site's own figure. When SyteHero is active, the row links straight to **Open SyteHero settings**; when it isn't, the row simply says image AI needs SyteHero. This row has no controls of its own — it powers picture remix, generate-new-picture, and the listing-image watermark repair. Where its key and models are configured depends on one setting: SyteHero's own settings page by default, or the **SyteHero image AI (fal)** tile on **System / API** when you have turned management on there, in which case the row says so and links straight at the tile. If a balance has never been read successfully because your fal key can't check it, the row shows the same Admin-key hint the balance popup shows, instead of staying blank.
+At the foot of the same card sits a read-only **Image Generation & Modify (SyteHero)** row. It reports whether SyteHero is installed and active, whether its image-AI key is configured, and — once you've checked it from the balance popup or the Review Portal's own image tools — its cached credit balance. When available, the row also names **this month's image-generation spend** — something like "This month: $12.50 · 3 generations (fal list price)" — SyteHero's own local record, not a live vendor read, so it appears with no extra click. If any of that spend is an estimate rather than an exact figure, the row says "fal prices & estimates" instead of "fal list price". Once SyteHero confirms a picture's ACTUAL billed charge with fal (rather than its own list-price estimate), a fully-confirmed month instead says "fal billed", and a month with some confirmed and some not says "fal billed + list prices"; if a generation went through with no price on record at all, the row says so ("N not priced") rather than understating the total. When SyteHero can also read your fal TEAM's total usage, the row appends "fal team total this month: $X" — the whole team's spend across every site sharing that key, alongside this site's own figure. When SyteHero is active, the row links straight to **Open SyteHero Settings**; when it isn't, the row simply says image AI needs SyteHero. This row has no controls of its own — it powers picture remix, generate-new-picture, and the listing-image watermark repair. Where its key and models are configured depends on one setting: SyteHero's own settings page by default, or the **SyteHero image AI (fal)** tile on **Systems/API** when you have turned management on there, in which case the row says so and links straight at the tile. If a balance has never been read successfully because your fal key can't check it, the row shows the same Admin-key hint the balance popup shows, instead of staying blank.
 
 ### The other way to set AI configuration
 
@@ -141,7 +141,7 @@ Each provider's card on the **API Keys** tile shows your current balance (or cre
 
 Use this to catch low-balance states before an enrichment run or content-pipeline batch exhausts your credit.
 
-**SyteHero's row also shows this month's spend.** Below its balance figure, a line reads "This month: $X · N generations (fal list price)" — the total spent generating and remixing pictures on this site so far this month, from SyteHero's own local record. Click **Previous months** to expand up to five more months. If some of a month's spend is an estimate rather than an exact figure, the line says "fal prices & estimates" instead; once fal has confirmed the actual charge for every priced generation that month it says "fal billed" instead, or "fal billed + list prices" when only some are confirmed; a month where nothing was priced yet reads "price unknown" rather than a misleading $0.00. This line appears wherever the balance figure does — the branding modal and the **Image generation & modify (SyteHero)** row above.
+**SyteHero's row also shows this month's spend.** Below its balance figure, a line reads "This month: $X · N generations (fal list price)" — the total spent generating and remixing pictures on this site so far this month, from SyteHero's own local record. Click **Previous Months** to expand up to five more months. If some of a month's spend is an estimate rather than an exact figure, the line says "fal prices & estimates" instead; once fal has confirmed the actual charge for every priced generation that month it says "fal billed" instead, or "fal billed + list prices" when only some are confirmed; a month where nothing was priced yet reads "price unknown" rather than a misleading $0.00. This line appears wherever the balance figure does — the branding modal and the **Image Generation & Modify (SyteHero)** row above.
 
 ## Provider branding modal
 

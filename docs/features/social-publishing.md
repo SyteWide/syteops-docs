@@ -46,15 +46,15 @@ If a provider shows **"(No API key)"** in the list, add a key for that provider 
 
 ## Adding a Voice profile
 
-A voice profile tells the AI how to write your update. In the Social Publishing settings card, under **Voice profiles**:
+A voice profile tells the AI how to write your update. In the Social Publishing settings card, under **Voice Profiles**:
 
-1. Click **Add profile**.
+1. Click **Add Profile**.
 2. Fill in:
    - **Name** — a label you'll recognize later, like "LinkedIn — Professional" or "Slack — Casual."
-   - **Voice / tone** — a short instruction describing the style you want, for example *"witty and concise"* or *"formal, no exclamation points."*
+   - **Voice / Tone** — a short instruction describing the style you want, for example *"witty and concise"* or *"formal, no exclamation points."*
    - **Max chars** — the maximum length of the generated update (50–3,000 characters).
    - **Link** — check this box to automatically append the post's web address to the end of the generated text.
-3. Click **Save settings** at the bottom of the page. It saves Social Publishing together with the settings in the other Content Pipelines views; this view has no separate Save. Until you click it, the line beside the button reads **Unsaved changes**, and your browser asks before you close the tab.
+3. Click **Save Settings** at the bottom of the page. It saves Social Publishing together with the settings in the other Content Pipelines views; this view has no separate Save. Until you click it, the line beside the button reads **Unsaved changes**, and your browser asks before you close the tab.
 
 Add as many profiles as you like — for example, a punchy version for LinkedIn and a more relaxed one for an internal Slack channel — and pick the right one each time you send.
 
@@ -64,13 +64,13 @@ Add as many profiles as you like — for example, a punchy version for LinkedIn 
 
 A destination is where the generated update is sent. Under **Destinations** in the same settings card:
 
-1. Click **Add destination**.
+1. Click **Add Destination**.
 2. Fill in:
    - **Name** — a label for the destination, like "LinkedIn (via Zapier)" or "Marketing Slack."
    - **Webhook URL** — the address the update will be sent to.
    - **Auth** — how the destination expects to be authenticated: **none**, **bearer** (an `Authorization: Bearer` header), **basic** (a basic-auth header), or **both**.
    - **Secret** — the token, key, or credential your webhook requires, if any. Leave this blank when editing an existing destination to keep the value that's already saved — only fill it in when setting a new secret. It's stored encrypted and is never shown back to you in the field.
-3. Click **Save settings** at the bottom of the page. It saves Social Publishing together with the settings in the other Content Pipelines views; this view has no separate Save. Until you click it, the line beside the button reads **Unsaved changes**, and your browser asks before you close the tab.
+3. Click **Save Settings** at the bottom of the page. It saves Social Publishing together with the settings in the other Content Pipelines views; this view has no separate Save. Until you click it, the line beside the button reads **Unsaved changes**, and your browser asks before you close the tab.
 
 **For LinkedIn:** SyteOps doesn't post to LinkedIn directly. Set the Webhook URL to a trigger in Make, Zapier, or n8n, and build the rest of the automation (the LinkedIn post step, with its own LinkedIn connection) inside that tool.
 
@@ -84,7 +84,7 @@ Once the feature is enabled with at least one voice profile and one destination,
 
 ### From the Review Portal
 
-While reviewing a post in the secure Review Portal, click **Send to webhook** in the action bar at the bottom of the page.
+While reviewing a post in the secure Review Portal, click **Send to Webhook** in the action bar at the bottom of the page.
 
 ### From the Posts list
 
@@ -99,7 +99,7 @@ Both entry points open the same modal:
 3. Review the text in the box that appears — edit it freely. A character counter shows how close you are to the voice profile's limit.
 4. Click **Send** to deliver the final text to the selected destination's webhook.
 
-You'll see a confirmation once the send succeeds, or an error message if it fails so you can try again. If the AI can't generate text (for example, if the provider is unavailable), you can always type or paste your own update into the box and send it manually.
+You'll see a confirmation once the send succeeds, or an error message that gives the reason when the site knows it, so you can fix it and try again. If the AI can't generate text (for example, if the provider is unavailable), you can always type or paste your own update into the box and send it manually.
 
 :::note Who can send
 Sending requires permission to edit the specific post and permission to publish that type of content. A contributor who can only edit their own drafts won't see the send option.
@@ -113,11 +113,11 @@ Sending requires permission to edit the specific post and permission to publish 
 
 The compose modal's **When to send** option lets you deliver the reviewed text on your own timeline instead of immediately:
 
-- **Send now** — delivers the update right away, same as before.
+- **Send Now** — delivers the update right away, same as before.
 - **At a time** — pick a future date and time; the update is sent automatically at that moment.
 - **When the post publishes** — holds the update until the post itself transitions to *Published* (available only for a post that isn't already live), then sends it automatically.
 
-This is still a manual, human-approved send — you compose and review the text yourself, you just choose *when* it goes out instead of clicking Send immediately. A pending list of your scheduled updates for the post appears in the modal with a **Cancel** button for each one, so you can back out any time before it fires.
+This is still a manual, human-approved send — you compose and review the text yourself, you just choose *when* it goes out instead of clicking Send immediately. A pending list of your scheduled updates for the post appears in the modal with a **Cancel** button for each one, so you can back out any time before it fires. It asks you to confirm first, and says why if it cannot cancel.
 
 ### Compose now, deliver later
 
@@ -125,7 +125,7 @@ Because the text is generated and approved up front, "at a time" and "when the p
 
 ### Choosing a post type when publishing
 
-The Review Portal's **Publish as** control lets a reviewer choose which post type a draft is published under, instead of always publishing to the type it was created as. An administrator sets the type that's pre-selected for reviewers under **SyteOps → Content Pipelines → Review and approval rules → Default publish type**; a reviewer can still change it per-post at publish time if they hold the publish capability for the target type.
+The Review Portal's **Publish as** control lets a reviewer choose which post type a draft is published under, instead of always publishing to the type it was created as. An administrator sets the type that's pre-selected for reviewers under **SyteOps → Content Pipelines → Review and Approval Rules → Default publish type**; a reviewer can still change it per-post at publish time if they hold the publish capability for the target type.
 
 :::caution Changing post type doesn't move type-specific data
 Switching a draft to a different post type at publish time changes only the post's type — it does **not** migrate taxonomies, terms, or custom fields that only apply to the original type. If the original type has its own categories/tags or custom fields, review and re-set anything type-specific after switching, since it won't carry over automatically.

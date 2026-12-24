@@ -16,9 +16,9 @@ SyteOps connects to **one** SEO plugin at a time. Turning on Rank Math automatic
 
 ## What it does
 
-- **SEO title** — written only when someone actually sets one, in the Review Portal's SEO panel. See "About the SEO title" below; this behavior is different from the Squirrly integration and it matters.
-- **Meta description** — the description a pipeline generates, or that a reviewer edits in the portal.
-- **Focus keyword** — the article's target keyword, so Rank Math's own analysis has something to score against.
+- **SEO Title** — written only when someone actually sets one, in the Review Portal's SEO panel. See "About the SEO title" below; this behavior is different from the Squirrly integration and it matters.
+- **Meta Description** — the description a pipeline generates, or that a reviewer edits in the portal.
+- **Focus Keyword** — the article's target keyword, so Rank Math's own analysis has something to score against.
 - **Pillar content** — an article you mark as a **pillar** in the Review Portal is flagged as pillar content in Rank Math.
 
 ## Requirements

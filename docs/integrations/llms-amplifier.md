@@ -70,20 +70,20 @@ Edits you make to an article's answers *after* it is published do not go through
 
 SyteOps also rebuilds LLMS Amplifier's files on its own when something changes what they should say but no pipeline run would have fired: editing an article's answers after it is live, reviewing or un-reviewing an article's answers, marking it as a pillar, excluding it from `llms.txt`, changing which content types are covered, publishing content of a type either side covers, or unpublishing, trashing or deleting an article. Those rebuilds are batched, so a run of edits produces one rebuild, they happen in the background, and if something else rebuilt the files in the meantime SyteOps skips its own pass.
 
-"Either side" matters here: SyteOps watches both its own **Content types** setting and LLMS Amplifier's own **Post Types** list. Because SyteOps switches LLMS Amplifier to Manual, it is the only thing left that rebuilds those files — so it has to cover everything they describe, not only the types it analyzes itself.
+"Either side" matters here: SyteOps watches both its own **Content Types** setting and LLMS Amplifier's own **Post Types** list. Because SyteOps switches LLMS Amplifier to Manual, it is the only thing left that rebuilds those files — so it has to cover everything they describe, not only the types it analyzes itself.
 
 Setting **Update Frequency** to Manual stops LLMS Amplifier scheduling its own recurring rebuilds; it does not stop it repairing a file that is missing or invalid when someone requests it. SyteOps leaves that repair alone.
 
 ## Publishing into llms-index.json
 
-Two SyteOps options — **Questions in the LLMS Amplifier index** and **Business identity in the LLMS Amplifier index**, both under Content Pipelines → Answer Engine → Answer-engine publishing — write into LLMS Amplifier's `llms-index.json` file.
+Two SyteOps options — **Questions in the LLMS Amplifier index** and **Business identity in the LLMS Amplifier index**, both under Content Pipelines → Answer Engine → Answer-Engine Publishing — write into LLMS Amplifier's `llms-index.json` file.
 
-An article's questions and answers only reach the index once a reviewer has ticked **I have reviewed these answers** in the article's GEO panel — until then they're held back, the same as on every other answer-engine surface. LLMS Amplifier's health panel shows how many articles currently have answers waiting for review, matching the count shown on SyteOps' own **Answer-engine publishing** settings card. See [Reviewing the answers before they go live](../features/llms-txt.md#reviewing-the-answers-before-they-go-live).
+An article's questions and answers only reach the index once a reviewer has ticked **I have reviewed these answers** in the article's GEO panel — until then they're held back, the same as on every other answer-engine surface. LLMS Amplifier's health panel shows how many articles currently have answers waiting for review, matching the count shown on SyteOps' own **Answer-Engine Publishing** settings card. See [Reviewing the answers before they go live](../features/llms-txt.md#reviewing-the-answers-before-they-go-live).
 
 :::caution The JSON index has to be switched on
 Those two options can only publish if LLMS Amplifier is generating `llms-index.json` in the first place. If its JSON index is off, both options sit there switched on and publish nothing.
 
-Choosing LLMS Amplifier as the GEO engine (or turning one of those two options on) now turns the JSON index on automatically. On a site that already had LLMS Amplifier selected with the index off, use **Apply recommended Amplifier settings** on the Answer-engine publishing card — that also turns on sitemap, robots, and meta-tag discovery, and leaves your content types, limits, and identity copy alone. The button is marked **Applies immediately**: it acts when you click it and does not wait for **Save settings**.
+Choosing LLMS Amplifier as the GEO engine (or turning one of those two options on) now turns the JSON index on automatically. On a site that already had LLMS Amplifier selected with the index off, use **Apply Recommended Amplifier Settings** on the Answer-engine publishing card — that also turns on sitemap, robots, and meta-tag discovery, and leaves your content types, limits, and identity copy alone. The button is marked **Applies immediately**: it acts when you click it and does not wait for **Save Settings**.
 
 ### If you update LLMS Amplifier
 
@@ -102,7 +102,7 @@ Articles you have marked as **Pillar Article (Cornerstone)** are listed first in
 
 If LLMS Amplifier is serving a decoupled front end, it works out each article's public address from its own **public routing** settings, and a content type with no route there has no address it can publish. SyteOps never invents one — those entries are published without a link rather than with a wrong one.
 
-Since the two halves of that decision live on two different screens, SyteOps names any content type it covers that has no route: beside the **Content types** setting on the Answer-engine publishing card, and as an entry in LLMS Amplifier's own health panel. Add the route in LLMS Amplifier, or untick the type in SyteOps.
+Since the two halves of that decision live on two different screens, SyteOps names any content type it covers that has no route: beside the **Content Types** setting on the Answer-engine publishing card, and as an entry in LLMS Amplifier's own health panel. Add the route in LLMS Amplifier, or untick the type in SyteOps.
 
 ## Update frequency
 

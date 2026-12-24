@@ -13,6 +13,8 @@ Server Connections allow a SyteOps **Server** to remotely manage multiple SyteOp
 - **Server mode** — The central site that manages other sites. Issues connection IDs and performs remote actions.
 - **Endpoint mode** — A managed site that receives commands from a server. Activates using a Connection ID provided by the server.
 
+A site becomes a server from the Admin tab: open **Run This Site as a License Server** in the **Advanced** card, choose **Turn on Server Mode** and confirm.
+
 ## Architecture Overview
 
 A single SyteOps Server can manage multiple Endpoints. The server polls each endpoint periodically to collect status information and push remote actions.
@@ -157,12 +159,12 @@ The results appear as status badges next to each connection.
 
 By default every connected site holds the same shared secret as the server. When your connected sites are on a current version, give the server its own secret so the shared one can be retired:
 
-1. Open **Issued Connections** and check the line "N of M sites use their own secret". Each row shows its credential. A site moves to its own secret on its next check after it updates. The row follows within about a day, from the daily refresh of a site on v1.6.670 or later (which reports the secret its checks would use), or at once when the site clicks **Sync now**.
-2. Click **Give this server its own enrollment secret**. The new secret is shown once, with a Copy button. Use it only for connecting a new site. Your FlowMattic token does not change. Afterward, **Roll the enrollment secret** replaces it at any time; no connected site holds it.
-3. Click **Stop accepting the shared secret**. Before it takes effect, the server lists every site not seen using its own secret for its checks (from a check, or from a daily refresh that reports it) in the last 14 days; if any are listed, type RETIRE to continue. A site left behind shows an error asking it to update and is not locked out.
-4. After the server has its own enrollment secret, rolling the FlowMattic token does not change the shared secret older sites use, and the roll says so. To make the shared secret stop working, use **Stop accepting the shared secret** (type RETIRE if sites are still listed). Roll the FlowMattic token (push to all) and fix any workflow that used it to call these routes.
+1. Open **Issued Connections** and check the line "N of M sites use their own secret". Each row shows its credential. A site moves to its own secret on its next check after it updates. The row follows within about a day, from the daily refresh of a site on v1.6.670 or later (which reports the secret its checks would use), or at once when the site clicks **Sync Now**.
+2. Click **Give This Server Its Own Enrollment Secret**. The new secret is shown once, with a Copy button. Use it only for connecting a new site. Your FlowMattic token does not change. Afterward, **Roll the Enrollment Secret** replaces it at any time; no connected site holds it.
+3. Click **Stop Accepting the Shared Secret**. Before it takes effect, the server lists every site not seen using its own secret for its checks (from a check, or from a daily refresh that reports it) in the last 14 days; if any are listed, type RETIRE to continue. A site left behind shows an error asking it to update and is not locked out.
+4. After the server has its own enrollment secret, rolling the FlowMattic token does not change the shared secret older sites use, and the roll says so. To make the shared secret stop working, use **Stop Accepting the Shared Secret** (type RETIRE if sites are still listed). Roll the FlowMattic token (push to all) and fix any workflow that used it to call these routes.
 
-**Accept the shared secret again** undoes step 3 at any time.
+**Accept the Shared Secret Again** undoes step 3 at any time.
 
 After step 3 each site connects to the server with its own secret, and the server no longer accepts the shared secret or the FlowMattic token from a site. The FlowMattic token is then only a FlowMattic credential.
 

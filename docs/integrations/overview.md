@@ -17,6 +17,8 @@ SyteOps integrates with a wide range of tools and services. Each integration can
 
 When an integration is enabled, its configuration fields become available. When disabled, the fields are hidden but your settings are preserved.
 
+The tab lists installed tools first and can be filtered by the six categories below. An enabled tile with settings of its own has a **Settings** button that takes you to them.
+
 ---
 
 ## Understanding Integration Tiers
@@ -26,46 +28,18 @@ Each integration card shows a small **tier badge** next to the category label. T
 | Tier | What it means | Examples |
 |---|---|---|
 | **Basic** | Toggle-only. Flip it on and you're done. Some Basic integrations store a single credential (like an API key), but there's no dedicated control panel. Most integrations live here. | Slack, Cloudflare, AWS SES, WooCommerce, Wordfence |
-| **Extended** | Has its own settings area inside SyteOps, stores credentials, and includes light AI configuration where applicable. More involved than Basic but doesn't drive deep AI features. | LLMS Amplifier, RingTonic, Google Drive, Kitchen, Squirrly SEO, LinkedIn |
+| **Extended** | Has its own settings area inside SyteOps, stores credentials, and includes light AI configuration where applicable. More involved than Basic but doesn't drive deep AI features. | LLMS Amplifier, RingTonic, Google Drive, Kitchen, Squirrly SEO, Sendy, LinkedIn |
 | **AI-Powered** | A full control panel with deep AI features — you pick which AI provider and model to use, SyteOps runs background jobs on your behalf, and the integration has quality gating built in. | LinkCentral |
 
 The tier is purely informational. It doesn't change how an integration works or what it costs — it just helps you plan your setup time and understand what each toggle unlocks.
 
 ---
 
-## Communication
+## Email & Messaging
 
 ### Slack
 
 Team messaging integration for channel notifications and workflow automation. Once the toggle is on, send messages from FlowMattic using Slack incoming webhooks. See the dedicated [Slack Integration](slack) page for setup.
-
----
-
-## Booking
-
-### Fluent Booking
-
-Appointment booking and scheduling integration. When enabled, SyteOps can coordinate booking workflows and sync scheduling data through FlowMattic. See the dedicated [Fluent Booking Integration](fluent-booking) page for setup.
-
----
-
-## Forms & Automation
-
-### Fluent Forms
-
-Form capture and automation handoff. Connect Fluent Forms to SyteOps for seamless data flow from form submissions into your automated workflows. See the dedicated [Fluent Forms Integration](fluent-forms) page for setup.
-
-### Documentero
-
-Document generation and outbound delivery integration. Use Documentero to create automated documents from your SyteOps data. See the dedicated [Documentero Integration](documentero) page for setup.
-
-### Contact Form 7
-
-Public form submission support for sites using Contact Form 7. The toggle allowlists the Contact Form 7 feedback endpoint so submissions keep flowing when SyteOps REST API restriction is enabled. See the dedicated [Contact Form 7 Integration](contact-form-7) page for setup.
-
----
-
-## Email & Delivery
 
 ### AWS SES
 
@@ -73,19 +47,31 @@ Transactional email delivery via Amazon Simple Email Service. Configure your SES
 
 ### Sendy
 
-Newsletter and campaign management integration. Connect Sendy for email list management and campaign automation. See the dedicated [Sendy Integration](sendy) page for setup.
+Newsletter and campaign management integration. Connect Sendy for email list management and campaign automation, and take newsletter sign-ups from your own site's popup straight into your list. See the dedicated [Sendy Integration](sendy) page for setup.
+
+### Reoon Email Verifier
+
+Email address checks before use. Store your Reoon API key once; each feature that can use it has its own switch. Today the Sendy newsletter sign-up can check each address before it goes to Sendy. See the dedicated [Reoon Email Verifier Integration](reoon) page for setup and the privacy steps to take first.
 
 ---
 
-## E-Commerce
+## Leads & Forms
 
-### WooCommerce
+### Fluent Booking
 
-WooCommerce REST and payment gateway support for stores that run on WooCommerce. The toggle allowlists the WooCommerce REST authentication path (`/wc-auth/v1/*`) so the platform keeps working when SyteOps REST API restriction is enabled. See the dedicated [WooCommerce Integration](woocommerce) page for setup.
+Appointment booking and scheduling integration. When enabled, SyteOps can coordinate booking workflows and sync scheduling data through FlowMattic. See the dedicated [Fluent Booking Integration](fluent-booking) page for setup.
 
----
+### Fluent Forms
 
-## Leads & CRM
+Form capture and automation handoff. Connect Fluent Forms to SyteOps for seamless data flow from form submissions into your automated workflows. See the dedicated [Fluent Forms Integration](fluent-forms) page for setup.
+
+### Contact Form 7
+
+Public form submission support for sites using Contact Form 7. The toggle allowlists the Contact Form 7 feedback endpoint so submissions keep flowing when SyteOps REST API restriction is enabled. See the dedicated [Contact Form 7 Integration](contact-form-7) page for setup.
+
+### Documentero
+
+Document generation and outbound delivery integration. Use Documentero to create automated documents from your SyteOps data. See the dedicated [Documentero Integration](documentero) page for setup.
 
 ### RingTonic
 
@@ -93,27 +79,11 @@ AI call-tracking and attribution with a lightweight built-in CRM (built on Signa
 
 ### Kitchen
 
-Keep a Kitchen card for each lead and callback, carrying only a reference, the status, the channel, the date and a link back to WordPress, never contact details. Needs the Leads module. Set it up on the **Kitchen sync** card of the Leads settings screen (workspace, encrypted API token and webhook secret, board and list ids). Cards are sent from your site to Kitchen; acting from Kitchen arrives in a later update. See the dedicated [Kitchen Integration](kitchen) page for setup.
+Keep a Kitchen card for each lead and callback, carrying only a reference, the status, the channel, the date and a link back to WordPress, never contact details. Needs the Leads module. Set it up on the **Kitchen Sync** card of the Leads Settings screen (workspace, encrypted API token and webhook secret, board and list ids). Cards are sent from your site to Kitchen; acting from Kitchen arrives in a later update. See the dedicated [Kitchen Integration](kitchen) page for setup.
 
 ---
 
-## Cloud Storage
-
-### Google Drive
-
-A read-only connection to one Google Drive folder for the Review Portal's cloud image library. You paste a Google service account key, share the folder with that account as a Viewer, and SyteOps can read the pictures in it. SyteOps never changes or deletes anything in Drive. Connecting, choosing the folder, switching the library on and testing work now; the reviewer-facing picker is coming. See the dedicated [Google Drive Integration](google-drive) page for setup, including the Google Workspace policies that can block it.
-
----
-
-## Infrastructure
-
-### Cloudflare
-
-DNS, edge security, and cache control integration. Cloudflare requires specific configuration to work properly with SyteOps — see the dedicated [Cloudflare Setup Guide](cloudflare) for detailed instructions.
-
----
-
-## SEO & Content
+## SEO & Analytics
 
 ### LinkCentral
 
@@ -143,10 +113,6 @@ AI-discovery file generation (`llms.txt` and `llms-full.txt`) for AI search engi
 
 Front-end builds that read your content over the REST API. The toggle lets through requests that carry your project's secret key in the `X-PhantomWP-Secret` header and gives them read-only access to your WordPress content routes, including drafts, private and password-protected items (never user emails); it also lets PhantomWP Connect's routes through. Nothing opens until a key is saved. See the dedicated [PhantomStudio Integration](phantomstudio) page for setup.
 
----
-
-## Analytics & SEO
-
 ### Google Site Kit
 
 Google Site Kit support for sites that use Google's analytics and search-insights plugin. The toggle allowlists the Site Kit REST endpoints so the plugin's data sync keeps working when SyteOps REST API restriction is enabled. See the dedicated [Google Site Kit Integration](google-site-kit) page for setup.
@@ -161,7 +127,11 @@ Recognition for the SyteHero sister plugin, which runs hero sliders, visitor con
 
 ---
 
-## Security
+## Security & Infrastructure
+
+### Cloudflare
+
+DNS, edge security, and cache control integration. Cloudflare requires specific configuration to work properly with SyteOps — see the dedicated [Cloudflare Setup Guide](cloudflare) for detailed instructions.
 
 ### Wordfence
 
@@ -173,7 +143,43 @@ Passkey (WebAuthn) authentication support. The toggle allowlists the `passkeys/v
 
 ---
 
-## Events
+## Backup & Storage
+
+### WPVivid
+
+Backup utility integration for coordinating backup controls and recovery behavior with WPVivid. See the dedicated [WPVivid Integration](wpvivid) page for setup.
+
+### UpdraftPlus
+
+Backup status monitoring and recovery behavior integration with UpdraftPlus. See the dedicated [UpdraftPlus Integration](updraftplus) page for setup.
+
+### Google Drive
+
+A read-only connection to one Google Drive folder for the Review Portal's cloud image library. You paste a Google service account key, share the folder with that account as a Viewer, and SyteOps can read the pictures in it. SyteOps never changes or deletes anything in Drive. Connecting, choosing the folder, switching the library on and testing work now; the reviewer-facing picker is coming. See the dedicated [Google Drive Integration](google-drive) page for setup, including the Google Workspace policies that can block it.
+
+---
+
+## Site & Brand
+
+### White Label
+
+Admin label and interface branding controls. Customize the SyteOps interface appearance for your organization. See the dedicated [White Label Integration](white-label) page for setup.
+
+### Trustily
+
+Reputation and trust page linking controls. Connect your Trustily profile for reputation management. See the dedicated [Trustily Integration](trustily) page for setup.
+
+### Frill
+
+Changelog widget and release stream display. Show product updates and changelogs to your team through the Frill widget. See the dedicated [Frill Integration](frill) page for setup.
+
+### Pulsetic
+
+Uptime status monitoring and badge display. Connect Pulsetic to display uptime status information in your SyteOps dashboard. See the dedicated [Pulsetic Integration](pulsetic) page for setup.
+
+### WooCommerce
+
+WooCommerce REST and payment gateway support for stores that run on WooCommerce. The toggle allowlists the WooCommerce REST authentication path (`/wc-auth/v1/*`) so the platform keeps working when SyteOps REST API restriction is enabled. See the dedicated [WooCommerce Integration](woocommerce) page for setup.
 
 ### The Events Calendar
 
@@ -183,7 +189,7 @@ Event and venue REST support for sites using The Events Calendar. The toggle all
 
 ## AI
 
-SyteOps supports six AI providers. Configure one or more API keys in the **System / API** tab to enable AI-powered features (cross-link scoring, content generation, notes, and estimates).
+SyteOps supports six AI providers. Configure one or more API keys in the **Systems/API** tab to enable AI-powered features (cross-link scoring, content generation, notes, and estimates).
 
 | Provider | Description |
 |---|---|
@@ -194,42 +200,6 @@ SyteOps supports six AI providers. Configure one or more API keys in the **Syste
 | **Perplexity** | Web-aware models with built-in search for grounded, up-to-date responses. |
 
 OpenRouter is the recommended default — it gives you access to models from every provider through one key.
-
----
-
-## Backup & Utilities
-
-### WPVivid
-
-Backup utility integration for coordinating backup controls and recovery behavior with WPVivid. See the dedicated [WPVivid Integration](wpvivid) page for setup.
-
-### UpdraftPlus
-
-Backup status monitoring and recovery behavior integration with UpdraftPlus. See the dedicated [UpdraftPlus Integration](updraftplus) page for setup.
-
----
-
-## Branding & Reputation
-
-### White Label
-
-Admin label and interface branding controls. Customize the SyteOps interface appearance for your organization. See the dedicated [White Label Integration](white-label) page for setup.
-
-### Trustily
-
-Reputation and trust page linking controls. Connect your Trustily profile for reputation management. See the dedicated [Trustily Integration](trustily) page for setup.
-
----
-
-## Uptime & Feedback
-
-### Frill
-
-Changelog widget and release stream display. Show product updates and changelogs to your team through the Frill widget. See the dedicated [Frill Integration](frill) page for setup.
-
-### Pulsetic
-
-Uptime status monitoring and badge display. Connect Pulsetic to display uptime status information in your SyteOps dashboard. See the dedicated [Pulsetic Integration](pulsetic) page for setup.
 
 ---
 

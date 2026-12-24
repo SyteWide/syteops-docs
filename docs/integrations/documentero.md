@@ -20,8 +20,8 @@ The Documentero integration signals that your operation uses Documentero for pro
 
 1. Navigate to **SyteOps → Integrations**.
 2. Find **Documentero** in the **Forms & Automation** category.
-3. Toggle it **ON** and click **Save Changes**.
-4. Open the **System / API** tab and fill in:
+3. Toggle it **ON** and click **Save Integrations settings**.
+4. Open the **Systems/API** tab and fill in:
    - **Documentero ID** — your Documentero workspace identifier.
    - **Documentero API Key** — generated in the Documentero dashboard.
 5. Save. The API key is encrypted at rest and pushed to FlowMattic as a variable.

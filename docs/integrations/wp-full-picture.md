@@ -67,14 +67,14 @@ Use a **real Chrome** browser with a normal user agent (a headless UA can trip i
 
 ### If you use another consent tool
 
-If Full Picture is off, Lead Attribution still honors GPC and can gate on a generic consent signal — a consent cookie/value (Leads → Settings → Consent), a `window.syteopsLeadsConsent` flag, or a `syteops_consent_update` DOM event — plus a **By location** mode that opt-ins EU/EEA/UK visitors automatically. See [Lead Attribution → Consent & privacy](../features/lead-attribution.md#consent--privacy).
+If Full Picture is off, Lead Attribution still honors GPC and can gate on a generic consent signal — a consent cookie/value (Leads → Settings → Consent), a `window.syteopsLeadsConsent` flag, or a `syteops_consent_update` DOM event — plus a **By location** mode that opt-ins EU/EEA/UK visitors automatically. See [Lead Attribution → Consent & Privacy](../features/lead-attribution.md#consent--privacy).
 
 ## Setup
 
 1. Install and activate the WP Full Picture plugin (free or premium) if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **WP Full Picture** in the **Analytics & SEO** category.
-4. Toggle it **ON** and click **Save Changes**.
+3. Find **WP Full Picture** in the **SEO & Analytics** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 When SyteOps REST API restriction is off, the allowlist entry has no practical effect — WP Full Picture's endpoint is reachable either way. The integration matters when restriction is on.
 

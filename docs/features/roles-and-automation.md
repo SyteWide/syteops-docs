@@ -62,25 +62,24 @@ No workflow editing. The role assignment is the source of truth.
 
 ## Creating Custom Roles
 
-1. Navigate to the **Users** tab in SyteOps
-2. Scroll to the **Custom Roles** section
-3. Click **+ Add Role**
-4. Fill in:
+1. Go to **SyteOps → Roles & Users**
+2. In the **Roles** card, click **Add New Role**
+3. Fill in:
    - **Name** — Human-readable role label (e.g., "Project Manager")
    - **Slug** — Used in FlowMattic variable names (e.g., `project_manager`)
    - **Description** — What this role represents
    - **Icon and Color** — Visual identifier in the UI
-5. Choose an assignment constraint:
+4. Choose an assignment constraint:
    - **Unique** — Only one user at a time (like system roles)
    - **Max Count** — Up to N users
    - **Unlimited** — No limit
-6. Save
+5. Save
 
 The FlowMattic variables for this role are created immediately.
 
 ## Assigning Users to Roles
 
-On any user card in the Users tab, custom role checkboxes appear for each defined role. Check a box to assign, uncheck to remove. FlowMattic variables update on save.
+On any user card on Roles & Users, custom role checkboxes appear for each defined role. Check a box to assign, uncheck to remove. FlowMattic variables update on save.
 
 ## Integration with SyteOps Ecosystem Plugins
 

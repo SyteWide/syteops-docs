@@ -13,7 +13,7 @@ Documents is **off by default**. Nothing appears on your site until a SyteOps Ad
 ## Turn it on
 
 1. Sign in as a SyteOps Admin and open the Admin settings.
-2. In the SyteOps Admin Management section, find the **Portal Documents** card.
+2. In the **Features** card, find **Portal Documents**.
 3. Switch on **Documents** and save.
 
 Email notifications are a second, separate switch in the same card; see Email notifications below.
@@ -24,12 +24,12 @@ Only a SyteOps Admin sees this switch and only a SyteOps Admin can change it. Tu
 
 Staff (SyteOps Admins) have four ways in while Documents is on:
 
-- A **Documents** card on their personal page, showing the five documents updated most recently, each marked Draft or Sent, with a **Manage documents** link. The personal page needs a portal page of your own, so a SyteOps Admin without one will not see the card.
-- An **Open Documents** link under the switch in the **Portal Documents** card of the SyteOps Admin Management section.
+- A **Documents** card on their personal page, showing the five documents updated most recently, each marked Draft or Sent, with a **Manage Documents** link. The personal page needs a portal page of your own, so a SyteOps Admin without one will not see the card.
+- An **Open Documents** link under the switch in **Portal Documents** in the **Features** card of the Admin tab.
 - A **Documents** item in the plugin's menu in the WordPress admin sidebar. Only SyteOps Admins see it, and only while Documents is on.
 - A **Documents** entry in the WordPress toolbar, wherever the toolbar shows for you. Only SyteOps Admins see it, and only while Documents is on.
 
-All four open the **Documents** page, which lists every document and has a **New document** button.
+All four open the **Documents** page, which lists every document and has a **New Document** button.
 
 Other people never see these. Someone who is not staff and opens a Documents staff link sees the same "not found" page as for a document that does not exist.
 
@@ -37,7 +37,7 @@ Other people never see these. Someone who is not staff and opens a Documents sta
 
 This section and the next two describe a web page (HTML) document. For a PDF file, see [PDF documents](#pdf-documents).
 
-1. Press **New document**. **Web page (HTML)** is already chosen under **Kind of document**.
+1. Press **New Document**. **Web page (HTML)** is already chosen under **Kind of Document**.
 2. Give it a title (up to 255 characters).
 3. Paste or type the HTML, or press **Load an HTML file** to load an `.html` file from your computer. The document can be up to 2 MB; a counter under the box shows how close you are.
 
@@ -67,9 +67,9 @@ The switch remembers your choice for you in this browser; other staff members ke
 
 ### Saved history
 
-The **Saved history** card beside the editor keeps the last 30 saved copies of a web page draft, newest first, with when each was saved and by whom. The copy that matches the draft is marked **Current draft**.
+The **Saved History** card beside the editor keeps the last 30 saved copies of a web page draft, newest first, with when each was saved and by whom. The copy that matches the draft is marked **Current draft**.
 
-- **Preview** shows that copy in the draft preview, in the same protected frame. A bar above it says which copy you are looking at; press **Show the draft** to go back.
+- **Preview** shows that copy in the draft preview, in the same protected frame. A bar above it says which copy you are looking at; press **Show the Draft** to go back.
 - **Restore** puts that copy, its text and its title, back as the draft after you confirm. The draft you had is kept in the history first, so you can undo a restore by restoring the copy just below it. Your latest typing is saved before a restore (or, with Save automatically off, you are asked to save first).
 
 When a copy is kept: a copy is never changed once it is kept. Just before a save replaces the draft, the draft is kept as a new copy if it is not already the newest one and any of these is true: the newest copy is ten minutes old or more, someone else is now saving, the change is large (the text gets a quarter shorter or more, is emptied, or is mostly replaced), or you loaded a file into the box. Steady typing therefore keeps about one copy every ten minutes, and a bad paste or the wrong file never takes your earlier text with it. Large changes keep at most five copies in ten minutes, so a broken paste repeated over and over cannot push your good copies out quickly. A save that changes nothing keeps nothing. Copies are kept up to 30 per document and 10 MB in all, oldest removed first; the newest copy saved at least an hour ago and the newest saved at least a day ago are always kept as well. Restoring and the history are for staff only; readers never see them. They are deleted with the document. PDF documents keep no saved history.
@@ -78,7 +78,7 @@ If someone else changes the same document while you are editing, you are told to
 
 ## Preview
 
-The preview under the editor shows your saved draft the way a reader will see it. It runs inside a protected frame, so a document cannot read your site's information or sign in as you, and a form in it will not submit. It follows your changes once you pause typing; press **Refresh preview** to reload it at any time.
+The preview under the editor shows your saved draft the way a reader will see it. It runs inside a protected frame, so a document cannot read your site's information or sign in as you, and a form in it will not submit. It follows your changes once you pause typing; press **Refresh Preview** to reload it at any time.
 
 ## Share it
 
@@ -95,15 +95,15 @@ Everyone you add sees every comment on the document, replies included, and can o
 
 ## Send a version
 
-Sending saves the current draft as a numbered, frozen version that the people on the list can read. Press **Send this version**, check the confirmation (it says how many people can read it, or that it is staff only, and whether they will be emailed) and confirm. The button reads **No changes to send** when the draft is the same as the last version you sent.
+Sending saves the current draft as a numbered, frozen version that the people on the list can read. Press **Send This Version**, check the confirmation (it says how many people can read it, or that it is staff only, and whether they will be emailed) and confirm. The button reads **No changes to send** when the draft is the same as the last version you sent.
 
 Readers always open the newest sent version, and can switch to an earlier one. They never see your draft. Whether readers are emailed depends on the email notifications switch (see below).
 
 ## Update the version people see
 
-After a first send, the Send card also has an **Update** button, named after the newest version (for example **Update v3**). Update puts your saved draft, its text and its title, into that newest version in place: everyone with the link sees it at once, the version keeps its number and its send date, and **nobody is emailed**, whatever the email notifications switch says. Use it for a typo or a small fix that does not need a new version. Use **Send this version** when people should know about the change.
+After a first send, the Send card also has an **Update** button, named after the newest version (for example **Update v3**). Update puts your saved draft, its text and its title, into that newest version in place: everyone with the link sees it at once, the version keeps its number and its send date, and **nobody is emailed**, whatever the email notifications switch says. Use it for a typo or a small fix that does not need a new version. Use **Send This Version** when people should know about the change.
 
-Press **Update**, read the confirmation (it says everyone with the link sees your saved draft now, that no new version is made and that nobody is emailed) and press **Update it**. Your latest typing is saved first, so readers never see half-typed work. The button reads **No changes to update** when the newest version already matches your saved draft and title.
+Press **Update**, read the confirmation (it says everyone with the link sees your saved draft now, that no new version is made and that nobody is emailed) and press **Update It**. Your latest typing is saved first, so readers never see half-typed work. The button reads **No changes to update** when the newest version already matches your saved draft and title.
 
 - Earlier versions never change. Comments stay on the version. A pinned comment finds its spot again in the new text; if that part is gone, the comment says "Not found in this version" and stays in the list.
 - Staff and readers see a quiet **Updated** date beside a version that was updated.
@@ -116,13 +116,13 @@ A document can be a PDF file of up to 25 MB instead of a web page. Sharing, send
 
 ### Create a PDF document
 
-1. Open **Documents** and press **New document**.
-2. Under **Kind of document**, choose **PDF file**. The choice sits above the Title field.
+1. Open **Documents** and press **New Document**.
+2. Under **Kind of Document**, choose **PDF File**. The choice sits above the Title field.
 3. Type a title, press **Choose a PDF** and pick the file.
 
 The first upload also creates the document, so a PDF document exists from the moment its file starts to upload. The title field is locked from then on while you are on the new document screen; you can rename the document after opening it. The file is checked first, so a file the screen refuses creates nothing. While a web page save is still running, the kind cannot be changed. On this screen a title alone does not create a web page document.
 
-While the file uploads, a progress bar and a percent line show how far it has come. The line is announced politely to screen reader users. Press **Cancel upload** to stop; starting a new upload replaces one that is still running. While the screen says it is finishing the upload, neither is offered, because the server may already be storing the file.
+While the file uploads, a progress bar and a percent line show how far it has come. The line is announced politely to screen reader users. Press **Cancel Upload** to stop; starting a new upload replaces one that is still running. While the screen says it is finishing the upload, neither is offered, because the server may already be storing the file.
 
 Your browser sends the file in small pieces and checks the whole file with a fingerprint at the end. If a piece is too large for your host, the browser sends smaller ones. If the connection drops, it carries on from where the server says it got to. If the server answers with an error page, the browser waits a moment before trying again. If something cannot be repaired, such as the server being out of space or the file changing while it was sent, the screen shows a short line and you start the upload again. The browser never retries without end. A file must start like a PDF and be no larger than 25 MB.
 
@@ -130,17 +130,17 @@ A PDF document with no file cannot be previewed or sent. The editor says "No PDF
 
 ### Replace the file
 
-A PDF document shows its file name and size. Press **Replace file** to upload a new one. The old file stays until the new one is complete and checked, so a failed upload never leaves the document without its file. A new file reaches readers only when you send it or press **Update**.
+A PDF document shows its file name and size. Press **Replace File** to upload a new one. The old file stays until the new one is complete and checked, so a failed upload never leaves the document without its file. A new file reaches readers only when you send it or press **Update**.
 
 ### Send and update a PDF
 
-The preview on the editor page shows your uploaded draft as a reader will see it. Press **Send this version** to freeze the current file as a numbered version, exactly as for a web page. Readers open the newest version and can switch to an earlier one.
+The preview on the editor page shows your uploaded draft as a reader will see it. Press **Send This Version** to freeze the current file as a numbered version, exactly as for a web page. Readers open the newest version and can switch to an earlier one.
 
-After a first send, **Update vN** (the newest version's number) puts the current file and title into that newest version in place: everyone with the link sees it at once, the version keeps its number and nobody is emailed. Press **Update**, read the confirmation and press **Update it**. Save a new title first; Update waits for it, as Send does. The button reads **No changes to update** when the file and the title already match the newest version. A reader who has the PDF open while you update it is asked to reload; a download in progress stops rather than mixing the two files. Comments stay on the version, and a comment pinned to a page the new file does not have keeps its text and says so.
+After a first send, **Update vN** (the newest version's number) puts the current file and title into that newest version in place: everyone with the link sees it at once, the version keeps its number and nobody is emailed. Press **Update**, read the confirmation and press **Update It**. Save a new title first; Update waits for it, as Send does. The button reads **No changes to update** when the file and the title already match the newest version. A reader who has the PDF open while you update it is asked to reload; a download in progress stops rather than mixing the two files. Comments stay on the version, and a comment pinned to a page the new file does not have keeps its text and says so.
 
 ### Rename a PDF document
 
-Open the document, change the text in **Title** and press **Save title**, or press Enter. A PDF title is not saved on its own: a line says when it is saved, and the screen warns you before you leave with a title that is not saved. Sending waits too, until you save the new title or put the old one back.
+Open the document, change the text in **Title** and press **Save Title**, or press Enter. A PDF title is not saved on its own: a line says when it is saved, and the screen warns you before you leave with a title that is not saved. Sending waits too, until you save the new title or put the old one back.
 
 You cannot save a title while a file is uploading, a setting is changing or a version is being sent. If someone else changed the document since you opened it, the title is not saved and the screen asks you to reload; copy your text first.
 
@@ -154,7 +154,7 @@ Turning it off only discourages saving the file: the reader's browser still rece
 
 ### Reading and commenting
 
-Readers see the pages in a viewer in the portal, with page back and forward, a page number to type, and zoom. They can write a general comment, reply, and pin a comment to a spot on a page: press **Pin a spot** and click the page. From the keyboard, press **Pin this page**, move the pin with the arrow keys (Shift moves it further) and press Enter to place it; Escape cancels. **Show on page** on a pinned comment goes to its spot. As with a web page, only a SyteOps Admin can mark a comment resolved or reopen it.
+Readers see the pages in a viewer in the portal, with page back and forward, a page number to type, and zoom. They can write a general comment, reply, and pin a comment to a spot on a page: press **Pin a Spot** and click the page. From the keyboard, press **Pin This Page**, move the pin with the arrow keys (Shift moves it further) and press Enter to place it; Escape cancels. **Show on page** on a pinned comment goes to its spot. As with a web page, only a SyteOps Admin can mark a comment resolved or reopen it.
 
 ### Limits
 
@@ -170,7 +170,7 @@ Readers see the pages in a viewer in the portal, with page back and forward, a p
 
 ## Email notifications
 
-Email notifications are **off by default**. To turn them on, switch on **Email notifications** in the same **Portal Documents** card, under **Documents**, and save. Only a SyteOps Admin can change it, and it only works while Documents is on. Nothing from before you turned it on is emailed, so switching it on never sends a backlog.
+Email notifications are **off by default**. To turn them on, switch on **Email Notifications** in the same **Portal Documents** card, under **Documents**, and save. Only a SyteOps Admin can change it, and it only works while Documents is on. Nothing from before you turned it on is emailed, so switching it on never sends a backlog.
 
 While it is on, people on a document's list are emailed:
 
@@ -182,13 +182,13 @@ An email about a sent version announces the **newest** version only. If you send
 
 The person who did the thing is never emailed about it, and everyone is emailed at most once for each thing. Comments and replies are gathered for about five minutes, so a burst of comments is one email per person for the document, listing up to ten of them (and how many more), not one email for each comment. Every email has a single link that opens the document in your portal, and the person signs in as usual. Nobody is emailed about a comment being resolved or reopened, and other readers are not emailed about someone else's new general comment.
 
-When you press **Send this version**, the confirmation says whether people will be emailed: it names how many while email notifications are on, and says that nobody is emailed while they are off. An email can fail to send, for example when your mail provider is down; it is tried a few times a few minutes apart and then given up, and the version is still there for the person to open.
+When you press **Send This Version**, the confirmation says whether people will be emailed: it names how many while email notifications are on, and says that nobody is emailed while they are off. An email can fail to send, for example when your mail provider is down; it is tried a few times a few minutes apart and then given up, and the version is still there for the person to open.
 
 ## If new work is paused
 
 Documents checks whether your web server hands out its files to anyone on the web. When it does, creating, saving and sending are paused and the Documents page shows a notice. Reading and deleting keep working, and your typed text stays in the editor.
 
-To fix it, ask your administrator or host to block the private storage folder (the store should sit outside the web root, or the web server should refuse requests to it), then press **Check again**. The answer is remembered for 12 hours, so Check again is the way to see a fix at once.
+To fix it, ask your administrator or host to block the private storage folder (the store should sit outside the web root, or the web server should refuse requests to it), then press **Check Again**. The answer is remembered for 12 hours, so Check again is the way to see a fix at once.
 
 nginx does not read the protective files SyteOps writes. When the store is the private storage folder inside `wp-content`, add this rule to the site's server block and reload nginx:
 
@@ -202,11 +202,11 @@ When the check cannot run (for example, the site cannot reach itself, or the fil
 
 ## Delete
 
-Press **Delete this document**, then **Delete for good**. The confirmation names the document; **Keep it** cancels. Deleting is permanent and cannot be undone: the document, its versions, its comments and its list of readers are all removed. If the page says it could not be fully deleted, press **Retry**.
+Press **Delete This Document**, then **Delete for Good**. The confirmation names the document; **Keep It** cancels. Deleting is permanent and cannot be undone: the document, its versions, its comments and its list of readers are all removed. If the page says it could not be fully deleted, press **Retry**.
 
 ## What readers can do
 
-A reader who is one of the people set up under Users, with their WordPress account linked, finds a **Documents shared with you** card on their personal page. It lists the documents they are on the list for that have been sent, newest send first, each with its title and when it was last sent, and pages through longer lists. The card is not there when nothing has been shared with them, drafts never show, and a person taken off a list stops seeing the document. Only the signed-in person sees their own card. A reader who is not set up under Users has no card and opens a document from its link.
+A reader who is one of the people set up under Users, with their WordPress account linked, finds a **Documents Shared with You** card on their personal page. It lists the documents they are on the list for that have been sent, newest send first, each with its title and when it was last sent, and pages through longer lists. The card is not there when nothing has been shared with them, drafts never show, and a person taken off a list stops seeing the document. Only the signed-in person sees their own card. A reader who is not set up under Users has no card and opens a document from its link.
 
 People on a document's list read it at its own page in the portal. They can:
 

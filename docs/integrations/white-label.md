@@ -19,8 +19,8 @@ The White Label integration replaces the literal "SyteOps" brand strings in the 
 ## Setup
 
 1. Navigate to **SyteOps → Integrations**.
-2. Find **White Label** in the **Branding & Reputation** category.
-3. Toggle it **ON** and click **Save Changes**.
+2. Find **White Label** in the **Site & Brand** category.
+3. Toggle it **ON** and click **Save Integrations settings**.
 4. Open **SyteOps → Admin** and set:
    - **White Label Plugin Name** — what replaces "SyteOps" in the plugin list and main page titles.
    - **White Label Admin Label** — what replaces "SyteOps Administrator" and similar role strings in admin UI.

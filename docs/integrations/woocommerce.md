@@ -21,7 +21,7 @@ The WooCommerce integration in SyteOps is a compatibility toggle. When you enabl
 1. Install and activate the **WooCommerce** plugin from WordPress → Plugins.
 2. Navigate to **SyteOps → Integrations**.
 3. Find **WooCommerce** in the **E-Commerce** category.
-4. Toggle it **ON** and click **Save Changes**.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 If WooCommerce isn't installed, SyteOps disables the toggle and shows "Not Installed".
 

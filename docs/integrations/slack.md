@@ -20,7 +20,7 @@ The Slack integration in SyteOps is a **toggle** — enabling it signals that yo
 
 1. Navigate to **SyteOps → Integrations**.
 2. Find **Slack** in the **Communication** category.
-3. Toggle it **ON** and click **Save Changes**.
+3. Toggle it **ON** and click **Save Integrations settings**.
 
 Because Slack is a SaaS/API integration (not a WordPress plugin), there's no install-detection step. Turning the toggle on is enough.
 

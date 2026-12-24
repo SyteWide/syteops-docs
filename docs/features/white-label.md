@@ -8,6 +8,10 @@ description: Adopt plugins as SyteOps modules, control the client admin view, an
 
 SyteOps lets you control exactly what clients see in their WordPress admin — and keep what they don't see protected. Whether you're managing sites for clients or running a tight agency stack, the white-label and client protection tools ensure your licenses, automation tools, and proprietary configurations stay yours.
 
+## White-Label Names
+
+Turn **White Label** on from the **Integrations** tab. The plugin name and the admin role name are edited on the **Admin** tab, in the **Access** card. The Integrations tile shows both names and links there.
+
 ## Adopting Plugins as SyteOps Modules
 
 Any installed plugin on a SyteOps-managed site can be adopted as a **restricted plugin** — it disappears from the standard WordPress Plugins list for non-SyteOps users and is instead managed through SyteOps.
@@ -21,10 +25,10 @@ What you keep:
 
 ### Restricted Plugins List
 
-Manage restricted plugins in the **Admin tab** under the Restricted Plugins section:
+Manage restricted plugins on the **Admin** tab, in the **Access** card under **Plugin Restrictions**:
 
-1. Navigate to **SyteOps > Admin tab**
-2. Open the **Restricted Plugins** section
+1. Navigate to **SyteOps > Admin**
+2. Find **Plugin Restrictions** in the **Access** card
 3. Select which installed plugins to restrict
 4. Save
 

@@ -50,7 +50,7 @@ That's it — no additional configuration. With the integration on and the Squir
 
 A **Content Pipeline's SEO stage** and the **Review Portal** SEO panel are two surfaces over the same Squirrly fields (`_sq_title` / `_sq_description` / `_sq_keywords`), plus the `wp_qss` snippet row that renders the page title.
 
-The **SEO title** has special handling: when a post has no Squirrly record yet, an SEO title is generated from the **post title** (clean — the description is *not* appended; that's the meta description's job). A title that is already set, in Squirrly, the Review Portal or by another tool, is not replaced when SyteOps writes a description or keyword. If a reviewer types a **custom** SEO title in the Review Portal, SyteOps marks it as a manual override and stops auto-recomposing it, so a later pipeline run won't overwrite the reviewer's title. Clearing the portal field returns the title to automatic.
+The **SEO Title** has special handling: when a post has no Squirrly record yet, an SEO title is generated from the **post title** (clean — the description is *not* appended; that's the meta description's job). A title that is already set, in Squirrly, the Review Portal or by another tool, is not replaced when SyteOps writes a description or keyword. If a reviewer types a **custom** SEO title in the Review Portal, SyteOps marks it as a manual override and stops auto-recomposing it, so a later pipeline run won't overwrite the reviewer's title. Clearing the portal field returns the title to automatic.
 
 ## IndexNow
 
@@ -58,7 +58,7 @@ IndexNow tells Bing and other participating search engines that a page is new, c
 
 To turn it on, open **Content Pipelines**, then **Answer Engine**, and switch on **Send to IndexNow** in the IndexNow card. The card appears only while Squirrly SEO is the active SEO tool.
 
-- **What is sent and when.** Each post's address is sent through a background job about a minute after the post goes live, after its title, text or excerpt changes, and after it is removed (trashed, unpublished or deleted). Your visitors and editors never wait for it. An address IndexNow accepted within the last 24 hours is not sent again. A failed send because of the key file or the address does not hold the address back: once you fix the cause, the next change or **Send now** sends it again. When IndexNow timed out, was busy or asked to slow down, Squirrly SEO retries the send itself over the next hour, so SyteOps does not send that address again during that hour.
+- **What is sent and when.** Each post's address is sent through a background job about a minute after the post goes live, after its title, text or excerpt changes, and after it is removed (trashed, unpublished or deleted). Your visitors and editors never wait for it. An address IndexNow accepted within the last 24 hours is not sent again. A failed send because of the key file or the address does not hold the address back: once you fix the cause, the next change or **Send Now** sends it again. When IndexNow timed out, was busy or asked to slow down, Squirrly SEO retries the send itself over the next hour, so SyteOps does not send that address again during that hour.
 - **Which post types.** Squirrly SEO decides. The card shows the list read from Squirrly and links to Squirrly's settings, where you change it. SyteOps never changes it.
 - **Squirrly SEO 14.2.7 or later.** Older versions lack the pause and repeat-send rules SyteOps relies on, so nothing is sent and the status line says so.
 - **A key is required.** Squirrly SEO creates the IndexNow key when you open its LLM Indexing settings once. Until then the status line asks you to do that, and nothing is sent. SyteOps never creates the key and never shows it.
@@ -73,7 +73,7 @@ The status line under the switch always says in one sentence whether IndexNow is
 
 While IndexNow is on, each post shows one line: when it was last sent and whether IndexNow accepted it, "waiting" while it is queued, or "skipped, sent in the last 24 hours". The line appears on each Published Content row in the Review Portal, for anyone who can see the row, and in an IndexNow panel in the sidebar of the post editor for the post types Squirrly SEO sends. A post that cannot be sent shows the reason in one sentence instead.
 
-**Send now** sits beside the line for a signed-in WordPress user who can edit that post; portal reviewers who are not such users never see it. It sends the page's address to IndexNow about a minute later and says "Queued; it goes out in about a minute." If the send is refused, for example because the page was sent in the last 24 hours, the button says why in a sentence.
+**Send Now** sits beside the line for a signed-in WordPress user who can edit that post; portal reviewers who are not such users never see it. It sends the page's address to IndexNow about a minute later and says "Queued; it goes out in about a minute." If the send is refused, for example because the page was sent in the last 24 hours, the button says why in a sentence.
 
 ## Settings-URL fix
 

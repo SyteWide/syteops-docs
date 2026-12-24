@@ -20,8 +20,8 @@ The UpdraftPlus integration in SyteOps is a **toggle** — enabling it signals t
 
 1. Install and activate the UpdraftPlus plugin if you haven't already.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **UpdraftPlus** in the **Backup & Utilities** category.
-4. Toggle it **ON** and click **Save Changes**.
+3. Find **UpdraftPlus** in the **Backup & Storage** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 There is no further SyteOps configuration — backup scheduling, storage destinations, and restore behavior continue to live inside the UpdraftPlus settings screens.
 

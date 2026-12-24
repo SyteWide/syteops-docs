@@ -16,9 +16,9 @@ SyteOps connects to **one** SEO plugin at a time. Turning on Yoast SEO automatic
 
 ## What it does
 
-- **SEO title** — written only when someone actually sets one, in the Review Portal's SEO panel. See "About the SEO title" below; this behavior is different from the Squirrly integration and it matters.
-- **Meta description** — the description a pipeline generates, or that a reviewer edits in the portal.
-- **Focus keyword** — the article's target keyword, so Yoast's own analysis has something to score against.
+- **SEO Title** — written only when someone actually sets one, in the Review Portal's SEO panel. See "About the SEO title" below; this behavior is different from the Squirrly integration and it matters.
+- **Meta Description** — the description a pipeline generates, or that a reviewer edits in the portal.
+- **Focus Keyword** — the article's target keyword, so Yoast's own analysis has something to score against.
 - **Cornerstone content** — an article you mark as a **pillar** in the Review Portal is flagged as cornerstone content in Yoast.
 
 ## Requirements
@@ -37,7 +37,7 @@ That's the whole setup. Content Pipelines and the Review Portal start writing to
 
 ## About the SEO title
 
-**Leave the SEO title blank unless you want to override it.** Yoast builds a page's title from the template you set under *Yoast SEO → Settings → Content types* — usually something like `Title | Site Name`. That template is used only while the per-article SEO title is **empty**. The moment an article has its own SEO title, the template is ignored for that article.
+**Leave the SEO title blank unless you want to override it.** Yoast builds a page's title from the template you set under *Yoast SEO → Settings → Content Types* — usually something like `Title | Site Name`. That template is used only while the per-article SEO title is **empty**. The moment an article has its own SEO title, the template is ignored for that article.
 
 So SyteOps never invents one. Nothing is written to the SEO title field unless a reviewer deliberately types one in the Review Portal's SEO panel, and clearing that field removes the override and hands the article back to your template.
 

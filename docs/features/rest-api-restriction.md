@@ -22,6 +22,8 @@ Blocks anonymous (unauthenticated) REST requests while allowing:
 
 Blocks **all** REST API requests with no exceptions, including authenticated requests and browser preflight (OPTIONS) requests. Use this for staging or development sites that should not process any external API calls.
 
+Saving **Access Control** with Block All newly on asks you to confirm first. It also stops the block editor, the portals, MCP and the license server's remote control.
+
 ### Custom Allowlist
 
 Add specific endpoints that should be allowed even when restriction is enabled. Each endpoint is managed one at a time:
@@ -223,7 +225,7 @@ Settings are found on the **REST API** page. The page has three independent card
 1. **Enable REST Restriction** — Toggle on to activate
 2. **Block All REST API** — Toggle for full blocking
 3. **Save Access Control** to apply the two toggles above
-4. **Custom Allowlist** — Add paths one at a time using the input + **Add** button; remove any saved path with its **×**. These changes save immediately and do not require the Save Access Control button.
+4. **Custom Allowlist** — Add paths one at a time using the input + **Add** button; remove any saved path with its **×** (you are asked to confirm). These changes save immediately and do not require the Save Access Control button.
 
 **User Enumeration Defense** (independent of Access Control):
 - Single toggle, default ON. Save with **Save Enumeration Defense**.

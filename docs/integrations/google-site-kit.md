@@ -20,8 +20,8 @@ The Google Site Kit integration in SyteOps is a compatibility toggle. Site Kit r
 
 1. Install and activate the **Google Site Kit** plugin from WordPress → Plugins.
 2. Navigate to **SyteOps → Integrations**.
-3. Find **Google Site Kit** in the **Analytics & SEO** category.
-4. Toggle it **ON** and click **Save Changes**.
+3. Find **Google Site Kit** in the **SEO & Analytics** category.
+4. Toggle it **ON** and click **Save Integrations settings**.
 
 If Site Kit isn't installed, SyteOps disables the toggle and shows "Not Installed".
 

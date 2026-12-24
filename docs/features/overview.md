@@ -15,7 +15,7 @@ If you manage multiple sites, build complex FlowMattic workflows, or want your W
 Every piece of configuration you store in SyteOps — users, roles, CRM systems, API keys, custom variables — becomes a ready-to-use FlowMattic variable. Change a value in SyteOps, the variable updates automatically. No manual syncing, no stale workflow data.
 
 - All configuration data syncs to FlowMattic variables on save
-- **Resync All Variables** safely re-aligns values after any import or restore — it won't overwrite values you've already set
+- **Resync Now** (Admin tab) safely re-aligns values after any import or restore — it won't overwrite values you've already set
 - **Find & Replace** across FlowMattic workflow definitions (with preview and backups)
 - A readiness check makes sure FlowMattic is installed and available before SyteOps runs any operation that depends on it
 - Sensitive credential values are masked in the variables SyteOps shares with FlowMattic
@@ -84,7 +84,7 @@ What modules can do:
 - Extend FlowMattic variable families with new data domains
 - Introduce new automation dispatch patterns
 
-Modules can be toggled on or off without losing configuration data. First-party SyteOps modules and custom-built packages are both supported. The Package Builder module lets you create and encrypt your own `.sytepkg` packages.
+Modules can be toggled on or off without losing configuration data. First-party SyteOps modules and custom-built packages are both supported. The Package Builder module, a tool with no screen of its own, lets a builder site create and encrypt `.sytepkg` packages.
 
 ## Smart Content Pipelines
 

@@ -11,7 +11,7 @@ Provider id: `fluent-booking` · 21 tool(s).
 
 ## `fbook_create_booking`
 
-Book an appointment on a host's behalf. Emails attendees after creation. event_time is interpreted in the supplied timezone. The event must be published/active regardless of ignore_availability — ignore_availability only bypasses the slot-availability check, not the event-active check. Use extra to pass additional fields not listed in the schema.
+Book an appointment on a host's behalf. Emails attendees after creation. event_time is interpreted in the supplied timezone. The event must be published/active regardless of ignore_availability — ignore_availability only bypasses the slot-availability check, not the event-active check. Use extra to pass additional fields not listed in the schema. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `booking`
@@ -40,7 +40,7 @@ Book an appointment on a host's behalf. Emails attendees after creation. event_t
 
 ## `fbook_create_calendar`
 
-Create a FluentBooking calendar (host). Body is wrapped under a top-level "calendar" key. Required slot keys: duration (≥5), event_type, availability_type, schedule_type, title (plus weekly_schedules/location_settings as needed). Use the "calendar" escape object to merge additional fields last.
+Create a FluentBooking calendar (host). Body is wrapped under a top-level "calendar" key. Required slot keys: duration (≥5), event_type, availability_type, schedule_type, title (plus weekly_schedules/location_settings as needed). Use the "calendar" escape object to merge additional fields last. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `booking`
 
@@ -58,7 +58,7 @@ Create a FluentBooking calendar (host). Body is wrapped under a top-level "calen
 
 ## `fbook_create_event`
 
-Create a FluentBooking event type (meeting type) on a calendar. Body is FLAT (not wrapped). Required settings keys: schedule_type and weekly_schedules. Use "extra" to merge additional fields first.
+Create a FluentBooking event type (meeting type) on a calendar. Body is FLAT (not wrapped). Required settings keys: schedule_type and weekly_schedules. Use "extra" to merge additional fields first. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `booking`
 
@@ -338,7 +338,7 @@ Edit one attendee or booking field via a single-field update (PUT /schedules/&#1
 
 ## `fbook_update_event_details`
 
-Update a FluentBooking event type's details (POST to /details endpoint). Body is FLAT. title and duration are always required by the API (it is a full-details save, not a partial patch). For group events, max_book_per_slot and is_display_spots are also required. Use "extra" to merge additional fields first.
+Update a FluentBooking event type's details (POST to /details endpoint). Body is FLAT. title and duration are always required by the API (it is a full-details save, not a partial patch). For group events, max_book_per_slot and is_display_spots are also required. Use "extra" to merge additional fields first. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `booking`
 

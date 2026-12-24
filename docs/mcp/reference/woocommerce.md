@@ -26,7 +26,7 @@ List the WooCommerce Analytics REST routes registered under /wc-analytics and th
 
 ## `wc_analytics_request`
 
-Call any WooCommerce Analytics REST route (scoped to /wc-analytics). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_analytics_list_routes to discover available paths.
+Call any WooCommerce Analytics REST route (scoped to /wc-analytics). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_analytics_list_routes to discover available paths. A write of an email recipient setting (an email's recipient, cc or bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address or woocommerce_email_reply_to_enabled), batch routes included, needs confirm as a JSON true.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles
@@ -111,7 +111,7 @@ List WooCommerce shipping zones with each zone's locations and shipping methods 
 
 ## `wc_request`
 
-Call any WooCommerce REST route (scoped to /wc/v3). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_list_routes to discover available paths. It never changes a customer's email (a customer is a WordPress user), dry run included: use update_user with confirm: true.
+Call any WooCommerce REST route (scoped to /wc/v3). GET runs immediately; POST/PUT/PATCH/DELETE require "confirm": true. "dry_run": true (or a dry_run in body or query) previews any method, GET included, and sends nothing. Use wc_list_routes to discover available paths. It never changes a customer's email (a customer is a WordPress user), dry run included: use update_user with confirm: true. A write of an email recipient setting (an email's recipient, cc or bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address or woocommerce_email_reply_to_enabled), batch routes included, needs confirm as a JSON true.
 
 **Passthrough router** — available in every toolset profile.  
 **Profiles:** all profiles
@@ -157,7 +157,7 @@ Read the WooCommerce system status report — environment, database state, activ
 
 ## `wc_update_setting`
 
-Set one WooCommerce setting. Options are addressed by group AND option id (e.g. group "general", option_id "woocommerce_currency") — read the group first with wc_get_settings_group to get the exact id and the value shape it expects. Changes take effect on the live storefront immediately.
+Set one WooCommerce setting. Options are addressed by group AND option id (e.g. group "general", option_id "woocommerce_currency") — read the group first with wc_get_settings_group to get the exact id and the value shape it expects. Changes take effect on the live storefront immediately. An email recipient setting (an email's recipient, cc or bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address or woocommerce_email_reply_to_enabled) needs confirm:true as a JSON true.
 
 **🔴 Destructive** — supports a `dry_run` preview flag.  
 **Profiles:** `full`, `woo`
@@ -169,6 +169,7 @@ Set one WooCommerce setting. Options are addressed by group AND option id (e.g. 
 | `group` | string | yes | Settings group id, e.g. general. |
 | `option_id` | string | yes | Option id within the group, e.g. woocommerce_currency. |
 | `value` | any | yes | New value. Type must match what the option expects (string, boolean, or array) — check wc_get_settings_group. |
+| `confirm` | boolean | no | A JSON true, sent only after the operator confirmed it, for an email recipient setting (recipient, cc, bcc, woocommerce_stock_email_recipient, woocommerce_email_reply_to_address, woocommerce_email_reply_to_enabled): it decides who receives the store's emails or where replies go. Not sent to WooCommerce. |
 
 
 ## `wc_update_shipping_method`

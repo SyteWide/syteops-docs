@@ -44,7 +44,7 @@ Create an affiliate for an existing WordPress user.
 
 ## `faff_create_creative`
 
-Create an affiliate creative (banner/text/html link).
+Create an affiliate creative (banner/text/html link). A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `affiliate`
 
@@ -694,7 +694,7 @@ Update an affiliate (status, rate, group, payout target, note).
 
 ## `faff_update_creative`
 
-Update an affiliate creative.
+Update an affiliate creative. A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `affiliate`
 
@@ -784,7 +784,7 @@ Update a referral (amount, status, type, description). Cannot edit a paid referr
 
 ## `faff_update_referral_config`
 
-Update the referral/commission program config. Pass the full config object (fetch with faff_get_referral_config first to round-trip).
+Update the referral/commission program config. Pass the full config object (fetch with faff_get_referral_config first to round-trip). A value read back masked ("[redacted by SyteWide MCP]") is refused here, nothing sent: send the real value, or leave that field out.
 
 **Profiles:** `full`, `affiliate`
 

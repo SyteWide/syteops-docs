@@ -62,7 +62,7 @@ Common issues and solutions for SyteOps administrators.
 ### Variables Not Syncing
 
 1. Verify FlowMattic is activated and has a valid license
-2. Use the **Resync All Variables** button
+2. Use **Resync Now** (**Admin** tab, **Resync (Options ↔ FlowMattic)**)
 3. Look for FlowMattic readiness warnings in the SyteOps admin — these indicate FlowMattic isn't reachable
 
 ### FlowMattic Won't Install During Initial Setup
@@ -120,7 +120,7 @@ WooCommerce OAuth (`/wc-auth/v1/*`) is automatically allowed. For custom WooComm
 
 ## UI Issues
 
-### Save Changes Button Does Nothing on Admin Tab
+### Save Button Does Nothing on Admin Tab
 
 **Cause:** This was fixed in a previous version. Update to the latest version.
 
@@ -196,7 +196,7 @@ WooCommerce OAuth (`/wc-auth/v1/*`) is automatically allowed. For custom WooComm
 
 **Cause:** FlowMattic master sync may need a manual trigger after import.
 
-**Solution:** Use the **Resync All Variables** button in the Debug Tool.
+**Solution:** Use **Resync Now** (**Admin** tab, **Resync (Options ↔ FlowMattic)**).
 
 ## AI Providers
 
@@ -234,7 +234,7 @@ WooCommerce OAuth (`/wc-auth/v1/*`) is automatically allowed. For custom WooComm
 **Cause:** The token/secret sent by the external service does not match the one saved in SyteOps, or the request was altered in transit (unlikely over HTTPS).
 
 **Solution:**
-- Open the integration's card on the **System / API** tab and compare the saved token to what the external service is sending.
+- Open the integration's card on the **Systems/API** tab and compare the saved token to what the external service is sending.
 - If you rotated the token, update both sides in one session.
 - Confirm the webhook URL path is exact — a trailing slash or mismatched namespace will also return signature-style errors on some integrations.
 
@@ -246,14 +246,14 @@ WooCommerce OAuth (`/wc-auth/v1/*`) is automatically allowed. For custom WooComm
 
 ## Lead Attribution
 
-### "Send test email" fails instead of confirming delivery
+### "Send Test Email" fails instead of confirming delivery
 
 **Cause:** The site's email transport (your SMTP plugin or host mail) is slow or unreachable, so the test message couldn't be sent. SyteOps caps how long it waits, so the action now returns a clear failure notice quickly instead of leaving the page hanging or showing a connection-timeout error.
 
 **Solution:**
 1. Confirm your SMTP plugin (e.g. FluentSMTP, WP Mail SMTP) is configured and its own "send test" works.
 2. If you don't use an SMTP plugin, verify your host's mail service is working.
-3. Once the transport is healthy, retry **Leads → Settings → Maintenance → Send test email**.
+3. Once the transport is healthy, retry **Leads → Settings → Email Reports → Send Test Email** (save your changes first).
 
 The same fast-fail protection applies to scheduled lead summaries, so a bad transport won't stall the digest. See [Lead Attribution](features/lead-attribution) for email report settings.
 
@@ -287,7 +287,7 @@ These are **two independent systems** — do not confuse them. See [Licensing](f
 
 **Cause:** The master sync has not run yet, or the variable set is not currently published.
 
-**Solution:** Use the **Resync All Variables** button in the Debug Tool to force a sync. If still missing, confirm the tab is published: a draft tab's variables are not sent to workflows until it is.
+**Solution:** Use **Resync Now** (**Admin** tab, **Resync (Options ↔ FlowMattic)**) to force a sync. If still missing, confirm the tab is published: a draft tab's variables are not sent to workflows until it is.
 
 ## Debug Mode
 

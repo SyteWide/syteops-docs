@@ -96,7 +96,7 @@ Detect and clean up stray FlowMattic variables that are no longer managed by Syt
 
 1. Click **Show/Refresh Summary** to scan for orphaned variables
 2. Review the results
-3. Enable **Strict Orphan Deletion** mode if you want resync operations to automatically remove unrecognized variables
+3. Enable **Strict Orphan Deletion** mode if you want a resync (**Resync Now** on the Admin tab) to automatically remove unrecognized variables
 4. Click **Delete Orphaned FlowMattic Variables** to remove them permanently
 
 ### Bulk Actions

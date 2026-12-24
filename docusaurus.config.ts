@@ -14,7 +14,6 @@ const config: Config = {
   url: 'https://syteops.sytewide.com',
   baseUrl: '/',
 
-  organizationName: 'sculpted-marketing',
   projectName: 'syteops-docs',
 
   onBrokenLinks: 'throw',
