@@ -47,10 +47,11 @@ Turning it on automatically:
 
 - Sets LLMS Amplifier's own **Update Frequency** to **Manual**, so it regenerates only when a Content Pipeline runs — never on a separate schedule of its own.
 - Turns **AI Search Discovery** (GEO) on, if it wasn't already.
-- Turns on LLMS Amplifier's JSON index (`llms-index.json`) when questions or business identity publish into it.
 - Makes LLMS Amplifier the engine behind `/llms.txt` and `/llms-full.txt`, standing the built-in generator down.
 
 The GEO provider card on the Content Pipelines Log reads **LLMS Amplifier** once this is done.
+
+It does **not** turn on LLMS Amplifier's JSON index or its **Post metadata** option. Both can carry author details, so only you turn them on, in LLMS Amplifier's own settings.
 
 ### Turn it off
 
@@ -83,7 +84,10 @@ An article's questions and answers only reach the index once a reviewer has tick
 :::caution The JSON index has to be switched on
 Those two options can only publish if LLMS Amplifier is generating `llms-index.json` in the first place. If its JSON index is off, both options sit there switched on and publish nothing.
 
-Choosing LLMS Amplifier as the GEO engine (or turning one of those two options on) now turns the JSON index on automatically. On a site that already had LLMS Amplifier selected with the index off, use **Apply Recommended Amplifier Settings** on the Answer-engine publishing card — that also turns on sitemap, robots, and meta-tag discovery, and leaves your content types, limits, and identity copy alone. The button is marked **Applies immediately**: it acts when you click it and does not wait for **Save Settings**.
+SyteOps never turns the JSON index on or off. While it is off, the Answer-Engine Publishing card, the setup review and LLMS Amplifier's own health panel say that your questions and business identity are not being published. To publish them, turn on the JSON index in LLMS Amplifier's own settings.
+
+**Apply Recommended Amplifier Settings** on the same card turns on sitemap, robots and meta-tag discovery and fuller `llms.txt` entries. It leaves the JSON index, Post metadata, your content types, limits and identity copy alone. The button is marked **Applies immediately**: it acts when you click it and does not wait for **Save Settings**.
+:::
 
 ### If you update LLMS Amplifier
 
@@ -93,10 +97,54 @@ SyteOps is checked against a specific range of LLMS Amplifier versions. When you
 
 Newer versions of LLMS Amplifier can refuse a settings change while one of its own screens is saving. If that happens, SyteOps tells you the write was declined and asks you to try again in a moment — it no longer reports the change as applied. The same applies to the **Update frequency** control below. Your **Published Files** selection is never changed on your behalf: if you deliberately removed the JSON index there, SyteOps leaves that decision alone.
 
-A warning still appears above the two options when the index is off, and an entry appears in LLMS Amplifier's own health panel.
-:::
-
 Articles you have marked as **Pillar Article (Cornerstone)** are listed first in that index and carry a `content_role` of `pillar`, so they survive LLMS Amplifier's maximum-pages limit and are the ones an AI tool is pointed to.
+
+## Author names
+
+LLMS Amplifier can list the people who write on your site, with their author page, bio and website. A WordPress display name is often the same as the name used to sign in, and an author page address contains it. SyteOps takes these details out of every file LLMS Amplifier writes, whether or not answer-engine publishing is switched on.
+
+**Author names in AI files** (Content Pipelines → Answer Engine → Answer-Engine Publishing) decides what may appear:
+
+| Setting | What the files say about an author |
+|---|---|
+| **Off** (default) | Nothing |
+| **On** | The display name. A name that is or contains a sign-in name, or matches the account's email address, stays out |
+
+Author page addresses, bios and websites are never published, in either position. Changing the setting rebuilds the files once, within a few minutes. If that rebuild cannot finish, for example because LLMS Amplifier is on hold or switched off, SyteOps tries again every day until one does. People you uploaded to LLMS Amplifier yourself stay as you wrote them, unless an entry has an author page address or a sign-in name in it.
+
+### The check after every rebuild
+
+After each rebuild SyteOps reads all the published files and looks for the details of your site's accounts. If it finds one, the GEO step on the Log shows an error and LLMS Amplifier's health panel shows how many were found and in which files. It never shows the name itself. SyteOps does not change your page text: edit the page, or change the account.
+
+**What it finds**
+
+| Where | What counts |
+|---|---|
+| Where a file names the author | With the setting off, any name. With it on, any account's sign-in name, public name or email |
+| Author page addresses of this site | All of them |
+| Anywhere, text on your pages included | The email address of any account |
+| Anywhere, text on your pages included | The sign-in name of an account that can write content, as a whole word. The name of an uploaded picture counts too |
+
+It also finds them in links, with web encoding or bold and italic marks around them.
+
+**What it does not report in the text of a page**
+
+- A sign-in name that is just the person's or the business's own name: the first name, last name or both from the profile, a display name of two or more words, or the name of your site or domain. A page that mentions Jane Sample is not an error because her sign-in name is `janesample`. It still counts where a file names the author. A display name of one word does not make this exception, because WordPress fills it with the sign-in name.
+- A sign-in name that is one of these ordinary words: `admin`, `administrator`, `author`, `contributor`, `customer`, `demo`, `editor`, `guest`, `info`, `manager`, `marketing`, `office`, `owner`, `sales`, `staff`, `subscriber`, `support`, `team`, `test`, `user`, `webmaster`, `website`.
+- The sign-in names of accounts that cannot write content, such as subscribers and customers. Their email addresses still count.
+- A page address that is spelled like someone's sign-in name, such as `/team/north-desk/`.
+- A sign-in name that is part of a longer word, split up by formatting, or shown in a picture.
+- An email address with a word stuck to its front, such as `Emailjane@example.com`.
+
+If a file or your list of accounts cannot be read, the check says so and the step shows an error: it never calls that clean. Compressed copies (`.gz`, `.zip`) are opened and read. One that cannot be opened, such as a `.br` file, is named in the health panel without failing the step.
+
+If you switch LLMS Amplifier's JSON index or OKF bundle off, SyteOps also removes the files it left behind. It removes only files that LLMS Amplifier made: an OKF page goes only if it is unchanged since the plugin wrote it, and nothing you wrote yourself is touched. It clears the cached copies.
+
+**"Full post content" stays off.** If you switch it off in LLMS Amplifier, SyteOps' recommended settings button does not switch it back on.
+
+:::note
+This works while SyteOps is active. If you deactivate SyteOps, the next time LLMS Amplifier rebuilds its files they can carry author names again. When you activate SyteOps again it rebuilds them once to clean them.
+:::
 
 ## A separate front end (headless)
 

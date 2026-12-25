@@ -56,7 +56,7 @@ Turning a switch above on does not put an article's questions and answers on tha
 
 The Review Portal lets you exclude an individual article from `llms.txt`. That exclusion now applies no matter which generator you use — including every file LLMS Amplifier produces, such as its knowledge bundle. Previously it applied only while SyteOps generated the file, so an excluded article reappeared once LLMS Amplifier took over.
 
-If you use LLMS Amplifier, note that its own **Include metadata** option controls whether the per-article block appears — with that switched off in Amplifier, there is no metadata section for the questions to attach to.
+If you use LLMS Amplifier, note that its own **Include metadata** option controls whether the per-article block appears — with that switched off in Amplifier, there is no metadata section for the questions to attach to. That option also prints the author's name; see [Author names](../integrations/llms-amplifier.md#author-names) for what SyteOps lets through.
 
 :::warning Check before turning on FAQ structured data
 Many SEO plugins (Yoast, Rank Math, Squirrly) can already add FAQ structured data to a page. Two FAQ blocks on one page is invalid and search engines may flag it. Turn this on only if nothing else on your site is adding FAQ markup. The visible questions on the page use the same reviewed answers as the structured data — they are not a separate toggle.
@@ -223,8 +223,9 @@ switching off another plugin's *"remove other Json-LD from page"* setting so you
 survive. Both are reversible and both are handed back if you turn the feature off.
 
 **Needs your approval** lists what SyteOps will not do without being asked: adding the discovery
-lines to another plugin's robots file, and switching on the LLMS Amplifier settings that publish the
-index file your answer surfaces write into. Each has a button.
+lines to another plugin's robots file, and switching on LLMS Amplifier's discovery settings. Each has
+a button. Neither turns on LLMS Amplifier's JSON index: while it is off, the review says that your
+questions and business identity are not being published, and you decide in LLMS Amplifier's settings.
 
 The review never blocks anything — answer-engine publishing is already on by the time you see it, and
 closing it changes nothing. **Not Now** is remembered against *what the review said*, not as a

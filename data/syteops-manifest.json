@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "syteops_version": "2.0.000",
+    "syteops_version": "2.1.001",
     "operations": [
         {
             "resource": "users",
@@ -289,11 +289,11 @@
         {
             "resource": "status",
             "action": "get",
-            "summary": "Read-only summary: plugin version, active modules, integration toggle counts.",
+            "summary": "Read-only summary: plugin version, active modules, integration toggle counts, the host's PHP code-cache settings, the last update signature check.",
             "params": [],
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {version, active_modules[], integrations_enabled_count}"
+            "returns": "data: {version, active_modules[], integrations_enabled_count, code_cache: {enabled, validate_timestamps, revalidate_freq (seconds)} (PHP OPcache settings of the process answering; null when a value cannot be read, which is not the same as off or 0), update_signature: {mode (report: updates are checked, never stopped), trusted_keys: {name: key id}, last: {at, kind (update or install), status (verified, allowed, missing, bad, unreachable, unchecked or error), reason, version, installed, sha256, signer} or null}}"
         },
         {
             "resource": "status",
@@ -4807,7 +4807,7 @@
         {
             "resource": "switches",
             "action": "list",
-            "summary": "Read feature on/off switches with the state each feature is in now (a Review Portal flag nobody saved reads on). Ids: review_notify_on_receive, review_notify_on_update, review_notify_on_publish, review_notify_on_held, review_notify_on_defer, review_notify_on_image_feedback, review_reminder, review_allow_scheduling, review_soft_lock, social_publish, documents, documents_notifications, visitor_check_email, site_code_header, site_code_body, site_code_posts_top, site_code_posts_bottom, callbacks_call_total, ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send, hot_warm_crm_send, form_call_button_style, lead_messages, repeat_caller, rest_restriction, auth_hardening, debug_log_guard, rest_logging. confirm says which direction needs confirm:true on switches.set. off_over_connected_tools is false for rest_restriction, auth_hardening and debug_log_guard: a connected tool cannot turn those off. Never returns saved code. note names each unmet condition of a switch saved on that reads off (\"needs Full contact details\"), and a feature kept on by a filter or another setting while the saved flag is off.",
+            "summary": "Read feature on/off switches with the state each feature is in now (a Review Portal flag nobody saved reads on). Ids: review_notify_on_receive, review_notify_on_update, review_notify_on_publish, review_notify_on_held, review_notify_on_defer, review_notify_on_image_feedback, review_reminder, review_allow_scheduling, review_soft_lock, social_publish, documents, documents_notifications, visitor_check_email, site_code_header, site_code_body, site_code_posts_top, site_code_posts_bottom, callbacks_call_total, ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send, hot_warm_crm_send, form_call_button_style, lead_messages, repeat_caller, llms_author_names, rest_restriction, auth_hardening, debug_log_guard, rest_logging. confirm says which direction needs confirm:true on switches.set. off_over_connected_tools is false for rest_restriction, auth_hardening and debug_log_guard: a connected tool cannot turn those off. Never returns saved code. note names each unmet condition of a switch saved on that reads off (\"needs Full contact details\"), and a feature kept on by a filter or another setting while the saved flag is off.",
             "params": {
                 "switch": {
                     "type": "string",
@@ -4823,7 +4823,7 @@
         {
             "resource": "switches",
             "action": "set",
-            "summary": "Switch one feature on or off. A request for the state already in force writes nothing (changed false), so a default is never stored. A switch that starts mail, outbound posts or front-end code, records requests, or loosens a security control needs confirm:true in the direction its confirm field names (409 confirmation_required, nothing written): site_code_* on, social_publish on, documents_notifications on, visitor_check_email on, review mail switches on, ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send, hot_warm_crm_send and lead_messages on, rest_logging on, rest_restriction either way, auth_hardening and debug_log_guard off. A connected tool (an API key, the read-only key, an Application Password, the MCP or a call with no transport) cannot turn rest_restriction, auth_hardening or debug_log_guard OFF: 403 dashboard_only, whatever confirm says, nothing written and no record; turning them ON stays allowed, and a person in wp-admin or the WP-CLI is unchanged. Site Code only switches saved code on; it never reads or writes the code text. A real change leaves one lasting record (the switch id, the old and new state, who and how) whatever the debug setting; a no-op or refusal leaves none. rest_restriction on also clears Block All, and debug_log_guard rewrites the wp-content/.htaccess rules at once.",
+            "summary": "Switch one feature on or off. A request for the state already in force writes nothing (changed false), so a default is never stored. A switch that starts mail, outbound posts or front-end code, records requests, or loosens a security control needs confirm:true in the direction its confirm field names (409 confirmation_required, nothing written): site_code_* on, social_publish on, documents_notifications on, visitor_check_email on, review mail switches on, ringtonic_call_status_sync, ringtonic_call_status_inbound, qualification_crm_send, hot_warm_crm_send and lead_messages on, llms_author_names on (publishes author display names), rest_logging on, rest_restriction either way, auth_hardening and debug_log_guard off. A connected tool (an API key, the read-only key, an Application Password, the MCP or a call with no transport) cannot turn rest_restriction, auth_hardening or debug_log_guard OFF: 403 dashboard_only, whatever confirm says, nothing written and no record; turning them ON stays allowed, and a person in wp-admin or the WP-CLI is unchanged. Site Code only switches saved code on; it never reads or writes the code text. A real change leaves one lasting record (the switch id, the old and new state, who and how) whatever the debug setting; a no-op or refusal leaves none. rest_restriction on also clears Block All, and debug_log_guard rewrites the wp-content/.htaccess rules at once.",
             "params": {
                 "switch": {
                     "type": "string",

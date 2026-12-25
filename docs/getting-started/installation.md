@@ -63,6 +63,14 @@ SyteOps modules are distributed as ZIP packages and must be uploaded before they
 SyteOps updates from the official release channel. WordPress checks for updates automatically; there is nothing to
 configure.
 
+Before WordPress unpacks a SyteOps update or an uploaded SyteOps ZIP, the site checks that it was signed by its maker and
+was not changed on the way. In this version the check only records its result. It never stops an update.
+
+On the server, the plugin's `update-check` WP-CLI command downloads the current release and checks it without installing it.
+With `--last` it shows the last recorded result instead.
+
+A result of "no signature was found" is normal for releases before 2.1.000.
+
 ## Next Steps
 
 - [Configuration Reference](configuration) — all settings and their defaults
