@@ -209,6 +209,12 @@ records need to stay usable, and says so in the uninstall log line, with the row
 credentials for RingTonic are still removed. A lead record is also kept when it could not be read at all.
 Otherwise the log line says which files were written and where.
 
+**Deleting a site from a multisite network is different.** When SyteOps is network-active, or active on the
+network's main site, deleting a site also removes that site's SyteOps tables, including its lead data, and no copy
+is saved first. If SyteOps is active only on the site you delete, those tables stay in the database. Export anything
+you want to keep before you delete the site. On a network uninstall, SyteOps also removes the tables left by sites
+that were deleted earlier, including their lead data, and saves no copy. Sites still on the network are not affected by that step.
+
 **A settings snapshot is kept too, when you chose to keep your FlowMattic variables.** If the variables are
 kept when the plugin is deleted, the `backups` folder also receives one settings snapshot file per site. It
 holds the settings those variables come from, your integration switches and your variable-set tabs. Saved keys

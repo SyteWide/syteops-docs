@@ -12,7 +12,7 @@ description: Manage API operations for the status resource.
 
 ## `get`
 
-Read-only summary: plugin version, active modules, integration toggle counts.
+Read-only summary: plugin version, active modules, integration toggle counts, the host's PHP code-cache settings, the last update signature check.
 
 **Access:** SyteOps Admin or API key.
 
@@ -23,7 +23,7 @@ _No parameters._
 
 **Returns**
 
-data: &#123;version, active_modules[], integrations_enabled_count}
+data: &#123;version, active_modules[], integrations_enabled_count, code_cache: &#123;enabled, validate_timestamps, revalidate_freq (seconds)} (PHP OPcache settings of the process answering; null when a value cannot be read, which is not the same as off or 0), update_signature: &#123;mode (report: updates are checked, never stopped), trusted_keys: &#123;name: key id}, last: &#123;at, kind (update or install), status (verified, allowed, missing, bad, unreachable, unchecked or error), reason, version, installed, sha256, signer} or null}}
 
 **Request**
 

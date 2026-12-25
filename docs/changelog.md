@@ -8,6 +8,47 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.1.001
+
+- **Fixed:** Author names, author page addresses, bios and websites no longer appear in the AI files LLMS Amplifier writes. The files are rebuilt once after the update.
+- **Added:** [Author names in AI files](integrations/llms-amplifier.md#author-names): a setting to publish author display names, off by default. A name that is or contains a sign-in name stays out. Connected tools can switch it with `llms_author_names`.
+- **Added:** After every rebuild the AI files are checked for sign-in names, account emails and author page addresses. A find shows on the Log and in LLMS Amplifier's health panel. [What it finds](integrations/llms-amplifier.md#the-check-after-every-rebuild).
+- **Changed:** LLMS Amplifier's JSON index and Post metadata are never switched on for you. While the index is off, SyteOps says that your questions and business identity are not being published.
+
+## v2.1.000
+
+- **Added:** Plugin updates are now checked for their maker's signature before they are unpacked. This release only records the result and never stops an update.
+- **Added:** A new WP-CLI command, `update-check`, downloads the current release and checks its signature without installing it. With `--last` it shows the result of the last install or update.
+- **Added:** The Manage API status read reports the last update signature check.
+
+## v2.0.007
+
+- **Added:** The Manage API status read now reports the server's PHP code cache (OPcache) settings: whether it is on, whether it checks for changed files, and how often.
+
+## v2.0.006
+
+- **Fixed:** Uninstalling no longer removes lead data, posts or related records when the database could not be read reliably.
+
+## v2.0.005
+
+- **Changed:** An unused bundled update library is removed. Updates and "Clear Update Cache" work as before.
+
+## v2.0.004
+
+- **Fixed:** Deleting the plugin from a WordPress network now also removes the database tables left behind by sites that were deleted from the network earlier, including their lead data. No copy is saved first. Sites still on the network are not affected by this step, and single-site installs are unchanged.
+
+## v2.0.003
+
+- **Changed:** An old licensing password field that nothing used is retired. It is no longer copied into automation variables, and any stored copy is deleted on update.
+
+## v2.0.002
+
+- **Changed:** The retired GitHub token is no longer sent to connected sites or stored on them, and any stored copy is removed on update.
+
+## v2.0.001
+
+- **Fixed:** Deleting a site from a multisite network now also removes that site's plugin tables, including its lead data, when the plugin is network-active or active on the network's main site. No copy is saved first.
+
 ## v2.0.000
 
 - Version 2.0: SyteOps now updates only from the official release channel. The GitHub update source is removed.
