@@ -8,6 +8,26 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.1.005
+
+- **Fixed:** Trying a wrong or blocked key in setup no longer locks a site that was active. A refusal of the site's own key still locks it.
+- **Fixed:** Search, notes key delete and variable delete in the Debug Tool check who is asking before they do anything.
+
+## v2.1.004
+
+- **Fixed:** First-time setup no longer accepts a fixed setup password. A connection key from the server is always needed.
+- **Fixed:** A failed activation keeps the connection the site already had: its connection ID, license email and server address.
+- **Fixed:** The setup policy pages, FlowMattic maintenance, profile picture copy and Find/Replace check who is asking before they do anything. Find/Replace needs a SyteOps Admin.
+
+## v2.1.003
+
+- **Fixed:** The lead IP block refuses the same private and reserved addresses on every PHP version, including some special-purpose IPv6 and multicast addresses it allowed before.
+- **Changed:** Code comments now name the split rule files; no change in behavior.
+
+## v2.1.002
+
+- **Fixed:** Saving Email look settings by WP-CLI or the Manage API no longer waits on another site's save on the same database server.
+
 ## v2.1.001
 
 - **Fixed:** Author names, author page addresses, bios and websites no longer appear in the AI files LLMS Amplifier writes. The files are rebuilt once after the update.
