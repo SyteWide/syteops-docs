@@ -8,6 +8,10 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.1.006
+
+- **Changed:** The license server's gateway no longer uses a password. Only a SyteOps Admin turns it on or off; an import, a restore or a settings save never does. License checks go on as before.
+
 ## v2.1.005
 
 - **Fixed:** Trying a wrong or blocked key in setup no longer locks a site that was active. A refusal of the site's own key still locks it.
