@@ -132,7 +132,7 @@ It also finds them in links, with web encoding or bold and italic marks around t
 - A sign-in name that is just the person's or the business's own name: the first name, last name or both from the profile, a display name of two or more words, or the name of your site or domain. A page that mentions Jane Sample is not an error because her sign-in name is `janesample`. It still counts where a file names the author. A display name of one word does not make this exception, because WordPress fills it with the sign-in name.
 - A sign-in name that is one of these ordinary words: `admin`, `administrator`, `author`, `contributor`, `customer`, `demo`, `editor`, `guest`, `info`, `manager`, `marketing`, `office`, `owner`, `sales`, `staff`, `subscriber`, `support`, `team`, `test`, `user`, `webmaster`, `website`.
 - The sign-in names of accounts that cannot write content, such as subscribers and customers. Their email addresses still count.
-- A page address that is spelled like someone's sign-in name, such as `/team/north-desk/`.
+- A page address that is spelled like someone's sign-in name, such as `/team/north-desk/`, when that account's author address is spelled the same. New accounts get a [random author address](../features/rest-api-restriction.md#author-addresses-of-new-accounts), so for them it does count.
 - A sign-in name that is part of a longer word, split up by formatting, or shown in a picture.
 - An email address with a word stuck to its front, such as `Emailjane@example.com`.
 
