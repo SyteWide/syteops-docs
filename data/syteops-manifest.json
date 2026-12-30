@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "syteops_version": "2.2.001",
+    "syteops_version": "2.2.002",
     "operations": [
         {
             "resource": "users",
@@ -3290,7 +3290,7 @@
             "strict": true,
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}, brands: [{id, name}], ignored}. 409 newsletters_off|not_ready|provider_missing (nothing called), 429 rate_limited"
+            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}, brands: [{id, name}], ignored}. 409 newsletters_off|not_ready|address_refused|provider_missing (nothing called), 429 rate_limited"
         },
         {
             "resource": "newsletter",
@@ -3312,7 +3312,7 @@
             "strict": true,
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}, brand_id, lists: [{id, name, allowed}], ignored, allowed_missing[]}. 409 newsletters_off|not_ready|provider_missing (nothing called), 422 invalid_brand, 429 rate_limited"
+            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}, brand_id, lists: [{id, name, allowed}], ignored, allowed_missing[]}. 409 newsletters_off|not_ready|address_refused|provider_missing (nothing called), 422 invalid_brand, 429 rate_limited"
         },
         {
             "resource": "newsletter",
@@ -3503,7 +3503,7 @@
             "strict": true,
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}}. 404 not_found, 409 confirmation_required|newsletters_off|not_ready|duplicate|busy|changed|not_approved|draft_exists, 422 no_subject|empty_body|no_lists|list_not_allowed|missing_address|missing_unsubscribe|too_large, 429 rate_limited, 500 record_failed"
+            "returns": "data: {result, message, blockers[], called: {provider, endpoint, sent}}. 404 not_found, 409 confirmation_required|newsletters_off|not_ready|address_refused|duplicate|busy|changed|not_approved|draft_exists, 422 no_subject|empty_body|no_lists|list_not_allowed|missing_address|missing_unsubscribe|too_large, 429 rate_limited, 500 record_failed"
         },
         {
             "resource": "squirrly",

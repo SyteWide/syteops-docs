@@ -142,4 +142,6 @@ This is a specialized module for vendors and agencies distributing licensed soft
 - Connects your SyteOps Server to FluentCart so that product purchases automatically provision licenses.
 - Manages the full license lifecycle: activation, validation, expiration, and revocation.
 - Once a day it checks that each enabled product's store API answers. The **Products** table on **Store Licensing** shows the last result and when it ran.
+- **Store Licensing** is for a SyteOps Admin only.
+- While the store does not answer, customers are told to try again later, and no failed try is counted against their license key.
 

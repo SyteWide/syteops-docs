@@ -56,7 +56,7 @@ _No parameters._
 
 **Returns**
 
-data: &#123;result, message, blockers[], called: &#123;provider, endpoint, sent}, brands: [&#123;id, name}], ignored}. 409 newsletters_off|not_ready|provider_missing (nothing called), 429 rate_limited
+data: &#123;result, message, blockers[], called: &#123;provider, endpoint, sent}, brands: [&#123;id, name}], ignored}. 409 newsletters_off|not_ready|address_refused|provider_missing (nothing called), 429 rate_limited
 
 **Request**
 
@@ -86,7 +86,7 @@ Create a saved newsletter as a DRAFT in the provider, never sent or scheduled. N
 
 **Returns**
 
-data: &#123;result, message, blockers[], called: &#123;provider, endpoint, sent}}. 404 not_found, 409 confirmation_required|newsletters_off|not_ready|duplicate|busy|changed|not_approved|draft_exists, 422 no_subject|empty_body|no_lists|list_not_allowed|missing_address|missing_unsubscribe|too_large, 429 rate_limited, 500 record_failed
+data: &#123;result, message, blockers[], called: &#123;provider, endpoint, sent}}. 404 not_found, 409 confirmation_required|newsletters_off|not_ready|address_refused|duplicate|busy|changed|not_approved|draft_exists, 422 no_subject|empty_body|no_lists|list_not_allowed|missing_address|missing_unsubscribe|too_large, 429 rate_limited, 500 record_failed
 
 **Request**
 
@@ -229,7 +229,7 @@ List one brand's lists &#123;id, name, allowed} (the saved brand unless `brand_i
 
 **Returns**
 
-data: &#123;result, message, blockers[], called: &#123;provider, endpoint, sent}, brand_id, lists: [&#123;id, name, allowed}], ignored, allowed_missing[]}. 409 newsletters_off|not_ready|provider_missing (nothing called), 422 invalid_brand, 429 rate_limited
+data: &#123;result, message, blockers[], called: &#123;provider, endpoint, sent}, brand_id, lists: [&#123;id, name, allowed}], ignored, allowed_missing[]}. 409 newsletters_off|not_ready|address_refused|provider_missing (nothing called), 422 invalid_brand, 429 rate_limited
 
 **Request**
 
