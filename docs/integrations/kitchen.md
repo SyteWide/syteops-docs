@@ -133,6 +133,7 @@ Leave **Kitchen address** empty for a workspace on kitchen.co: the token is then
 - Changing it turns **Sync with Kitchen** and **Receive label changes** off. Check the address shown, then turn them on again and save.
 - It is never taken from a configuration file, backup or restore point, this site's own included: the site keeps its own address, as it keeps its own token.
 - An IP address, a port, a path, `localhost` or a local name, capital letters, a trailing dot or this site's own address are refused.
+- A name that points to a private or reserved network address (IPv4 or IPv6) is refused: a new one is not saved, and nothing is sent to a saved one while it does. The same goes for a name your server cannot find; try again when it can.
 
 The **Webhook secret** comes from the Kitchen webhook: Kitchen makes the secret itself and shows it when the webhook is created. Sending cards does not need it; receiving label changes does (see below).
 
@@ -209,6 +210,7 @@ If Kitchen's answer is lost while a card is being made, the sync looks for the c
 | The token works, but it cannot see that board. | Check the board id, and that the token's member belongs to the board. |
 | Kitchen answered with a redirect, which is never followed. | Check the workspace name. |
 | Members check (GET /members) failed, HTTP 4xx: Kitchen refused the request as invalid. | The token went to an address that is not your Kitchen's API. For a white-labeled portal, set the **Kitchen address**. |
-| The saved Kitchen address is not a plain host name. | Enter just the host name, such as `portal.example.com`, and save. |
+| The saved Kitchen address is not a public host name. | Enter just the host name, such as `portal.example.com`, and save. If it already is one, it points to a private or reserved network address: correct its DNS records. |
+| The Kitchen address was not saved. | The name could not be found, or it points to a private or reserved network address. Enter your public portal's host name, or leave the field empty for kitchen.co. |
 | Kitchen asked this site to wait before calling again. | Wait a minute and test again. |
 | This site could not reach Kitchen. | A network problem between your server and Kitchen. Try again in a minute. |

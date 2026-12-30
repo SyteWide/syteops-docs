@@ -63,13 +63,48 @@ SyteOps modules are distributed as ZIP packages and must be uploaded before they
 SyteOps updates from the official release channel. WordPress checks for updates automatically; there is nothing to
 configure.
 
+To let WordPress install them by itself, switch on automatic updates for SyteOps on the **Plugins** screen. It then also happens on a
+site where nobody opens the admin. Two things are left alone, and the Plugins screen says so:
+
+- **A refused update** is tried again after a pause of a few hours to three days, not at every check.
+- **A version you went back from** is not installed again by itself. The next newer version is. You can install any version by hand.
+  This works when you go back to 2.2.000 or later. Before going back further, switch automatic updates off for SyteOps.
+
 Before WordPress unpacks a SyteOps update or an uploaded SyteOps ZIP, the site checks that it was signed by its maker and
-was not changed on the way. In this version the check only records its result. It never stops an update.
+was not changed on the way. If not, the update is refused: nothing is changed, the installed version stays active, and the
+message says why.
+
+| Message | What to do |
+|---|---|
+| "this copy of SyteOps is not the one its maker signed" | Do not install that file. Clear the update cache and try again. If it happens again, contact support. |
+| "no valid signature was found" | The file has no signature, or it could not be checked. Releases before 2.1.000 have none. |
+| "the signature could not be fetched" | The release server could not be reached. Try again in a few minutes. |
 
 On the server, the plugin's `update-check` WP-CLI command downloads the current release and checks it without installing it.
-With `--last` it shows the last recorded result instead.
+With `--last` it shows the last recorded result instead. Both show the mode the site is in.
 
-A result of "no signature was found" is normal for releases before 2.1.000.
+### Uploading an older version
+
+A ZIP of 2.1.000 or later can be uploaded to go back to that version. An older release, a beta or a test build is refused. To
+install one anyway, allow that exact file by its SHA-256 fingerprint in `wp-config.php`, above the line that says to stop
+editing, and remove the line afterwards:
+
+```php
+define('SYTEOPS_UPDATE_ALLOW_SHA256', 'the 64-character fingerprint of the ZIP');
+```
+
+`update-check --last` shows the fingerprint of the file that was refused. Compare it with the one of the file you trust.
+
+### Recording only
+
+This line makes a site record the result and install either way:
+
+```php
+define('SYTEOPS_UPDATE_SIGNATURE_MODE', 'report');
+```
+
+Only exactly `report` does that. The site then installs unsigned updates, so use it for a short time only. The `update-check`
+command warns as long as the line is there. No setting and no remote call can change the mode.
 
 ## Next Steps
 

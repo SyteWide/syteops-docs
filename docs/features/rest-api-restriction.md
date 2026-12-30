@@ -141,6 +141,16 @@ It also strips `author_url` from OEmbed responses (the URL contains the login sl
 
 One exception: a request that carries a matching PhantomStudio key can read authors who have published, and the authors embedded in posts. Author pages and `?author=` stay hidden.
 
+### Author addresses of new accounts
+
+WordPress makes the public author address of an account (the last part of `/author/<slug>/`) from its sign-in name, and many themes and SEO plugins print that address on your pages. While the defense is on, every **new** account gets a random author address instead.
+
+- **Existing accounts are not changed.** They keep the address they have, and saving a profile keeps it too.
+- An author address that is chosen when the account is made stays, unless it is the sign-in name or made from it.
+- With the defense off, WordPress makes the address from the sign-in name again.
+- **The display name is not covered.** WordPress shows the sign-in name as the display name when no name is filled in, so give every author a first and last name or a display name.
+- For a public author page with a readable address, set the address you want on that account first, for example with WP-CLI: `wp user update <id> --user_nicename=<address>`.
+
 ### Independent of REST Restriction
 
 This is a **separate** control from **Enable REST Restriction** and **Block All REST API** above. Use it when you want enumeration protection without locking down the rest of the REST API — for example, on a marketing site where you still want `/wp-json/wp/v2/posts` to work for headless previews but you do not want `/wp-json/wp/v2/users` exposed.

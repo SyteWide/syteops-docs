@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "syteops_version": "2.1.006",
+    "syteops_version": "2.2.000",
     "operations": [
         {
             "resource": "users",
@@ -293,7 +293,7 @@
             "params": [],
             "destructive": false,
             "capability": "manage_options",
-            "returns": "data: {version, active_modules[], integrations_enabled_count, code_cache: {enabled, validate_timestamps, revalidate_freq (seconds)} (PHP OPcache settings of the process answering; null when a value cannot be read, which is not the same as off or 0), update_signature: {mode (report: updates are checked, never stopped), trusted_keys: {name: key id}, last: {at, kind (update or install), status (verified, allowed, missing, bad, unreachable, unchecked or error), reason, version, installed, sha256, signer} or null}}"
+            "returns": "data: {version, active_modules[], integrations_enabled_count, code_cache: {enabled, validate_timestamps, revalidate_freq (seconds)} (PHP OPcache settings of the process answering; null when a value cannot be read, which is not the same as off or 0), update_signature: {mode (refuse: a package of this plugin that is not verified is not installed; report: it is recorded and installed either way), warning (empty, or in words that this site installs unsigned updates and which wp-config.php line does that), trusted_keys: {name: key id}, last: {at, kind (update or install), status (verified, allowed, missing, bad, unreachable, unchecked or error), reason, version, installed, sha256, signer, outcome (refused or let_through; absent in a result recorded before 2.2.000)} or null}, automatic_update: {held_version (automatic updates do not install it: the site went back from it), paused_version, paused_until (a refused package and when it is tried again)}; each empty when there is nothing}"
         },
         {
             "resource": "status",

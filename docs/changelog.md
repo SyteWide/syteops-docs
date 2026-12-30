@@ -8,6 +8,16 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.2.000
+
+- **Changed:** An update or an uploaded ZIP of SyteOps that its maker did not sign, or that was changed on the way, is refused before anything is unpacked. The installed version stays in place and active.
+- **Changed:** A release from before 2.1.000 can no longer be uploaded by hand, because it has no signature. One line in `wp-config.php` allows one exact ZIP. See [Plugin Updates](getting-started/installation#plugin-updates).
+- **Changed:** New accounts get a random public author address instead of one made from the sign-in name, while User Enumeration Defense is on. Existing accounts and display names are not changed.
+- **Changed:** Where automatic updates are switched on for SyteOps, they now also work on sites where nobody opens the admin. A refused update is not downloaded again at every check, and a version you went back from is not installed again by itself. See [Plugin Updates](getting-started/installation#plugin-updates).
+- **Added:** The update check command and the Manage API status show whether a site refuses unsigned updates, and warn when a line in `wp-config.php` turns that off.
+- **Fixed:** An old copy of an update file in a web cache or in WP-CLI's own cache is no longer used.
+- **Fixed:** A custom Kitchen address that points to a private or reserved network address, IPv4 or IPv6, is refused, so the API token is not sent there. See [Kitchen](integrations/kitchen#the-kitchen-address).
+
 ## v2.1.006
 
 - **Changed:** The license server's gateway no longer uses a password. Only a SyteOps Admin turns it on or off; an import, a restore or a settings save never does. License checks go on as before.

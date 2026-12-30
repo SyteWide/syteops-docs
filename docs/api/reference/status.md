@@ -23,7 +23,7 @@ _No parameters._
 
 **Returns**
 
-data: &#123;version, active_modules[], integrations_enabled_count, code_cache: &#123;enabled, validate_timestamps, revalidate_freq (seconds)} (PHP OPcache settings of the process answering; null when a value cannot be read, which is not the same as off or 0), update_signature: &#123;mode (report: updates are checked, never stopped), trusted_keys: &#123;name: key id}, last: &#123;at, kind (update or install), status (verified, allowed, missing, bad, unreachable, unchecked or error), reason, version, installed, sha256, signer} or null}}
+data: &#123;version, active_modules[], integrations_enabled_count, code_cache: &#123;enabled, validate_timestamps, revalidate_freq (seconds)} (PHP OPcache settings of the process answering; null when a value cannot be read, which is not the same as off or 0), update_signature: &#123;mode (refuse: a package of this plugin that is not verified is not installed; report: it is recorded and installed either way), warning (empty, or in words that this site installs unsigned updates and which wp-config.php line does that), trusted_keys: &#123;name: key id}, last: &#123;at, kind (update or install), status (verified, allowed, missing, bad, unreachable, unchecked or error), reason, version, installed, sha256, signer, outcome (refused or let_through; absent in a result recorded before 2.2.000)} or null}, automatic_update: &#123;held_version (automatic updates do not install it: the site went back from it), paused_version, paused_until (a refused package and when it is tried again)}; each empty when there is nothing}
 
 **Request**
 
