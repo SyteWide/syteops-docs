@@ -8,6 +8,14 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.2.002
+
+- **Fixed:** When the store you sell licenses from is down, slow or refuses the connection, your customers are told to try again later, and no failed try is counted. Before, a few checks during an outage could block a valid license key for 15 minutes. A wrong key still counts.
+- **Fixed:** The **Store Licensing** screen, its forms and its buttons are for a SyteOps Admin only. Before, every administrator could use them.
+- **Fixed:** A content source whose **Forward to Workflow** is set to sign in, but has no saved secret or one that cannot be read, no longer forwards articles without the sign-in. The article itself still arrives, and the **Log** says to type the secret. If your workflow needs no sign-in, set the **Auth mode** to **None**. See [Forward to a workflow](features/content-pipelines#forward-to-a-workflow).
+- **Fixed:** When it is not known whether a newsletter draft was made, the message now says to look in your mailing service and how to clear the record so you can create the draft again. See [Check Sendy](features/newsletters#check-sendy).
+- **Fixed:** A Sendy address that is refused because it points to a private or reserved network now says so when you create a newsletter draft; before, the message was "Newsletters are not set up yet".
+
 ## v2.2.001
 
 - **Fixed:** A Sendy installation address that points to a private or reserved network address, IPv4 or IPv6, is refused, so the API key is not sent there. See [Sendy](integrations/sendy#settings).

@@ -476,6 +476,8 @@ Expand **Forward to Workflow** on a source's card to also send each mapped artic
 
 If you change the address to another host, enter the **Auth secret** again. Until you do, nothing is sent to the new address, and the card and the **Log** say so. Putting the old address back works without typing. An address on a private network, or one that cannot be found, is not saved; a workflow on this same site is fine.
 
+With any **Auth mode** other than **None**, nothing is sent while the **Auth secret** is missing or cannot be read. The draft is still created, and the **Log** says to type the secret. If the workflow needs no sign-in, choose **None**.
+
 Forwarding is optional and never gets in the way: SyteOps always creates the Review Portal draft first, then sends a copy of the mapped content to your workflow in the background. A slow or unreachable workflow endpoint never delays or blocks the draft.
 
 ## Listing image
