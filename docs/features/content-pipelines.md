@@ -306,7 +306,7 @@ You can copy a source's **setup** (name, mapping, custom fields, forwarding, and
 
 1. On the source card, click **Export**. Your browser downloads a JSON file. It does **not** include webhook secrets, assigned authors or reviewers, or already-ingested posts.
 2. On the destination site, open **Content Sources** and click **Import**, then choose that file.
-3. If a source with the same slug already exists, confirm overwrite. The destination keeps its own identity; a **new** webhook secret is issued (unless the source uses no verification). Paste a new forwarding credential if outbound forwarding is still needed.
+3. If a source with the same slug already exists, confirm overwrite. The destination keeps its own identity; a **new** webhook secret is issued (unless the source uses no verification). A forwarding credential you saved here stays, but it is sent only to the address you typed it for. Enter it again if the file brings another address.
 4. Copy the new Ingest URL (and secret, when shown) into the sending app.
 
 An imported mapping that was already approved stays live when it still maps at least one field.
@@ -473,6 +473,8 @@ Expand **Forward to Workflow** on a source's card to also send each mapped artic
 2. Enter the **Workflow webhook URL** from FlowMattic.
 3. Pick an **Auth mode** — **None**, **Bearer token**, **Basic auth**, or **Bearer + Basic** — to match what the workflow expects, and enter the matching **Auth secret** (leave it blank to keep whatever secret is already saved).
 4. Click **Save source**.
+
+If you change the address to another host, enter the **Auth secret** again. Until you do, nothing is sent to the new address, and the card and the **Log** say so. Putting the old address back works without typing. An address on a private network, or one that cannot be found, is not saved; a workflow on this same site is fine.
 
 Forwarding is optional and never gets in the way: SyteOps always creates the Review Portal draft first, then sends a copy of the mapped content to your workflow in the background. A slow or unreachable workflow endpoint never delays or blocks the draft.
 

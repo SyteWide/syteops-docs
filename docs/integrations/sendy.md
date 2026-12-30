@@ -36,7 +36,7 @@ Your site can take a newsletter sign-up from a popup you build (for example in E
 
 On **Systems/API**, in the **Sendy** card (shown while the Sendy integration is on). **Connection** holds the key, list ID and installation address, **Newsletter Sign-Up** the switch and limits, **Sign-Up Fields** the optional name, offer and field settings, and **Email Check (Reoon)** the optional check:
 
-- **Sendy installation address** — the https address of your Sendy, for example `https://newsletter.example.com`. It must be https, with no port, query or login, on a public host other than this site. It can be set only on this screen (not through the API or MCP), because it decides where your API key is sent.
+- **Sendy installation address** — the https address of your Sendy, for example `https://newsletter.example.com`. It must be https, with no port, query or login, on a public host other than this site. It can be set only on this screen (not through the API or MCP), because it decides where your API key is sent. A name that points to a private or reserved network address (IPv4 or IPv6) is refused: a new one is not saved, and nothing is sent to a saved one while it does. The same goes for a name your server cannot find. A visitor whose sign-up could not be sent for either reason sees an error and can try again.
 - **Newsletter sign-up endpoint** — the on/off switch, off by default. It refuses sign-ups until the integration, API key, list ID and address are set; the note under it says what is missing.
 - **Sign-ups per visitor per hour** — default 5.
 - **Sign-ups per hour for the whole site** — default 30. Past it, sign-ups wait for the next hour.
