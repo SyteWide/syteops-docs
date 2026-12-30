@@ -67,9 +67,9 @@ A destination is where the generated update is sent. Under **Destinations** in t
 1. Click **Add Destination**.
 2. Fill in:
    - **Name** — a label for the destination, like "LinkedIn (via Zapier)" or "Marketing Slack."
-   - **Webhook URL** — the address the update will be sent to.
+   - **Webhook URL** — the address the update will be sent to. An address on a private network, or one that cannot be found, is not saved.
    - **Auth** — how the destination expects to be authenticated: **none**, **bearer** (an `Authorization: Bearer` header), **basic** (a basic-auth header), or **both**.
-   - **Secret** — the token, key, or credential your webhook requires, if any. Leave this blank when editing an existing destination to keep the value that's already saved — only fill it in when setting a new secret. It's stored encrypted and is never shown back to you in the field.
+   - **Secret** — the token, key, or credential your webhook requires, if any. Leave this blank when editing an existing destination to keep the value that's already saved — only fill it in when setting a new secret. It's stored encrypted and is never shown back to you in the field. If you change the **Webhook URL** to another host, enter the secret again: until you do, nothing is sent there. A scheduled post waits for it, up to a day after its time.
 3. Click **Save Settings** at the bottom of the page. It saves Social Publishing together with the settings in the other Content Pipelines views; this view has no separate Save. Until you click it, the line beside the button reads **Unsaved changes**, and your browser asks before you close the tab.
 
 **For LinkedIn:** SyteOps doesn't post to LinkedIn directly. Set the Webhook URL to a trigger in Make, Zapier, or n8n, and build the rest of the automation (the LinkedIn post step, with its own LinkedIn connection) inside that tool.

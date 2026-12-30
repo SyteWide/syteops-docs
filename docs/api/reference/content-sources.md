@@ -288,7 +288,7 @@ _No parameters._
 
 **Returns**
 
-data.sources[]: array of &#123;id, name, slug, enabled, status, auth_mode, target_post_type, cpt_post_type, shape_fingerprint, mapping, mapping_status, sample, default_author_id, pin_author, default_reviewers, default_ccs, default_post_status, meta_fields, fm_variables, forward_enabled, forward_url, forward_auth_mode, created_at, updated_at} (secret and forward_secret are never included)
+data.sources[]: array of &#123;id, name, slug, enabled, status, auth_mode, target_post_type, cpt_post_type, shape_fingerprint, mapping, mapping_status, sample, default_author_id, pin_author, default_reviewers, default_ccs, default_post_status, meta_fields, fm_variables, forward_enabled, forward_url, forward_auth_mode, forward_secret_retype (true: the address changed after the forward secret was typed, nothing is forwarded until it is sent again), created_at, updated_at} (secret and forward_secret are never included)
 
 **Request**
 

@@ -8,6 +8,12 @@ description: Release history and user-facing changes for each SyteOps version.
 
 A running log of user-facing changes in each SyteOps release. Only features, improvements, and fixes that affect the admin experience are listed here.
 
+## v2.2.001
+
+- **Fixed:** A Sendy installation address that points to a private or reserved network address, IPv4 or IPv6, is refused, so the API key is not sent there. See [Sendy](integrations/sendy#settings).
+- **Fixed:** A newsletter sign-up that could not be sent because that address was refused or its name was not found can be tried again. Before, the second try was answered as sent.
+- **Changed:** A stored password or token goes only to the address it was typed for. When you change the address of **Forward to Workflow**, of a social destination or of a store you sell licenses from to another host, nothing is sent there until you type the secret again; the old address works again without typing. An unchanged address keeps working. These addresses, and the Management Server address, are refused when they point to a private or reserved network address, IPv4 or IPv6.
+
 ## v2.2.000
 
 - **Changed:** An update or an uploaded ZIP of SyteOps that its maker did not sign, or that was changed on the way, is refused before anything is unpacked. The installed version stays in place and active.
